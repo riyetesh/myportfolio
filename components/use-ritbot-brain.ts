@@ -60,17 +60,19 @@ export function useRitbotBrain(options: {
   const smoothed = useRef({ x: 0, y: 0, tilt: 0, lean: 0 });
   const phase = useRef<Phase>("idle");
   const phaseTimer = useRef(0);
-  const lastActivity = useRef(Date.now());
+  const lastActivity = useRef(0);
   const surprisedAt = useRef(0);
   const curiousTimer = useRef(0);
   const scrollTimer = useRef(0);
   const scrollDir = useRef(0);
-  const reduced = useRef(false);
   const brainDisabled = useRef(false);
 
   // External inputs land in refs so the rAF loop reads fresh values.
   const inputs = useRef({ chatOpen, chatTyping, baseMood, fabHovering });
-  inputs.current = { chatOpen, chatTyping, baseMood, fabHovering };
+
+  useEffect(() => {
+    inputs.current = { chatOpen, chatTyping, baseMood, fabHovering };
+  }, [chatOpen, chatTyping, baseMood, fabHovering]);
 
   const setPhase = (next: Phase) => {
     if (phase.current === next) return;
@@ -85,6 +87,7 @@ export function useRitbotBrain(options: {
   };
 
   useEffect(() => {
+    lastActivity.current = Date.now();
     brainDisabled.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (brainDisabled.current) return;
 

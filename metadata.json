@@ -1,0 +1,8 @@
+{
+  "name": "Ritesh Yadav Portfolio",
+  "description": "Interactive retro story portfolio of Ritesh Yadav across Nepal, India, and Finland.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

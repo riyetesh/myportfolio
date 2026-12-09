@@ -1,40 +1,50 @@
 "use client";
 
-// Easter eggs that reward curiosity without ever getting in the way. One
-// small "Something unexpected?" control opens a hint list; the rest are
-// discovered: a hidden terminal, a Konami developer mode, RitBot clicks.
-// Nothing here hides essential information or blocks navigation.
-
 import { useEffect, useRef, useState } from "react";
+import { playCoinSfx, playPipeSfx } from "./arcade-sound";
 
 export const TERMINAL_LINES: { command: string; lines: string[] }[] = [
-  { command: "whoami", lines: ["Ritesh Yadav"] },
-  { command: "projects", lines: ["helloDoc · Therapeace · Attendsure · Connectogram · Gadget Mart"] },
-  { command: "skills", lines: ["Product · Design · Technology · Data · Research"] },
+  { command: "whoami", lines: ["Ritesh Yadav | Software Engineer | M.Sc. Tech ICT (Data Analytics & Automation), University of Turku"] },
+  { command: "projects", lines: ["marisafe · hellodoc · attendsure"] },
+  { command: "skills", lines: ["Python · Power BI · SQL · TensorFlow · React · Node.js · Linux · AWS · PLC/SCADA OT"] },
   {
     command: "stack",
     lines: [
-      "Python · JavaScript/TypeScript · React · Node.js · Next.js",
-      "SQL · TensorFlow · OpenCV · AWS · Linux · Figma",
+      "Data & ML: Python · Power BI · SQL · Pandas · scikit-learn · TensorFlow",
+      "Full-Stack & Systems: TypeScript · React · Next.js · Node.js · Django · Flask · Linux · AWS",
     ],
   },
-  { command: "contact", lines: ["riyetesh@gmail.com · +358 41 589 5146 · Espoo, Finland"] },
-  { command: "help", lines: ["Commands: whoami · projects · skills · stack · contact · ritbot · coffee · clear"] },
+  { command: "contact", lines: ["riyetesh@gmail.com · +358 41 589 5146 · Finland"] },
+  {
+    command: "help",
+    lines: [
+      "Commands: whoami · projects · skills · stack · contact · warp <project> · cv · coffee · clear",
+    ],
+  },
 ];
 
 export function useKonami(onUnlock: () => void) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     const sequence = [
-      "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
-      "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a",
+      "ArrowUp",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowRight",
+      "b",
+      "a",
     ];
     let progress = 0;
     const handleKey = (event: KeyboardEvent) => {
       if (done) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
-      if (event.key === sequence[progress]) {
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      if (key === sequence[progress]) {
         progress += 1;
         if (progress === sequence.length) {
           progress = 0;
@@ -42,8 +52,7 @@ export function useKonami(onUnlock: () => void) {
           onUnlock();
         }
       } else {
-        progress = event.key === sequence[0] ? 1 : 0;
-        progress = 0;
+        progress = key === sequence[0] ? 1 : 0;
       }
     };
     window.addEventListener("keydown", handleKey);
@@ -52,147 +61,128 @@ export function useKonami(onUnlock: () => void) {
   return done;
 }
 
-export function useLongPress(onUnlock: () => void) {
-  const timer = useRef<number | null>(null);
-  const clear = () => {
-    if (timer.current !== null) {
-      window.clearTimeout(timer.current);
-      timer.current = null;
-    }
-  };
-  useEffect(() => clear, []);
-  return {
-    onPointerDown: () => {
-      clear();
-      timer.current = window.setTimeout(onUnlock, 1600);
-    },
-    onPointerUp: clear,
-    onPointerLeave: clear,
-  };
-}
-
-export function EggHint({
-  open,
-  onToggle,
-  found,
-  onTerminal,
-}: {
-  open: boolean;
-  onToggle: () => void;
-  found: string[];
-  onTerminal?: () => void;
-}) {
-  return (
-    <div className="egg-hint-root">
-      <button className="egg-hint-btn" onClick={onToggle} aria-expanded={open}>
-        Something unexpected?
-      </button>
-      {open && (
-        <div className="egg-hint-panel" role="dialog" aria-label="Hidden discoveries">
-          <b>Hidden in here</b>
-          <p>
-            A few things on this site only appear if you go looking. Hints, in order of
-            subtlety:
-          </p>
-          <ul>
-            <li>RitBot does not like being poked five times in a row.</li>
-            <li>An old cheat code still works in some places.</li>
-            <li>Hold a project card and it tells you what it is made of.</li>
-            <li>The profile photo knows it is a profile photo.</li>
-            <li>
-              {onTerminal ? (
-                <button className="egg-terminal-link" onClick={onTerminal}>
-                  And somewhere, a very small terminal.
-                </button>
-              ) : (
-                <>And somewhere, a very small terminal.</>
-              )}
-            </li>
-          </ul>
-          {found.length > 0 && (
-            <p className="egg-found">Discovered so far: {found.join(" · ")}</p>
-          )}
-        </div>
-      )}
-    </div>
-  );}
-
-export function KonamiOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+function KonamiDialog({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState(0);
   const output = [
-    "ritesh@portfolio:~$ whoami",
-    "> Ritesh Yadav",
-    "> ICT / Data Analytics",
-    "> Product · Technology · UX",
+    "ritesh@world-1-1:~$ cheat --unlock",
+    "> 1-UP Bonus Unlocked!",
+    "> Ritesh Yadav · Full-Stack, Data Analytics & OT Systems",
+    "> Finland · Ready to ship.",
   ];
   useEffect(() => {
-    if (!open) return setStep(0);
     if (step >= output.length) return;
-    const timer = window.setTimeout(() => setStep((value) => value + 1), step === 0 ? 500 : 350);
+    const timer = window.setTimeout(() => setStep((value) => value + 1), step === 0 ? 350 : 280);
     return () => window.clearTimeout(timer);
-  }, [open, step, output.length]);
-  if (!open) return null;
+  }, [step, output.length]);
+
   return (
-    <div className="egg-overlay" role="dialog" aria-label="Developer mode" onClick={onClose}>
+    <div className="egg-overlay" role="dialog" aria-label="Developer bonus" onClick={onClose}>
       <div className="egg-devmode" onClick={(event) => event.stopPropagation()}>
         {output.slice(0, step).map((line, index) => (
           <p key={line} className={index === 0 ? "egg-prompt" : "egg-out"}>
             {line}
           </p>
         ))}
-        <button className="egg-close" onClick={onClose}>Close</button>
+        <button type="button" className="egg-close" onClick={onClose}>
+          Close
+        </button>
       </div>
     </div>
   );
+}
+
+export function KonamiOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+  if (!open) return null;
+  return <KonamiDialog onClose={onClose} />;
 }
 
 export function TerminalOverlay({
   open,
   onClose,
   onEggCommand,
+  onWarpProject,
 }: {
   open: boolean;
   onClose: () => void;
   onEggCommand?: (command: string) => void;
+  onWarpProject?: (projectKey: string) => void;
 }) {
   const [history, setHistory] = useState<string[]>([
-    "ritesh@portfolio:~$ help",
-    "Commands: whoami · projects · skills · stack · contact · ritbot · coffee · clear",
+    "ritesh@world-1-1:~$ help",
+    "Commands: whoami · projects · skills · stack · contact · warp <project> · cv · coffee · clear",
   ]);
   const [value, setValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
+
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [history]);
+
   const run = (raw: string) => {
-    const command = raw.trim().toLowerCase();
-    const entry = TERMINAL_LINES.find((item) => item.command === command);
-    const next = [`ritesh@portfolio:~$ ${command}`];
+    const trimmed = raw.trim();
+    const command = trimmed.toLowerCase();
+    const next = [`ritesh@world-1-1:~$ ${trimmed}`];
+
     if (command === "clear") {
       setHistory([]);
       return;
     }
-    if (entry) next.push(...entry.lines);
-    else if (command === "sudo") next.push("Nice try. This portfolio runs on honesty, not sudo.");
-    else if (command === "coffee" || command === "ritbot") {
+
+    if (command === "cv") {
+      playCoinSfx();
+      next.push("Opening updated CV (PDF) in a new tab...");
+      window.open("/assets/aistudio/Ritesh_Yadav_CV_ec67eb14.pdf", "_blank", "noopener");
+      setHistory((current) => [...current, ...next]);
+      return;
+    }
+
+    if (command.startsWith("warp ")) {
+      const target = command.replace("warp ", "").trim();
+      const valid = ["marisafe", "hellodoc", "attendsure"];
+      if (valid.includes(target)) {
+        playPipeSfx();
+        next.push(`Warping to ${target} cartridge...`);
+        setHistory((current) => [...current, ...next]);
+        onClose();
+        onWarpProject?.(target);
+        return;
+      }
+      next.push(`Unknown pipe "${target}". Try: ${valid.join(", ")}`);
+      setHistory((current) => [...current, ...next]);
+      return;
+    }
+
+    const entry = TERMINAL_LINES.find((item) => item.command === command);
+    if (entry) {
+      next.push(...entry.lines);
+    } else if (command === "sudo") {
+      next.push("Nice try. This portfolio runs on shipped code, not sudo.");
+    } else if (command === "coffee" || command === "ritbot") {
       next.push(
         command === "coffee"
-          ? "Brewing... RitBot is now 12% more energetic."
-          : "RitBot wakes up, looks around, and pretends this was planned.",
+          ? "Brewing Finnish filter coffee... Ritbot energy restored."
+          : "Ritbot waves from the corner.",
       );
       onEggCommand?.(command);
-    } else if (command) next.push(`command not found: ${command} (try 'help')`);
+    } else if (command) {
+      next.push(`command not found: ${command} (try 'help')`);
+    }
+
     setHistory((current) => [...current, ...next]);
   };
+
   if (!open) return null;
   return (
-    <div className="egg-overlay" role="dialog" aria-label="Portfolio terminal" onClick={onClose}>
+    <div className="egg-overlay" role="dialog" aria-label="Underground developer terminal" onClick={onClose}>
       <div className="egg-terminal" onClick={(event) => event.stopPropagation()}>
-        <div className="egg-terminal-head" aria-hidden="true">ritesh@portfolio</div>
+        <div className="egg-terminal-head" aria-hidden="true">
+          world-1-1 · underground terminal
+        </div>
         <div className="egg-terminal-body" ref={listRef}>
           {history.map((line, index) => (
             <p key={index} className={line.startsWith("ritesh@") ? "egg-prompt" : "egg-out"}>
@@ -213,11 +203,14 @@ export function TerminalOverlay({
             ref={inputRef}
             value={value}
             onChange={(event) => setValue(event.target.value)}
+            placeholder="type 'help' or 'warp hellodoc'..."
             aria-label="Terminal command"
             autoComplete="off"
             spellCheck={false}
           />
-          <button type="button" className="egg-close" onClick={onClose}>Close</button>
+          <button type="button" className="egg-close" onClick={onClose}>
+            Close
+          </button>
         </form>
       </div>
     </div>
