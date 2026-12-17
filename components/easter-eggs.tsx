@@ -136,7 +136,13 @@ export function TerminalOverlay({
     if (command === "cv") {
       playCoinSfx();
       next.push("Opening updated CV (PDF) in a new tab...");
-      window.open("/assets/aistudio/Ritesh_Yadav_CV_ec67eb14.pdf", "_blank", "noopener");
+      const link = document.createElement("a");
+      link.href = "/assets/aistudio/Ritesh_Yadav_CV_ec67eb14.pdf";
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
       setHistory((current) => [...current, ...next]);
       return;
     }
@@ -162,12 +168,8 @@ export function TerminalOverlay({
       next.push(...entry.lines);
     } else if (command === "sudo") {
       next.push("Nice try. This portfolio runs on shipped code, not sudo.");
-    } else if (command === "coffee" || command === "ritbot") {
-      next.push(
-        command === "coffee"
-          ? "Brewing Finnish filter coffee... Ritbot energy restored."
-          : "Ritbot waves from the corner.",
-      );
+    } else if (command === "coffee") {
+      next.push("Brewing Finnish filter coffee... Ready to ship.");
       onEggCommand?.(command);
     } else if (command) {
       next.push(`command not found: ${command} (try 'help')`);

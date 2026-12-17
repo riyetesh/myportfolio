@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { playTapSfx } from "./arcade-sound";
 import { PROJECTS, type Project } from "./portfolio-data";
 import { ProjectPlayground } from "./project-playground";
+import { ParallaxLayer, ScrollReveal } from "./scroll-parallax";
 
 const STAGE_STEPS = [
   "Problem framed",
@@ -87,20 +88,87 @@ function ProjectVisual({ project }: { project: Project }) {
   );
 }
 
+function OpticalPlate({
+  index,
+  title,
+  image,
+  imageAlt,
+  dark = false,
+}: {
+  index: number;
+  title: string;
+  image?: string;
+  imageAlt?: string;
+  dark?: boolean;
+}) {
+  if (image) {
+    return (
+      <div className={`flashcard-plate${dark ? " flashcard-plate--dark" : ""}`}>
+        <img
+          src={image}
+          alt={imageAlt ?? `${title} preview`}
+          className="flashcard-plate-img"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`flashcard-plate${dark ? " flashcard-plate--dark" : ""}`}
+      aria-hidden="true"
+    >
+      <span className="plate-dot-field" />
+      <span className="plate-corner plate-corner--tl" />
+      <span className="plate-corner plate-corner--tr" />
+      <span className="plate-corner plate-corner--bl" />
+      <span className="plate-corner plate-corner--br" />
+      <div className="plate-center">
+        <span className="plate-index tabular">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span className="plate-caption">Image frame</span>
+      </div>
+    </div>
+  );
+}
+
+function FlipIcon({ reverse = false }: { reverse?: boolean }) {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`flashcard-flip-icon${reverse ? " is-reverse" : ""}`}
+      aria-hidden="true"
+    >
+      <path d="M13.5 6A5.5 5.5 0 0 0 3.4 4.4M2.5 2.2v2.7h2.7" />
+      <path d="M2.5 10a5.5 5.5 0 0 0 10.1 1.6M13.5 13.8v-2.7h-2.7" />
+    </svg>
+  );
+}
+
 function CaseStudyModal({
   project,
+  initialTab = "video",
   attachedVideoUrl,
   onAttachVideo,
   onClose,
   onGotoProject,
 }: {
   project: Project;
+  initialTab?: "video" | "demo";
   attachedVideoUrl?: string;
   onAttachVideo: (projectKey: string, url: string) => void;
   onClose: () => void;
   onGotoProject: (delta: number) => void;
 }) {
-  const [mediaTab, setMediaTab] = useState<"video" | "demo">("video");
+  const [mediaTab, setMediaTab] = useState<"video" | "demo">(initialTab);
   const [activeStage, setActiveStage] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [techOpen, setTechOpen] = useState(false);
@@ -175,12 +243,17 @@ function CaseStudyModal({
           </p>
           <div className="case-title-row">
             <div className="case-logo-badge">
-              <img
-                src={project.logo}
-                alt={project.logoAlt}
-                className="case-logo-img"
-                referrerPolicy="no-referrer"
-              />
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt ?? project.title}
+                  className="case-logo-img"
+                />
+              ) : (
+                <span className="case-monogram" aria-hidden="true">
+                  {project.title.slice(0, 2).toUpperCase()}
+                </span>
+              )}
             </div>
             <h2>{project.title}</h2>
           </div>
@@ -451,13 +524,14 @@ function CaseStudyModal({
 export function Projects({
   selectedProjectKey,
   onSelectProject,
-  visitedPipes,
 }: {
   selectedProjectKey: string | null;
   onSelectProject: (key: string | null) => void;
-  visitedPipes: string[];
+  visitedPipes?: string[];
 }) {
   const [filter, setFilter] = useState<FilterId>("all");
+  const [flippedKeys, setFlippedKeys] = useState<Record<string, boolean>>({});
+  const [modalInitialTab, setModalInitialTab] = useState<"video" | "demo">("demo");
   const [attachedVideos, setAttachedVideos] = useState<Record<string, string>>({});
 
   const projectIndex = selectedProjectKey
@@ -466,6 +540,17 @@ export function Projects({
   const project = projectIndex >= 0 ? PROJECTS[projectIndex] : null;
 
   const filtered = PROJECTS.filter((p) => matchesFilter(p, filter));
+
+  const toggleFlip = (key: string) => {
+    playTapSfx();
+    setFlippedKeys((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const openProjectWithTab = (key: string, tab: "video" | "demo") => {
+    playTapSfx();
+    setModalInitialTab(tab);
+    onSelectProject(key);
+  };
 
   const gotoProject = (delta: number) => {
     if (projectIndex < 0) return;
@@ -480,12 +565,12 @@ export function Projects({
 
   return (
     <section id="projects" className="section-block" aria-label="Selected projects">
-      <div className="section-header-row">
+      <ScrollReveal className="section-header-row">
         <div>
           <p className="section-kicker">02. Selected Work</p>
-          <h2 className="section-title">What I&apos;ve built.</h2>
+          <h2 className="section-title">Selected projects.</h2>
           <p className="section-lead">
-            Open any project for its video walkthrough, live demo, or architecture notes.
+            Select any card to turn it over for a short brief.
           </p>
         </div>
 
@@ -506,64 +591,149 @@ export function Projects({
             </button>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
 
-      <div className="projects-bento">
+      <div className="flashcard-deck">
         {filtered.map((item, idx) => {
-          const isVisited = visitedPipes.includes(item.key);
-          const hasVideo = Boolean(attachedVideos[item.key] || item.video?.src);
-          const isWide = idx === 0 && filter === "all";
+          const isFlipped = Boolean(flippedKeys[item.key]);
+
           return (
-            <button
+            <ParallaxLayer
               key={item.key}
-              type="button"
-              className={`project-card${isWide ? " project-card-featured" : ""}`}
-              onClick={() => {
-                playTapSfx();
-                onSelectProject(item.key);
-              }}
+              className="flashcard-slot"
+              yRange={[16, -10]}
             >
-              <div className="project-card-media">
-                <div className="proj-logo-stage">
-                  <img
-                    src={item.logo}
-                    alt={item.logoAlt}
-                    className="proj-brand-logo"
-                    referrerPolicy="no-referrer"
-                  />
+              <article className={`flashcard-scene${isFlipped ? " is-flipped" : ""}`}>
+                <div className="flashcard-inner">
+                  {/* Front face: Basics only + side optical image slot */}
+                  <div
+                    className="flashcard-face flashcard-face--front"
+                    aria-hidden={isFlipped}
+                  >
+                    <button
+                      type="button"
+                      className="flashcard-front-trigger"
+                      onClick={() => toggleFlip(item.key)}
+                      tabIndex={isFlipped ? -1 : 0}
+                      aria-expanded={isFlipped}
+                      aria-label={`Flip ${item.title} flashcard to read brief`}
+                    >
+                      <OpticalPlate
+                        index={idx}
+                        title={item.title}
+                        image={item.image}
+                        imageAlt={item.imageAlt}
+                      />
+
+                      <div className="flashcard-content">
+                        <div className="flashcard-top">
+                          <span className="flashcard-meta tabular">
+                            {item.year} <span aria-hidden="true">·</span> {item.category}
+                          </span>
+                          <FlipIcon />
+                        </div>
+
+                        <div className="flashcard-main">
+                          <h3 className="flashcard-title">{item.title}</h3>
+                          <p className="flashcard-role">{item.role}</p>
+                        </div>
+
+                        <div className="flashcard-foot">
+                          <span className="flashcard-stack">
+                            {item.technologies.join(" · ")}
+                          </span>
+                          <span className="flashcard-turn-cue">Turn for brief</span>
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+
+                  {/* Back face: Very brief project summary + optional actions */}
+                  <div
+                    className="flashcard-face flashcard-face--back"
+                    aria-hidden={!isFlipped}
+                  >
+                    <div className="flashcard-back-layout">
+                      <button
+                        type="button"
+                        className="flashcard-back-plate-btn"
+                        onClick={() => toggleFlip(item.key)}
+                        tabIndex={isFlipped ? 0 : -1}
+                        aria-label={`Flip ${item.title} back to basics`}
+                      >
+                        <OpticalPlate
+                          index={idx}
+                          title={item.title}
+                          image={item.image}
+                          imageAlt={item.imageAlt}
+                          dark
+                        />
+                      </button>
+
+                      <div className="flashcard-content flashcard-content--dark">
+                        <button
+                          type="button"
+                          className="flashcard-back-text-btn"
+                          onClick={() => toggleFlip(item.key)}
+                          tabIndex={isFlipped ? 0 : -1}
+                        >
+                          <div className="flashcard-top">
+                            <span className="flashcard-back-title">
+                              {item.title} <span aria-hidden="true">·</span> Brief
+                            </span>
+                            <span className="flashcard-turn-cue-dark">
+                              <FlipIcon reverse />
+                              <span>Basics</span>
+                            </span>
+                          </div>
+
+                          <p className="flashcard-brief-copy">{item.brief}</p>
+                        </button>
+
+                        <div className="flashcard-foot flashcard-foot--dark">
+                          <button
+                            type="button"
+                            className="flashcard-dark-link"
+                            tabIndex={isFlipped ? 0 : -1}
+                            onClick={() => openProjectWithTab(item.key, "demo")}
+                          >
+                            Interactive demo
+                          </button>
+                          <button
+                            type="button"
+                            className="flashcard-dark-link"
+                            tabIndex={isFlipped ? 0 : -1}
+                            onClick={() => openProjectWithTab(item.key, "video")}
+                          >
+                            Case study
+                          </button>
+                          {item.live && (
+                            <a
+                              href={item.live.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              tabIndex={isFlipped ? 0 : -1}
+                              className="flashcard-dark-link flashcard-dark-link--ext"
+                            >
+                              {item.live.label} ↗
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="project-card-body">
-                <p className="project-meta">
-                  <span>{item.year}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{item.category}</span>
-                  {hasVideo && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="meta-done">Video ready</span>
-                    </>
-                  )}
-                  {isVisited && !hasVideo && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="meta-done">Viewed</span>
-                    </>
-                  )}
-                </p>
-                <h3>{item.title}</h3>
-                <p className="project-desc">{item.outcome}</p>
-                <span className="project-cta">Open walkthrough &amp; demo</span>
-              </div>
-            </button>
+              </article>
+            </ParallaxLayer>
           );
         })}
       </div>
 
       {project && (
         <CaseStudyModal
-          key={project.key}
+          key={`${project.key}-${modalInitialTab}`}
           project={project}
+          initialTab={modalInitialTab}
           attachedVideoUrl={attachedVideos[project.key]}
           onAttachVideo={handleAttachVideo}
           onClose={() => onSelectProject(null)}

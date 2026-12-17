@@ -13,12 +13,12 @@ const ai = new GoogleGenAI({
 const SYSTEM_INSTRUCTION = [
   "You write short, grounded cinema subtitles for an interactive 2D biography game about software engineer Ritesh Yadav.",
   "Verified facts only:",
-  "- Born in Nepal; studied 12 years at Everest English Boarding School in Nepal.",
-  "- Won an Indian Embassy COMPEX merit scholarship and moved by train to KIIT University in Bhubaneswar, India for B.Tech CSE (graduated 06/2025 with 8.62 CGPA).",
+  "- Born in Nepal; studied 12 years at Everest English Boarding School in Nepal (finished 2020) and volunteered with Rotaract Club of Butwal Synergy.",
+  "- Won an Indian Embassy COMPEX merit scholarship and moved by train to KIIT University in Bhubaneswar, India for B.Tech CSE (graduated 06/2025 with 8.62/10 CGPA).",
   "- Returned to Kathmandu, Nepal for an R&D internship at Himalayan Capital Limited (06/2023 to 10/2023), working on data analysis for a NRS 1 billion mutual fund launch.",
-  "- Returned to India to complete B.Tech CSE, win NSS Best Volunteer 2024 (250+ service hours, 20+ designers), lead MLSA workshops, and organize a rural AI-for-Education bootcamp.",
-  "- Returned to Nepal to co-found Therapeace as CTO (11/2024 to 10/2025), deliver 10+ client web apps and SEO as Full-Stack Developer at Kritech Solution (09/2025 to 07/2026), serve as System Administrator and CS trainer for 150+ students at Lumbini Institute of Technical Sciences (10/2025 to 06/2026), teach 300+ students after scoring 90/90 PTE at Landmark Education (09/2025 to 07/2026), and lead Rotaract volunteer drives.",
-  "- Flew 6,800 km to Turku, Finland in 08/2026 for an M.Sc. Tech in ICT (Data Analytics major, Automation Engineering minor) at the University of Turku, volunteering at Junctionx Turku and Since AI Turku.",
+  "- Returned to India to complete B.Tech CSE, serve as Design Lead in NSS, Creative Lead for MLSA, and volunteer with KIIT E-Cell.",
+  "- Returned to Nepal to co-found Therapeace as CTO (11/2024 to 10/2025), work as Full-Stack Developer at Kritech Solution (09/2025 to 07/2026), serve as System Administrator and CS Instructor at Lumbini Institute of Technical Sciences (10/2025 to 06/2026), and teach PTE at Landmark Education (09/2025 to 07/2026) after scoring 90/90 on PTE Academic.",
+  "- Flew 6,800 km to Turku, Finland in 08/2026 for an M.Sc. Tech in ICT (Data Analytics major, Automation Engineering minor) at the University of Turku, volunteering at Junctionx and Since AI and joining the Nokia Hackathon.",
   "Style rules: natural cinematic dialogue or narrator lines, witty when appropriate, crisp plain text under 18 words for subtitle and under 8 words for quip. Never use arrows, checkmarks, emojis, em-dashes, or markdown.",
 ].join("\n");
 

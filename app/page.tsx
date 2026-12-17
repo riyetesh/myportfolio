@@ -1,26 +1,28 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { playCoinSfx, playTapSfx } from "../components/arcade-sound";
+import { playCoinSfx } from "../components/arcade-sound";
 import { CapabilityTree } from "../components/capability-tree";
 import {
   KonamiOverlay,
   TerminalOverlay,
   useKonami,
 } from "../components/easter-eggs";
-import { JourneyTimeline } from "../components/journey-timeline";
 import { HeroSection } from "../components/hero-section";
+import { JourneyTimeline } from "../components/journey-timeline";
 import { KeloFooter } from "../components/kelo-footer";
-import { ABILITY_MILESTONES, MarioWorld, VOLUNTEER_SPOTS } from "../components/mario-world";
+import { MarioWorld } from "../components/mario-world";
 import {
   JOURNEY_ITEMS,
   PROFILE,
   PROJECTS,
 } from "../components/portfolio-data";
 import { Projects } from "../components/projects";
-import { type RitbotMood } from "../components/ritbot";
-import { RitbotCompanion } from "../components/ritbot-companion";
-import { useRitbotSpeech } from "../components/use-ritbot-speech";
+import {
+  ScrollProgressLine,
+  SmoothScrollManager,
+  smoothScrollTo,
+} from "../components/scroll-parallax";
 
 export default function Home() {
   const [unlockedAbilities, setUnlockedAbilities] = useState<string[]>(["ab-origin"]);
@@ -40,62 +42,29 @@ export default function Home() {
   const [contactMessage, setContactMessage] = useState("");
   const [notice, setNotice] = useState("");
 
-  const { bubble: ritbotBubble, say: ritbotSay } = useRitbotSpeech({
-    chatOpen: false,
-  });
-
   const announce = useCallback((msg: string) => {
     setNotice(msg);
     window.setTimeout(() => setNotice(""), 2600);
   }, []);
 
-  const handleUnlockAbility = useCallback(
-    (abilityId: string) => {
-      setUnlockedAbilities((curr) => {
-        if (curr.includes(abilityId)) return curr;
-        const next = [...curr, abilityId];
-        if (next.length === ABILITY_MILESTONES.length) {
-          ritbotSay("All story abilities unlocked from Nepal to Finland!", "success", "all-abilities");
-        }
-        return next;
-      });
-    },
-    [ritbotSay],
-  );
+  const handleUnlockAbility = useCallback((abilityId: string) => {
+    setUnlockedAbilities((curr) => (curr.includes(abilityId) ? curr : [...curr, abilityId]));
+  }, []);
 
-  const handleDiscoverVolunteer = useCallback(
-    (volId: string) => {
-      setVolunteeringSeen((curr) => {
-        if (curr.includes(volId)) return curr;
-        const next = [...curr, volId];
-        const spot = VOLUNTEER_SPOTS.find((v) => v.id === volId);
-        if (spot) {
-          ritbotSay(`Community impact: ${spot.title} (${spot.org})`, "attentive", `vol:${volId}`);
-        }
-        return next;
-      });
-    },
-    [ritbotSay],
-  );
+  const handleDiscoverVolunteer = useCallback((volId: string) => {
+    setVolunteeringSeen((curr) => (curr.includes(volId) ? curr : [...curr, volId]));
+  }, []);
 
-  const handleOpenProject = useCallback(
-    (key: string | null) => {
-      setSelectedProjectKey(key);
-      if (key) {
-        setVisitedPipes((curr) => (curr.includes(key) ? curr : [...curr, key]));
-        const found = PROJECTS.find((p) => p.key === key);
-        if (found) {
-          ritbotSay(`${found.title}: ${found.tagline}`, "attentive", `proj:${found.key}`);
-        }
-      }
-    },
-    [ritbotSay],
-  );
+  const handleOpenProject = useCallback((key: string | null) => {
+    setSelectedProjectKey(key);
+    if (key) {
+      setVisitedPipes((curr) => (curr.includes(key) ? curr : [...curr, key]));
+    }
+  }, []);
 
   const handleReachFlag = useCallback(() => {
     setFlagReached(true);
-    ritbotSay("Finland chapter unlocked! Ready to build what comes next together.", "success", "flag");
-  }, [ritbotSay]);
+  }, []);
 
   useKonami(
     useCallback(() => {
@@ -119,28 +88,6 @@ export default function Home() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  const handleBotNavigate = (href: string) => {
-    if (href === "#contact") {
-      setContactOpen(true);
-    } else if (href === "#projects") {
-      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-    } else if (href === "#education") {
-      document.getElementById("education")?.scrollIntoView({ behavior: "smooth" });
-    } else if (href === "#experience") {
-      document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
-    } else if (href === "#skills") {
-      document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
-    } else if (href === "#training") {
-      document.getElementById("training")?.scrollIntoView({ behavior: "smooth" });
-    } else if (href === "#world") {
-      document.getElementById("world")?.scrollIntoView({ behavior: "smooth" });
-    } else if (href.startsWith("/")) {
-      window.open(href, "_blank", "noopener");
-    } else if (href.startsWith("mailto:")) {
-      setContactOpen(true);
-    }
-  };
 
   const submitContact = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -167,12 +114,14 @@ export default function Home() {
       j.location.toLowerCase().includes(query),
   ).slice(0, 5);
 
-  const explorerTotal = ABILITY_MILESTONES.length + VOLUNTEER_SPOTS.length + PROJECTS.length + 1;
-  const explorerCount =
-    unlockedAbilities.length + volunteeringSeen.length + visitedPipes.length + (flagReached ? 1 : 0);
+  const anyModalOpen = Boolean(
+    selectedProjectKey || contactOpen || searchOpen || terminalOpen || konamiOpen,
+  );
 
   return (
     <div className="site-root">
+      <SmoothScrollManager paused={anyModalOpen} />
+
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="topbar">
         <a href="#world" className="brand-mark">
@@ -197,14 +146,14 @@ export default function Home() {
             Download CV
           </a>
         </div>
+
+        <ScrollProgressLine />
       </header>
 
       <main className="main-container">
         <HeroSection
           onOpenContact={() => setContactOpen(true)}
-          onStartJourney={() =>
-            document.getElementById("world")?.scrollIntoView({ behavior: "smooth" })
-          }
+          onStartJourney={() => smoothScrollTo("#world")}
         />
 
         <MarioWorld
@@ -228,36 +177,7 @@ export default function Home() {
         <JourneyTimeline />
       </main>
 
-      <KeloFooter
-        onOpenContact={() => setContactOpen(true)}
-        onOpenTerminal={() => setTerminalOpen(true)}
-      />
-
-      <div className="explorer-dock">
-        <button
-          type="button"
-          className="dock-btn"
-          onClick={() => {
-            playTapSfx();
-            setSearchOpen(true);
-          }}
-        >
-          Search · ⌘K
-        </button>
-        <button
-          type="button"
-          className="dock-btn"
-          onClick={() => {
-            playTapSfx();
-            setTerminalOpen(true);
-          }}
-        >
-          CLI
-        </button>
-        <span className="dock-progress tabular" title="World completion progress">
-          Quest {explorerCount}/{explorerTotal}
-        </span>
-      </div>
+      <KeloFooter onOpenContact={() => setContactOpen(true)} />
 
       {searchOpen && (
         <div
@@ -282,7 +202,7 @@ export default function Home() {
             </div>
 
             <div className="search-results">
-              <p className="search-group-label">Cartridges</p>
+              <p className="search-group-label">Projects</p>
               {matchingProjects.map((proj) => (
                 <button
                   key={proj.key}
@@ -383,30 +303,16 @@ export default function Home() {
         </div>
       )}
 
-      <RitbotCompanion
-        onNavigateLink={handleBotNavigate}
-        onFoundEgg={() => {
-          announce("Ritbot glitch egg discovered!");
-        }}
-        speechBubble={
-          ritbotBubble
-            ? { line: ritbotBubble.line, mood: ritbotBubble.mood as RitbotMood }
-            : null
-        }
-      />
-
       <KonamiOverlay open={konamiOpen} onClose={() => setKonamiOpen(false)} />
       <TerminalOverlay
         open={terminalOpen}
         onClose={() => setTerminalOpen(false)}
         onWarpProject={(key) => handleOpenProject(key)}
         onEggCommand={(command) => {
-          ritbotSay(
+          announce(
             command === "coffee"
-              ? "Finnish filter coffee detected. Energy restored."
-              : "You rang from the underground terminal!",
-            command === "coffee" ? "excited" : "surprised",
-            `terminal:${command}`,
+              ? "Finnish filter coffee brewed."
+              : "Terminal command accepted.",
           );
         }}
       />

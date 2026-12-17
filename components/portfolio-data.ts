@@ -58,12 +58,15 @@ export const PROFILE = {
   email: "riyetesh@gmail.com",
   phone: "+358 41 589 5146",
   phoneHref: "tel:+358415895146",
+  whatsappHref: "https://wa.me/358415895146",
+  mediumHref: "https://medium.com/@riyetesh",
   cvHref: "/assets/aistudio/Ritesh_Yadav_CV_ec67eb14.pdf",
   cvLabel: "Curriculum Vitae (PDF)",
-  avatar: "/profilepic.jpg",
+  avatar: "/assets/aistudio/photo_fa951f38.jpeg",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/theriteshyadav/" },
     { label: "GitHub", href: "https://github.com/riyetesh" },
+    { label: "Medium", href: "https://medium.com/@riyetesh" },
     { label: "Email", href: "mailto:riyetesh@gmail.com" },
   ],
 } as const;

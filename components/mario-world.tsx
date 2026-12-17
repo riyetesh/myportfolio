@@ -27,6 +27,7 @@ import {
   startBgMusic,
   stopBgMusic,
 } from "./arcade-sound";
+import { ParallaxLayer, ScrollReveal } from "./scroll-parallax";
 
 export type StoryStop = {
   id: string;
@@ -82,27 +83,43 @@ export type SkillToken = {
 
 export const VOLUNTEER_SPOTS: VolunteerSpot[] = [
   {
+    id: "vol-rotaract",
+    title: "Rotaract Synergy",
+    org: "Rotaract Club of Butwal Synergy",
+    detail: "Participated in local community outreach and service initiatives in Butwal.",
+    x: 465,
+    color: "#e11d48",
+  },
+  {
+    id: "vol-ecell",
+    title: "KIIT E-Cell",
+    org: "KIIT Entrepreneurship Cell",
+    detail: "Volunteered with student entrepreneurship events and startup workshops at KIIT.",
+    x: 2445,
+    color: "#7c3aed",
+  },
+  {
     id: "vol-mlsa",
     title: "MLSA Lead",
     org: "Microsoft Learn Student Ambassadors",
-    detail: "Organized ML workshops and hackathons for 300+ students at KIIT.",
-    x: 2560,
+    detail: "Served as Creative Lead organizing ML workshops and student hackathons at KIIT.",
+    x: 2625,
     color: "#2563eb",
   },
   {
     id: "vol-nss",
     title: "NSS Lead",
     org: "National Service Scheme",
-    detail: "Led 20+ designers with 250+ service hours during B.Tech at KIIT.",
-    x: 2740,
+    detail: "Served as Design Lead for community outreach initiatives during B.Tech at KIIT.",
+    x: 2775,
     color: "#dc2626",
   },
   {
     id: "vol-turku",
     title: "Junctionx & Since AI",
     org: "Junctionx Turku · Since AI Turku",
-    detail: "Active hackathon and AI builder volunteer in Finland.",
-    x: 10440,
+    detail: "Active hackathon and AI community volunteer in Turku, Finland.",
+    x: 10435,
     color: "#0ea5e9",
   },
 ];
@@ -120,15 +137,15 @@ export const HACKATHON_SPOTS: HackathonSpot[] = [
     id: "hack-nokia",
     title: "Nokia Hackathon",
     detail: "Competed in the Nokia Hackathon in Finland, building industrial and telecom prototypes.",
-    x: 10635,
+    x: 10585,
     color: "#1d4ed8",
   },
 ];
 
 export const SKILL_TOKENS: SkillToken[] = [
   { id: "sk-cpp", label: "C / C++", x: 2045, yOffset: 64, color: "#f59e0b" },
-  { id: "sk-java", label: "Java", x: 2425, yOffset: 76, color: "#ea580c" },
-  { id: "sk-git", label: "Git", x: 2855, yOffset: 64, color: "#10b981" },
+  { id: "sk-java", label: "Java", x: 2535, yOffset: 76, color: "#ea580c" },
+  { id: "sk-git", label: "Git", x: 2875, yOffset: 64, color: "#10b981" },
   { id: "sk-excel", label: "Excel", x: 3630, yOffset: 68, color: "#059669" },
   { id: "sk-sql", label: "SQL", x: 3990, yOffset: 72, color: "#0284c7" },
   { id: "sk-pandas", label: "Pandas", x: 4895, yOffset: 68, color: "#2563eb" },
@@ -139,8 +156,8 @@ export const SKILL_TOKENS: SkillToken[] = [
   { id: "sk-linux", label: "Linux Admin", x: 7415, yOffset: 74, color: "#7c3aed" },
   { id: "sk-django", label: "Django / Flask", x: 7785, yOffset: 68, color: "#e11d48" },
   { id: "sk-powerbi", label: "Power BI", x: 9880, yOffset: 70, color: "#eab308" },
-  { id: "sk-dataviz", label: "Data Viz", x: 10295, yOffset: 66, color: "#38bdf8" },
-  { id: "sk-scada", label: "PLC / SCADA", x: 10760, yOffset: 74, color: "#10b981" },
+  { id: "sk-dataviz", label: "Data Viz", x: 10325, yOffset: 66, color: "#38bdf8" },
+  { id: "sk-scada", label: "PLC / SCADA", x: 10700, yOffset: 74, color: "#10b981" },
 ];
 
 export const STORY_STOPS: StoryStop[] = [
@@ -340,13 +357,13 @@ export const STORY_STOPS: StoryStop[] = [
     id: "kritech",
     order: 11,
     label: "Kritech Sol.",
-    badge: "10+",
+    badge: "DEV",
     act: "CHAPTER 06",
     role: "Full-Stack Developer at Kritech",
     period: "09/2025 to 07/2026",
     location: "Butwal, Nepal",
-    subtitle: "Shipped 10+ responsive client web applications end to end alongside technical SEO.",
-    quip: "Ten client launches down, zero broken deploys.",
+    subtitle: "Shipped responsive client web applications end to end alongside technical SEO.",
+    quip: "Client launches shipped cleanly from UI to backend.",
     x: 6740,
     kind: "landmark",
     buildingKind: "kritech-studio",
@@ -365,7 +382,7 @@ export const STORY_STOPS: StoryStop[] = [
     role: "System Admin & CS Trainer at LITS",
     period: "10/2025 to 06/2026",
     location: "Butwal, Nepal",
-    subtitle: "Managed campus IT systems at LITS while training 150+ diploma students in computer science.",
+    subtitle: "Managed Windows and Linux lab systems at LITS while teaching computer science to diploma students.",
     quip: "Patched Linux lab servers by noon, taught loops at one.",
     x: 7200,
     kind: "landmark",
@@ -405,14 +422,14 @@ export const STORY_STOPS: StoryStop[] = [
     role: "PTE Instructor at Landmark Education",
     period: "09/2025 to 07/2026",
     location: "Butwal, Nepal",
-    subtitle: "Brought that 90/90 mastery into the classroom, coaching 300+ students at Landmark Education.",
-    quip: "Trained 300+ students to speak with confidence.",
+    subtitle: "Brought that 90/90 mastery into the classroom, coaching students toward their study goals.",
+    quip: "Coached students to speak and write with confidence.",
     x: 7960,
     kind: "landmark",
     buildingKind: "landmark-center",
     abilityId: "ab-landmark",
-    abilityTitle: "300+ Coaching",
-    skillsGained: ["Public Speaking", "PTE Coaching (300+)", "Mentoring"],
+    abilityTitle: "PTE Coaching",
+    skillsGained: ["Public Speaking", "PTE Coaching", "Mentoring"],
     skillTrack: "leadership",
     accent: "#e11d48",
   },
@@ -652,14 +669,16 @@ function drawCountryFlag(
 }
 
 const GAME_LOGO_URLS = {
-  everest: "/assets/aistudio/3_cf5e4a64.jpg",
-  kiit: "/assets/aistudio/2_b503a993.jpg",
+  everest: "/assets/aistudio/040273ac-aca6-402f-95ae-b8b7680d0555_removalai_preview_e35661fb.png",
+  kiit: "/assets/aistudio/KIIT-logo-HD_6fe5601a.webp",
   himalayan: "/assets/aistudio/4_9332f1dc.jpg",
   therapeace: "/assets/aistudio/2_1df6be82.jpg",
   kritech: "/assets/aistudio/2_74c87e62.jpg",
   lits: "/assets/aistudio/1_a3aa7d21.jpg",
   landmark: "/assets/aistudio/5_3ef56afa.png",
-  utu: "/assets/aistudio/1_00cd29e6.jpg",
+  utu: "/assets/aistudio/University-of-Turku-Finland_efa054c7.png",
+  rotaract: "/assets/aistudio/1_3d7a7448.jpg",
+  ecell: "/assets/aistudio/5_307465ab.jpg",
   mlsa: "/assets/aistudio/images_a70eee4b.jpg",
   nss: "/assets/aistudio/3_97033e11.jpg",
   junction: "/assets/aistudio/junction-emblem-logo-white-no-background_f0a33518.png",
@@ -719,7 +738,6 @@ export function MarioWorld({
 
   const [muted, setMuted] = useState(false);
   const [musicOn, setMusicOn] = useState(true);
-  const [skin, setSkin] = useState<"ritesh" | "ritbot">("ritesh");
   const [stageActive, setStageActive] = useState(false);
   const [autoTour, setAutoTour] = useState(false);
   const [playerPct, setPlayerPct] = useState(2);
@@ -738,7 +756,6 @@ export function MarioWorld({
     unlockedAbilities,
     volunteeringSeen,
     finaleReached,
-    skin,
     autoTour,
   });
 
@@ -752,7 +769,6 @@ export function MarioWorld({
       unlockedAbilities,
       volunteeringSeen,
       finaleReached,
-      skin,
       autoTour,
     };
   }, [
@@ -762,7 +778,6 @@ export function MarioWorld({
     unlockedAbilities,
     volunteeringSeen,
     finaleReached,
-    skin,
     autoTour,
   ]);
 
@@ -1808,9 +1823,7 @@ export function MarioWorld({
           }
           ctx.fillStyle = "#1e3a8a";
           ctx.fillRect(bx - 16, GROUND_Y - 46, 32, 41);
-          drawContainedLogo(ctx, logosRef.current, "everest", bx - 1, GROUND_Y - 82, 34, 34, {
-            roundClip: true,
-          });
+          drawContainedLogo(ctx, logosRef.current, "everest", bx - 1, GROUND_Y - 82, 42, 42);
         } else if (stop.buildingKind === "kiit-campus") {
           // Large Monumental 3-Wing University Campus for KIIT University
           ctx.fillStyle = "#0f172a";
@@ -2035,7 +2048,7 @@ export function MarioWorld({
           ctx.strokeRect(bx + 56, GROUND_Y - 104, 42, 46);
           ctx.fillStyle = "#0f172a";
           ctx.font = "700 9px 'JetBrains Mono', monospace";
-          ctx.fillText("150+ CS", bx + 59, GROUND_Y - 77);
+          ctx.fillText("CS LAB", bx + 61, GROUND_Y - 77);
           // Central LITS crest & doorway
           drawContainedLogo(ctx, logosRef.current, "lits", bx, GROUND_Y - 94, 44, 44, {
             roundClip: true,
@@ -2199,17 +2212,23 @@ export function MarioWorld({
         ctx.fillText(vol.title, vol.x, GROUND_Y - 70);
         ctx.textAlign = "left";
 
-        if (vol.id === "vol-mlsa") {
+        if (vol.id === "vol-rotaract") {
+          drawContainedLogo(ctx, logosRef.current, "rotaract", vol.x, GROUND_Y - 118, 32, 32, {
+            roundClip: true,
+          });
+        } else if (vol.id === "vol-ecell") {
+          drawContainedLogo(ctx, logosRef.current, "ecell", vol.x, GROUND_Y - 118, 32, 32, {
+            roundClip: true,
+          });
+        } else if (vol.id === "vol-mlsa") {
           drawContainedLogo(ctx, logosRef.current, "mlsa", vol.x, GROUND_Y - 118, 34, 34);
         } else if (vol.id === "vol-nss") {
           drawContainedLogo(ctx, logosRef.current, "nss", vol.x, GROUND_Y - 118, 32, 32, {
             roundClip: true,
           });
         } else if (vol.id === "vol-turku") {
-          drawContainedLogo(ctx, logosRef.current, "junction", vol.x - 22, GROUND_Y - 118, 30, 30, {
-            invert: true,
-          });
-          drawContainedLogo(ctx, logosRef.current, "sinceai", vol.x + 20, GROUND_Y - 118, 42, 26);
+          drawContainedLogo(ctx, logosRef.current, "junction", vol.x - 22, GROUND_Y - 120, 32, 32);
+          drawContainedLogo(ctx, logosRef.current, "sinceai", vol.x + 22, GROUND_Y - 120, 42, 26);
         }
       }
 
@@ -2414,141 +2433,118 @@ export function MarioWorld({
         if (danceLean !== 0) ctx.rotate(danceLean);
         ctx.scale(p.facing, 1);
 
-        if (stateSetsRef.current.skin === "ritbot") {
-          ctx.fillStyle = "#6b5ce7";
-          ctx.fillRect(-1, -44, 2, 6);
-          ctx.fillStyle = "#22d3ee";
-          ctx.fillRect(-3, -48, 6, 5);
-          ctx.fillStyle = "#eef2ff";
-          ctx.fillRect(-13, -38, 26, 20);
-          ctx.strokeStyle = "#0f172a";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(-13, -38, 26, 20);
-          ctx.fillStyle = "#0f172a";
-          ctx.fillRect(-9, -34, 18, 12);
-          ctx.fillStyle = "#38bdf8";
-          ctx.fillRect(-5, -30, 4, 4);
-          ctx.fillRect(2, -30, 4, 4);
-          ctx.fillStyle = "#c7d2fe";
-          ctx.fillRect(-10, -17, 20, 12);
-          ctx.strokeRect(-10, -17, 20, 12);
-          ctx.fillStyle = "#0f172a";
-          ctx.fillRect(-8 + stride * 0.5, -5, 6, 5);
-          ctx.fillRect(2 - stride * 0.5, -5, 6, 5);
-        } else {
-          ctx.fillStyle = playerBiome === "FINLAND" ? "#78350f" : "#0f172a";
-          ctx.fillRect(-10 + stride, -6, 9, 6);
-          ctx.fillRect(1 - stride, -6, 9, 6);
+        ctx.fillStyle = playerBiome === "FINLAND" ? "#78350f" : "#0f172a";
+        ctx.fillRect(-10 + stride, -6, 9, 6);
+        ctx.fillRect(1 - stride, -6, 9, 6);
 
-          ctx.fillStyle = isIndiaBiome(playerBiome) ? "#92400e" : "#1e3a8a";
-          ctx.fillRect(-8 + stride * 0.4, -15, 7, 10);
-          ctx.fillRect(1 - stride * 0.4, -15, 7, 10);
+        ctx.fillStyle = isIndiaBiome(playerBiome) ? "#92400e" : "#1e3a8a";
+        ctx.fillRect(-8 + stride * 0.4, -15, 7, 10);
+        ctx.fillRect(1 - stride * 0.4, -15, 7, 10);
 
-          ctx.fillStyle = playerBiome === "FINLAND" ? "#003580" : "#059669";
-          ctx.fillRect(-14, -27, 6, 13);
-          ctx.strokeStyle = "#0f172a";
-          ctx.lineWidth = 1.6;
-          ctx.strokeRect(-14, -27, 6, 13);
+        ctx.fillStyle = playerBiome === "FINLAND" ? "#003580" : "#059669";
+        ctx.fillRect(-14, -27, 6, 13);
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(-14, -27, 6, 13);
 
-          if (playerBiome === "NEPAL_HOME") {
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(-9, -28, 18, 14);
-            ctx.strokeRect(-9, -28, 18, 14);
-            ctx.fillStyle = "#1d4ed8";
-            ctx.fillRect(2, -27, 4, 10);
-          } else if (isIndiaBiome(playerBiome)) {
-            ctx.fillStyle = playerBiome === "INDIA_2" && p.wearingGradCap ? "#1e293b" : "#f59e0b";
-            ctx.fillRect(-9, -28, 18, 14);
-            ctx.strokeRect(-9, -28, 18, 14);
-            if (playerBiome === "INDIA_2" && p.wearingGradCap) {
-              ctx.fillStyle = "#fbbf24";
-              ctx.fillRect(-2, -27, 4, 12);
-            }
-          } else if (playerBiome === "NEPAL_INTERN") {
-            ctx.fillStyle = "#1e293b";
-            ctx.fillRect(-9, -28, 18, 14);
-            ctx.strokeRect(-9, -28, 18, 14);
-            ctx.fillStyle = "#10b981";
-            ctx.fillRect(1, -27, 4, 10);
-          } else if (playerBiome === "NEPAL_WORK") {
-            ctx.fillStyle = "#0f766e";
-            ctx.fillRect(-9, -28, 18, 14);
-            ctx.strokeRect(-9, -28, 18, 14);
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(1, -27, 5, 11);
-          } else {
-            ctx.fillStyle = "#dc2626";
-            ctx.fillRect(-10, -29, 20, 15);
-            ctx.strokeRect(-10, -29, 20, 15);
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(-10, -29, 20, 4);
-            ctx.fillStyle = "#003580";
-            ctx.fillRect(-9, -26, 18, 4);
-            if (Math.abs(p.vx) < 10 && !isDancing) {
-              ctx.fillStyle = "#ffffff";
-              ctx.fillRect(9, -24 + waving * 0.5, 6, 7);
-              ctx.strokeRect(9, -24 + waving * 0.5, 6, 7);
-            }
-            if (Math.sin(sim.elapsed * 2.4) > 0.2) {
-              ctx.fillStyle = "rgba(255,255,255,0.75)";
-              ctx.fillRect(11, -35, 7, 5);
-              ctx.fillRect(19, -38, 5, 4);
-            }
-          }
-
-          // Expressive dancing arms
-          ctx.fillStyle = "#f1c27d";
-          ctx.fillRect(8, -26 - waving, 4, 9);
-          if (isDancing) {
-            ctx.fillRect(-13, -28 + waving * 0.4, 4, 9);
-          }
-
-          ctx.fillStyle = "#f1c27d";
-          ctx.fillRect(-8, -40, 16, 12);
-          ctx.strokeRect(-8, -40, 16, 12);
-          if (isIndiaBiome(playerBiome)) {
-            ctx.fillStyle = "#0f172a";
-            ctx.fillRect(-2, -37, 11, 5);
-            ctx.fillStyle = "#fde047";
-            ctx.fillRect(0, -36, 3, 2);
-          } else {
-            const blink = Math.sin(sim.elapsed * 3.1) > 0.96;
-            ctx.fillStyle = "#0f172a";
-            ctx.fillRect(2, blink ? -34 : -36, 3, blink ? 1 : 3);
-          }
-
-          // Headgear: Nepali Dhaka Topi / Graduation Mortarboard / Finnish Beanie
-          if (playerBiome === "NEPAL_HOME") {
-            ctx.fillStyle = "#dc2626";
-            ctx.fillRect(-9, -46, 18, 8);
-            ctx.strokeRect(-9, -46, 18, 8);
-            ctx.fillStyle = "#fef3c7";
-            ctx.fillRect(-5, -45, 4, 4);
-            ctx.fillRect(2, -45, 4, 4);
-          } else if (p.wearingGradCap && playerBiome === "INDIA_2") {
-            // Graduation Mortarboard Cap with Golden Tassel worn on head!
-            const capLift = p.capTossTimer > 0 ? Math.abs(Math.sin(p.capTossTimer * 5)) * 14 : 0;
-            ctx.fillStyle = "#0f172a";
-            ctx.fillRect(-8, -46 - capLift, 16, 6);
-            ctx.fillRect(-13, -49 - capLift, 26, 4);
-            ctx.strokeStyle = "#1e293b";
-            ctx.lineWidth = 1;
-            ctx.strokeRect(-13, -49 - capLift, 26, 4);
+        if (playerBiome === "NEPAL_HOME") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(-9, -28, 18, 14);
+          ctx.strokeRect(-9, -28, 18, 14);
+          ctx.fillStyle = "#1d4ed8";
+          ctx.fillRect(2, -27, 4, 10);
+        } else if (isIndiaBiome(playerBiome)) {
+          ctx.fillStyle = playerBiome === "INDIA_2" && p.wearingGradCap ? "#1e293b" : "#f59e0b";
+          ctx.fillRect(-9, -28, 18, 14);
+          ctx.strokeRect(-9, -28, 18, 14);
+          if (playerBiome === "INDIA_2" && p.wearingGradCap) {
             ctx.fillStyle = "#fbbf24";
-            ctx.fillRect(9, -47 - capLift, 3, 8);
-            ctx.fillRect(-2, -50 - capLift, 4, 2);
-          } else if (isNepalBiome(playerBiome) || isIndiaBiome(playerBiome)) {
-            ctx.fillStyle = "#0f172a";
-            ctx.fillRect(-9, -45, 18, 6);
-            ctx.fillRect(4, -47, 5, 3);
-          } else {
-            ctx.fillStyle = "#003580";
-            ctx.fillRect(-9, -47, 18, 8);
-            ctx.strokeRect(-9, -47, 18, 8);
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(-9, -42, 18, 3);
-            ctx.fillRect(-3, -52, 6, 5);
+            ctx.fillRect(-2, -27, 4, 12);
           }
+        } else if (playerBiome === "NEPAL_INTERN") {
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(-9, -28, 18, 14);
+          ctx.strokeRect(-9, -28, 18, 14);
+          ctx.fillStyle = "#10b981";
+          ctx.fillRect(1, -27, 4, 10);
+        } else if (playerBiome === "NEPAL_WORK") {
+          ctx.fillStyle = "#0f766e";
+          ctx.fillRect(-9, -28, 18, 14);
+          ctx.strokeRect(-9, -28, 18, 14);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(1, -27, 5, 11);
+        } else {
+          ctx.fillStyle = "#dc2626";
+          ctx.fillRect(-10, -29, 20, 15);
+          ctx.strokeRect(-10, -29, 20, 15);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(-10, -29, 20, 4);
+          ctx.fillStyle = "#003580";
+          ctx.fillRect(-9, -26, 18, 4);
+          if (Math.abs(p.vx) < 10 && !isDancing) {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(9, -24 + waving * 0.5, 6, 7);
+            ctx.strokeRect(9, -24 + waving * 0.5, 6, 7);
+          }
+          if (Math.sin(sim.elapsed * 2.4) > 0.2) {
+            ctx.fillStyle = "rgba(255,255,255,0.75)";
+            ctx.fillRect(11, -35, 7, 5);
+            ctx.fillRect(19, -38, 5, 4);
+          }
+        }
+
+        // Expressive dancing arms
+        ctx.fillStyle = "#f1c27d";
+        ctx.fillRect(8, -26 - waving, 4, 9);
+        if (isDancing) {
+          ctx.fillRect(-13, -28 + waving * 0.4, 4, 9);
+        }
+
+        ctx.fillStyle = "#f1c27d";
+        ctx.fillRect(-8, -40, 16, 12);
+        ctx.strokeRect(-8, -40, 16, 12);
+        if (isIndiaBiome(playerBiome)) {
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(-2, -37, 11, 5);
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(0, -36, 3, 2);
+        } else {
+          const blink = Math.sin(sim.elapsed * 3.1) > 0.96;
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(2, blink ? -34 : -36, 3, blink ? 1 : 3);
+        }
+
+        // Headgear: Nepali Dhaka Topi / Graduation Mortarboard / Finnish Beanie
+        if (playerBiome === "NEPAL_HOME") {
+          ctx.fillStyle = "#dc2626";
+          ctx.fillRect(-9, -46, 18, 8);
+          ctx.strokeRect(-9, -46, 18, 8);
+          ctx.fillStyle = "#fef3c7";
+          ctx.fillRect(-5, -45, 4, 4);
+          ctx.fillRect(2, -45, 4, 4);
+        } else if (p.wearingGradCap && playerBiome === "INDIA_2") {
+          // Graduation Mortarboard Cap with Golden Tassel worn on head!
+          const capLift = p.capTossTimer > 0 ? Math.abs(Math.sin(p.capTossTimer * 5)) * 14 : 0;
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(-8, -46 - capLift, 16, 6);
+          ctx.fillRect(-13, -49 - capLift, 26, 4);
+          ctx.strokeStyle = "#1e293b";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-13, -49 - capLift, 26, 4);
+          ctx.fillStyle = "#fbbf24";
+          ctx.fillRect(9, -47 - capLift, 3, 8);
+          ctx.fillRect(-2, -50 - capLift, 4, 2);
+        } else if (isNepalBiome(playerBiome) || isIndiaBiome(playerBiome)) {
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(-9, -45, 18, 6);
+          ctx.fillRect(4, -47, 5, 3);
+        } else {
+          ctx.fillStyle = "#003580";
+          ctx.fillRect(-9, -47, 18, 8);
+          ctx.strokeRect(-9, -47, 18, 8);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(-9, -42, 18, 3);
+          ctx.fillRect(-3, -52, 6, 5);
         }
 
         // Dance sparkles around character
@@ -2797,9 +2793,9 @@ export function MarioWorld({
 
   return (
     <section id="world" className="section-block" aria-label="My journey interactive stage">
-      <div className="section-header-row">
+      <ScrollReveal className="section-header-row">
         <div>
-          <p className="section-kicker">01.</p>
+          <p className="section-kicker">Interactive Chronicle</p>
           <h2 className="section-title">My Journey</h2>
         </div>
 
@@ -2810,34 +2806,17 @@ export function MarioWorld({
         >
           {autoTour ? "Pause Story Tour" : "Auto-Play Journey"}
         </button>
-      </div>
+      </ScrollReveal>
 
       {/* Scoped Retro 2D Game Console */}
-      <div className="world-card gamer-frame" ref={stageWrapRef}>
+      <ParallaxLayer yRange={[26, -14]} scaleRange={[0.975, 1]}>
+        <div className="world-card gamer-frame" ref={stageWrapRef}>
         <div className="world-hud">
           <div className="minimap" aria-label={`Journey progress ${playerPct}%`}>
             <span className="minimap-fill" style={{ width: `${playerPct}%` }} />
           </div>
 
           <div className="hud-controls">
-            <button
-              type="button"
-              className="hud-btn"
-              onClick={toggleAutoTour}
-              aria-pressed={autoTour}
-            >
-              {autoTour ? "Pause Tour" : "Auto-Tour"}
-            </button>
-            <button
-              type="button"
-              className="hud-btn"
-              onClick={() => {
-                playTapSfx();
-                setSkin((s) => (s === "ritesh" ? "ritbot" : "ritesh"));
-              }}
-            >
-              {skin === "ritesh" ? "Ritesh" : "Ritbot"}
-            </button>
             <button type="button" className="hud-btn" onClick={toggleMusic} aria-pressed={musicOn && !muted}>
               {musicOn && !muted ? "Music On" : "Music Off"}
             </button>
@@ -2948,6 +2927,7 @@ export function MarioWorld({
           </div>
         </div>
       </div>
+      </ParallaxLayer>
     </section>
   );
 }

@@ -5,6 +5,11 @@ import { playTapSfx } from "./arcade-sound";
 import { SKILL_LOGOS } from "./capability-data";
 import { CapabilityTree3D } from "./capability-tree-3d";
 import { CERTIFICATIONS, SKILL_GROUPS } from "./portfolio-data";
+import {
+  MarqueeParallaxDrift,
+  ParallaxLayer,
+  ScrollReveal,
+} from "./scroll-parallax";
 
 const MARQUEE_ROW_A = SKILL_LOGOS.slice(0, 13);
 const MARQUEE_ROW_B = SKILL_LOGOS.slice(13);
@@ -16,7 +21,7 @@ export function CapabilityTree() {
 
   return (
     <section id="skills" className="section-block" aria-label="My skills and interactive 3D tree">
-      <div className="section-header-row">
+      <ScrollReveal className="section-header-row">
         <div>
           <p className="section-kicker">03. My Skills</p>
           <h2 className="section-title">Skills across my stack.</h2>
@@ -51,11 +56,13 @@ export function CapabilityTree() {
             List View
           </button>
         </div>
-      </div>
+      </ScrollReveal>
 
       {viewMode === "tree" ? (
         <div className="tree-3d-shell">
-          <CapabilityTree3D activeLeafId={selectedLeafId} onSelectLeaf={setSelectedLeafId} />
+          <ParallaxLayer yRange={[16, -12]} scaleRange={[0.98, 1]}>
+            <CapabilityTree3D activeLeafId={selectedLeafId} onSelectLeaf={setSelectedLeafId} />
+          </ParallaxLayer>
         </div>
       ) : (
         <div className="skills-matrix">
@@ -70,7 +77,7 @@ export function CapabilityTree() {
       )}
 
       <div className="skills-marquee-wrap" aria-label="Technologies and engineering tools carousel">
-        <div className="skills-marquee-row">
+        <MarqueeParallaxDrift direction="left">
           <div className="skills-marquee-track track-left">
             {[...MARQUEE_ROW_A, ...MARQUEE_ROW_A].map((item, idx) => (
               <button
@@ -95,9 +102,9 @@ export function CapabilityTree() {
               </button>
             ))}
           </div>
-        </div>
+        </MarqueeParallaxDrift>
 
-        <div className="skills-marquee-row">
+        <MarqueeParallaxDrift direction="right">
           <div className="skills-marquee-track track-right">
             {[...MARQUEE_ROW_B, ...MARQUEE_ROW_B].map((item, idx) => (
               <button
@@ -122,7 +129,7 @@ export function CapabilityTree() {
               </button>
             ))}
           </div>
-        </div>
+        </MarqueeParallaxDrift>
       </div>
 
       <div id="training" className="collapsible-section">

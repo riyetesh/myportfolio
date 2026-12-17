@@ -13,16 +13,18 @@ export type Project = {
   year: string;
   category: string;
   tagline: string;
+  brief: string;
   role: string;
   problem: string;
   contribution: string;
   technologies: string[];
   outcome: string;
-  logo: string;
-  logoAlt: string;
+  image?: string;
+  imageAlt?: string;
   live?: { label: string; href: string };
   video?: { src?: string; poster?: string; duration: string; cue: string };
   accent: string;
+  highlights: { label: string; value: string }[];
   stages: ProjectStage[];
   designed: string[];
   developed: string[];
@@ -41,6 +43,8 @@ export const PROJECTS: Project[] = [
     year: "2026",
     category: "OT Security & Maritime Safety",
     tagline: "I built a unified marine vessel fire-safety and PLC/SCADA threat monitoring console.",
+    brief:
+      "Unifies vessel fire-safety sensors and PLC/SCADA OT threat alerts into one role-based bridge console. Built so watch officers, engineers, and auditors can verify anomalies and log escalations without switching panels.",
     role: "Systems & Full-Stack Engineer",
     problem:
       "Ships often separate fire-alarm telemetry from OT network monitoring, slowing crew response when PLC/SCADA anomalies happen.",
@@ -48,9 +52,12 @@ export const PROJECTS: Project[] = [
     technologies: ["Python", "TypeScript", "React", "SQL", "SCADA / OT"],
     outcome:
       "I created one role-based dashboard for fire monitoring, OT threat detection, incident escalation, and audit reporting.",
-    logo: "/assets/generated/marisafe_brand_logo.jpg",
-    logoAlt: "Marisafe brand logo",
     accent: "#dc2626",
+    highlights: [
+      { label: "Domain", value: "Maritime deck fire safety & OT link defense" },
+      { label: "Architecture", value: "Role-scoped bridge, engineer & auditor views" },
+      { label: "Verification", value: "Modbus/PLC anomaly rules + SLA escalation log" },
+    ],
     stages: [
       {
         name: "Operational Hazard Analysis",
@@ -109,6 +116,8 @@ export const PROJECTS: Project[] = [
     year: "2026",
     category: "AI Healthcare & Telemedicine",
     tagline: "I built an SVM-powered telemedicine app connecting patients, clinicians, and admins.",
+    brief:
+      "Connects patients, clinicians, and administrators inside one live telemedicine workflow. Uses a deterministic SVM classifier to guide patient intake to the right specialist while keeping clinicians in control.",
     role: "Full-Stack & ML Developer",
     problem:
       "Patients struggle to pick the right specialist early, while clinicians spend intake time sorting unstructured symptom notes.",
@@ -116,10 +125,13 @@ export const PROJECTS: Project[] = [
     technologies: ["Python", "scikit-learn (SVM)", "React", "Node.js", "MySQL"],
     outcome:
       "I shipped an accessible telemedicine platform uniting patient intake, SVM symptom routing, clinician diagnostics, and admin oversight.",
-    logo: "/assets/aistudio/1_58817b38.jpg",
-    logoAlt: "helloDoc logo",
     live: { label: "Live app", href: "https://hellodoc-lfx5.onrender.com/" },
     accent: "#2563eb",
+    highlights: [
+      { label: "ML Pipeline", value: "Deterministic scikit-learn SVM symptom classifier" },
+      { label: "Architecture", value: "Connected patient, clinician & admin consoles" },
+      { label: "Deployment", value: "Hosted live in production on Render with MySQL" },
+    ],
     stages: [
       {
         name: "Clinical Intake Gap",
@@ -178,6 +190,8 @@ export const PROJECTS: Project[] = [
     year: "2024",
     category: "Computer Vision System",
     tagline: "I engineered a low-cost LBPH + Haar cascade attendance app for modest lab PCs.",
+    brief:
+      "Offline desktop attendance system combining OpenCV Haar Cascade detection with LBPH recognition. Tuned to run smoothly on standard classroom CPUs with one-click CSV roll-call export.",
     role: "Developer",
     problem:
       "Manual classroom roll-call wastes minutes each session, while heavy deep-learning vision models stall on low-end school hardware.",
@@ -185,10 +199,13 @@ export const PROJECTS: Project[] = [
     technologies: ["Python", "OpenCV (LBPH · Haar)", "CustomTkinter", "SQL"],
     outcome:
       "I built an offline facial recognition attendance tool that runs smoothly on budget CPUs with a clean desktop UI for non-technical staff.",
-    logo: "/assets/aistudio/4_b1830e5e.jpg",
-    logoAlt: "Attendsure logo",
     live: { label: "Source", href: "https://github.com/riyetesh/Attendsure" },
     accent: "#d97706",
+    highlights: [
+      { label: "Vision Stack", value: "OpenCV Haar Cascade + LBPH local recognition" },
+      { label: "Constraint", value: "100% offline inference tuned for budget CPU PCs" },
+      { label: "Operator UX", value: "CustomTkinter desktop console + 1-click CSV export" },
+    ],
     stages: [
       {
         name: "Hardware Constraint",

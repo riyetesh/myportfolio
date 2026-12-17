@@ -205,6 +205,18 @@ export function CapabilityTree3D({
   useEffect(() => {
     selectedRef.current = activeLeafId;
     onSelectRef.current = onSelectLeaf;
+    const node = nodesMapRef.current.get(activeLeafId);
+    if (node) {
+      setActiveBranchFilter((prev) => (prev === "all" || prev === node.branchId ? prev : node.branchId));
+      const br = branchesMapRef.current.get(node.branchId);
+      if (br) {
+        cameraGoalRef.current = {
+          active: true,
+          pos: br.focusCamPos.clone(),
+          lookAt: br.focusTarget.clone(),
+        };
+      }
+    }
   }, [activeLeafId, onSelectLeaf]);
 
   useEffect(() => {

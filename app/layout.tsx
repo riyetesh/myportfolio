@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   },
   description:
     "Portfolio of Ritesh Yadav: Software Engineer and M.Sc. Tech ICT student (Data Analytics, minor in Automation Engineering) at the University of Turku, Finland.",
+  openGraph: {
+    title: "Ritesh Yadav · Software, Data Analytics & Automation Engineer",
+    description:
+      "Software Engineer and M.Sc. Tech ICT student (Data Analytics & Automation) at the University of Turku, Finland.",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {
