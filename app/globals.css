@@ -3680,3 +3680,2330 @@ html.lenis body {
     display: none;
   }
 }
+
+/* ─── Interactive macOS Desktop Section (Liquid Glass) ─── */
+.macos-section {
+  display: grid;
+  gap: 24px;
+  scroll-margin-top: 84px;
+}
+
+.macos-section-intro {
+  display: grid;
+  gap: 8px;
+  max-width: 680px;
+}
+
+.macos-section-intro h2 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.macos-section-intro p:last-child {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.macos-desktop-shell {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, 75vh, 730px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 32px 78px rgba(15, 23, 42, 0.24),
+    0 4px 16px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  background: #1b0e2e;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-body), sans-serif;
+}
+
+.macos-desktop-shell.is-wp-light {
+  background: #e5eef9;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.macos-desktop-shell.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  height: 100dvh;
+  width: 100vw;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.macos-wallpaper-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Liquid Glass Surface Material ─── */
+.macos-liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(246, 246, 250, 0.56) 100%
+  );
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -0.5px 0 rgba(15, 23, 42, 0.08);
+}
+
+/* ─── macOS Liquid Glass Menu Bar ─── */
+.macos-menubar {
+  position: relative;
+  z-index: 60;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.96);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(22, 12, 34, 0.34) 100%
+  );
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.macos-desktop-shell.is-wp-light .macos-menubar {
+  color: #1d1d1f;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(244, 247, 252, 0.56) 100%
+  );
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.macos-menubar-left,
+.macos-menubar-right {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.macos-active-app {
+  font-weight: 700;
+  padding: 4px 8px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.macos-menu-anchor {
+  position: relative;
+}
+
+.macos-menubar-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background-color 110ms ease;
+}
+
+.macos-menubar-btn:hover,
+.macos-menubar-btn.is-open {
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+.macos-desktop-shell.is-wp-light .macos-menubar-btn:hover,
+.macos-desktop-shell.is-wp-light .macos-menubar-btn.is-open {
+  background: rgba(15, 23, 42, 0.09);
+  box-shadow: none;
+}
+
+.macos-apple-btn {
+  padding: 0 9px;
+}
+
+.macos-status-icon {
+  padding: 0 6px;
+}
+
+.macos-clock {
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding-left: 6px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.macos-dropdown {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  min-width: 212px;
+  padding: 5px;
+  border-radius: 12px;
+  color: #1d1d1f;
+  display: grid;
+  gap: 1px;
+  z-index: 80;
+}
+
+.macos-dropdown button {
+  border: none;
+  background: transparent;
+  color: #1d1d1f;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 90ms ease, color 90ms ease;
+}
+
+.macos-dropdown button:hover:not(:disabled) {
+  background: #0a68e5;
+  color: #ffffff;
+}
+
+.macos-dropdown button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.macos-dropdown-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.macos-context-menu {
+  z-index: 75;
+}
+
+.macos-popover {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  width: 248px;
+  padding: 13px;
+  border-radius: 16px;
+  color: #1d1d1f;
+  z-index: 80;
+  display: grid;
+  gap: 9px;
+}
+
+.macos-popover-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.macos-battery-popover p {
+  font-size: 0.74rem;
+  color: #4b5563;
+}
+
+.macos-control-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #3f3f46;
+}
+
+.macos-slider {
+  width: 100%;
+  accent-color: #0a68e5;
+  cursor: pointer;
+}
+
+.macos-control-wp-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.macos-control-wp-row button {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  color: #1d1d1f;
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.macos-control-wp-row button.is-active {
+  background: #0a68e5;
+  border-color: #0a68e5;
+  color: #ffffff;
+}
+
+.macos-control-toggle {
+  border: none;
+  background: rgba(255, 255, 255, 0.56);
+  color: #1d1d1f;
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: background-color 120ms ease;
+}
+
+.macos-control-toggle:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* ─── Desktop Stage & Right-Aligned Icons ─── */
+.macos-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.macos-desktop-icons {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  bottom: 92px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, auto);
+  align-content: start;
+  gap: 10px 14px;
+  z-index: 5;
+  direction: rtl;
+}
+
+.macos-desktop-icon {
+  direction: ltr;
+  width: 82px;
+  padding: 7px 5px 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff;
+  transition:
+    background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-desktop-shell.is-wp-light .macos-desktop-icon {
+  color: #1d1d1f;
+}
+
+.macos-desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.macos-desktop-icon.is-selected {
+  background: rgba(10, 104, 229, 0.38);
+  border-color: rgba(147, 197, 253, 0.62);
+}
+
+.macos-desktop-icon-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.34));
+}
+
+.macos-desktop-shell.is-wp-light .macos-desktop-icon-art {
+  filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.18));
+}
+
+.macos-desktop-icon-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.24;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.82);
+  padding: 1px 5px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.macos-desktop-shell.is-wp-light .macos-desktop-icon-label {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.macos-desktop-icon.is-selected .macos-desktop-icon-label {
+  background: #0a68e5;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.macos-selection-bar {
+  position: absolute;
+  left: 16px;
+  bottom: 92px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 13px;
+  border-radius: 999px;
+  color: #1d1d1f;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.macos-selection-bar button {
+  border: none;
+  background: #0a68e5;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: background-color 120ms ease;
+}
+
+.macos-selection-bar button:hover {
+  background: #0055cc;
+}
+
+/* ─── Liquid Glass Floating Windows ─── */
+.macos-window-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(252, 252, 254, 0.88);
+  color: #1d1d1f;
+  backdrop-filter: blur(26px) saturate(195%);
+  -webkit-backdrop-filter: blur(26px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.macos-window-frame.is-interacting {
+  will-change: transform, width, height;
+}
+
+.macos-window.is-focused {
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.36),
+    0 0 0 0.5px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.macos-window.is-dark {
+  background: rgba(18, 18, 22, 0.9);
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.macos-window-frame.is-maximized {
+  inset: 8px 8px 88px 8px !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+}
+
+.macos-window-titlebar {
+  height: 38px;
+  flex-shrink: 0;
+  padding: 0 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(242, 242, 247, 0.56) 100%
+  );
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  cursor: grab;
+  touch-action: none;
+}
+
+.macos-window-titlebar:active {
+  cursor: grabbing;
+}
+
+.macos-window.is-dark .macos-window-titlebar {
+  background: linear-gradient(
+    180deg,
+    rgba(46, 46, 52, 0.85) 0%,
+    rgba(28, 28, 32, 0.78) 100%
+  );
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+.macos-titlebar-side.is-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.macos-titlebar-side.is-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ─── Mathematically Centered Authentic macOS Traffic Lights ─── */
+.macos-traffic-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 0;
+}
+
+.macos-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: transparent;
+  background: rgba(15, 23, 42, 0.14);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    transform 100ms ease;
+}
+
+.macos-window.is-dark .macos-light {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.macos-light svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.macos-window.is-focused .macos-light.is-close,
+.macos-traffic-lights:hover .macos-light.is-close,
+.macos-light.is-close.is-always-active {
+  background: #ff5f57;
+  border-color: rgba(224, 68, 62, 0.65);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+.macos-window.is-focused .macos-light.is-min,
+.macos-traffic-lights:hover .macos-light.is-min {
+  background: #febc2e;
+  border-color: rgba(222, 161, 35, 0.65);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+.macos-window.is-focused .macos-light.is-zoom,
+.macos-traffic-lights:hover .macos-light.is-zoom {
+  background: #28c840;
+  border-color: rgba(26, 171, 41, 0.65);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.32);
+}
+
+.macos-traffic-lights:hover .macos-light,
+.macos-light:focus-visible {
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.macos-light:active {
+  transform: scale(0.92);
+}
+
+.macos-window-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.macos-window-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: text;
+}
+
+.macos-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  z-index: 6;
+  touch-action: none;
+}
+
+.macos-resize-handle::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid rgba(15, 23, 42, 0.24);
+  border-bottom: 1.5px solid rgba(15, 23, 42, 0.24);
+  border-bottom-right-radius: 2px;
+}
+
+.macos-window.is-dark .macos-resize-handle::after {
+  border-right-color: rgba(255, 255, 255, 0.32);
+  border-bottom-color: rgba(255, 255, 255, 0.32);
+}
+
+/* ─── Window Internal Layouts & Smooth Scrolling ─── */
+.macos-finder-shell {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.macos-finder-sidebar {
+  background: rgba(242, 242, 248, 0.62);
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.macos-sidebar-heading {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6e6e73;
+  padding: 4px 8px 3px;
+  letter-spacing: 0.01em;
+}
+
+.macos-sidebar-item {
+  border: none;
+  background: transparent;
+  color: #1d1d1f;
+  padding: 6px 8px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.macos-sidebar-item:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.macos-sidebar-item.is-active {
+  background: rgba(10, 104, 229, 0.14);
+  color: #0055b8;
+  font-weight: 600;
+}
+
+.macos-sidebar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.macos-sidebar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.macos-finder-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.macos-finder-toolbar {
+  height: 42px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(250, 250, 252, 0.85);
+}
+
+.macos-toolbar-nav,
+.macos-toolbar-right,
+.macos-cv-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.macos-toolbar-nav button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #1d1d1f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.macos-toolbar-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.macos-finder-crumb {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.macos-finder-search {
+  width: 118px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 0.74rem;
+  outline: none;
+  transition: width 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
+}
+
+.macos-finder-search:focus {
+  width: 148px;
+  border-color: #0a68e5;
+}
+
+.macos-segmented {
+  display: inline-flex;
+  padding: 2px;
+  background: rgba(15, 23, 42, 0.07);
+  border-radius: 8px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.macos-segmented button {
+  border: none;
+  background: transparent;
+  color: #424245;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.macos-segmented button.is-active {
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.macos-finder-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+}
+
+.macos-finder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 14px;
+}
+
+.macos-finder-tile {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 10px 8px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #1d1d1f;
+  transition: background-color 140ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-finder-tile:hover {
+  background: rgba(10, 104, 229, 0.09);
+  transform: translateY(-1px);
+}
+
+.macos-finder-tile-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.macos-finder-tile-meta {
+  font-size: 0.68rem;
+  color: #6e6e73;
+}
+
+.macos-finder-list {
+  display: grid;
+  gap: 2px;
+}
+
+.macos-finder-list-head {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  padding: 6px 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6e6e73;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.macos-finder-list-row {
+  border: none;
+  background: transparent;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 7px;
+  text-align: left;
+  font-size: 0.8rem;
+  color: #1d1d1f;
+  transition: background-color 110ms ease;
+}
+
+.macos-finder-list-row:not(.is-static):hover {
+  background: rgba(10, 104, 229, 0.09);
+}
+
+.macos-row-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.macos-row-muted {
+  color: #6e6e73;
+  font-size: 0.75rem;
+}
+
+.macos-finder-status {
+  height: 28px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #6e6e73;
+  background: rgba(250, 250, 252, 0.88);
+}
+
+.macos-embedded-view .macos-pane {
+  padding: 2px;
+  background: transparent;
+}
+
+/* ─── Content Panes ─── */
+.macos-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.macos-pane-head,
+.macos-pane-head-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.macos-pane-head-row {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.macos-pane h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.macos-pane h4 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.macos-meta-line {
+  font-size: 0.76rem;
+  color: #6e6e73;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.macos-body-copy {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #3a3a3c;
+}
+
+.macos-about-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.macos-about-avatar-wrap {
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  flex-shrink: 0;
+}
+
+.macos-about-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.macos-about-role {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #1d1d1f;
+  margin: 2px 0;
+}
+
+.macos-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.macos-btn-blue,
+.macos-btn-neutral,
+.macos-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+
+.macos-btn-blue:active,
+.macos-btn-neutral:active,
+.macos-btn-danger:active {
+  transform: scale(0.97);
+}
+
+.macos-btn-blue {
+  background: #0a68e5;
+  color: #ffffff;
+}
+
+.macos-btn-blue:hover {
+  background: #0055cc;
+}
+
+.macos-btn-neutral {
+  background: #f2f2f7;
+  color: #1d1d1f;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.macos-btn-neutral:hover {
+  background: #e5e5ea;
+}
+
+.macos-btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.macos-inline-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0a68e5;
+  cursor: pointer;
+}
+
+.macos-inline-link:hover {
+  text-decoration: underline;
+}
+
+.macos-kv-list {
+  display: grid;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.macos-kv-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  font-size: 0.8rem;
+}
+
+.macos-kv-row > span:first-child {
+  color: #6e6e73;
+  font-weight: 500;
+}
+
+.macos-kv-row a {
+  color: #0a68e5;
+}
+
+.macos-quick-folders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.macos-quick-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f8f9fb;
+  border-radius: 11px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  transition: background-color 140ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-quick-card:hover {
+  background: #edf4ff;
+  transform: translateY(-1px);
+}
+
+.macos-record-list {
+  display: grid;
+}
+
+.macos-record-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.macos-record-row:first-child {
+  padding-top: 4px;
+}
+
+.macos-record-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.macos-record-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.macos-record-logo img.is-inverted {
+  filter: invert(1);
+}
+
+.macos-record-body {
+  display: grid;
+  gap: 4px;
+}
+
+.macos-record-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.macos-record-role {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #424245;
+}
+
+.macos-record-copy {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #52525b;
+}
+
+.macos-bullet-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 2px;
+  font-size: 0.78rem;
+  color: #424245;
+}
+
+.macos-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.macos-skill-group {
+  padding: 14px;
+  border-radius: 11px;
+  background: #f6f7fa;
+  display: grid;
+  gap: 6px;
+}
+
+.macos-skill-inline-list {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1d1d1f;
+  line-height: 1.55;
+}
+
+.macos-divider-section {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  padding-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.macos-applied-list,
+.macos-stage-list {
+  display: grid;
+  gap: 10px;
+}
+
+.macos-applied-row {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  display: grid;
+  gap: 3px;
+}
+
+.macos-applied-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}
+
+.macos-stage-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.macos-stage-idx {
+  color: #0a68e5;
+  font-weight: 600;
+}
+
+/* ─── Photos, Notes, Terminal, Safari, Mail, CV Preview, Settings ─── */
+.macos-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.macos-photo-tile {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f8f9fb;
+  border-radius: 10px;
+  padding: 6px;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  overflow: hidden;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
+}
+
+.macos-photo-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+}
+
+.macos-photo-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.macos-photo-tile span {
+  font-size: 0.72rem;
+  color: #424245;
+  padding: 0 2px 2px;
+}
+
+.macos-photo-lightbox {
+  display: grid;
+  gap: 12px;
+}
+
+.macos-photo-lightbox img {
+  width: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.macos-photo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.macos-notes-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 4px;
+}
+
+.macos-note-add-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1d1d1f;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.macos-note-add-btn:hover {
+  background: #ffffff;
+}
+
+.macos-notes-editor {
+  padding: 18px;
+  gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.macos-notes-editor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.macos-notes-title-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1d1d1f;
+  padding: 0;
+}
+
+.macos-notes-editor textarea {
+  flex: 1;
+  min-height: 240px;
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #1d1d1f;
+}
+
+.macos-note-list-item {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 7px;
+  text-align: left;
+  display: grid;
+  gap: 2px;
+  transition: background-color 110ms ease;
+}
+
+.macos-note-list-item strong {
+  font-size: 0.78rem;
+  color: #1d1d1f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.macos-note-list-item span {
+  font-size: 0.68rem;
+  color: #6e6e73;
+}
+
+.macos-note-list-item.is-active {
+  background: #fef3c7;
+}
+
+.macos-terminal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px;
+  background: rgba(14, 14, 18, 0.92);
+  color: #e4e4e7;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.macos-terminal-line {
+  margin: 0 0 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+}
+
+.macos-terminal-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.macos-terminal-prompt {
+  color: #4ade80;
+  white-space: nowrap;
+}
+
+.macos-terminal-form input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f4f4f5;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.macos-safari-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.macos-safari-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(245, 245, 248, 0.9);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.macos-safari-address {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  font-size: 0.76rem;
+  color: #424245;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.macos-safari-bookmarks {
+  display: flex;
+  gap: 4px;
+  padding: 6px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  overflow-x: auto;
+}
+
+.macos-safari-bookmarks button {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #424245;
+  white-space: nowrap;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.macos-safari-bookmarks button.is-active {
+  background: rgba(10, 104, 229, 0.12);
+  color: #0055b8;
+  font-weight: 600;
+}
+
+.macos-safari-feature {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f5f7fb;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.macos-safari-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.macos-safari-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8f9fb;
+  text-align: left;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.macos-safari-card:hover {
+  background: #edf4ff;
+}
+
+.macos-safari-card.is-active {
+  border-color: #0a68e5;
+  background: #eff6ff;
+}
+
+.macos-safari-glyph {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #0a68e5;
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.macos-safari-glyph.is-lg {
+  width: 48px;
+  height: 48px;
+  font-size: 1.2rem;
+  border-radius: 12px;
+}
+
+.macos-safari-card strong {
+  display: block;
+  font-size: 0.8rem;
+  color: #1d1d1f;
+}
+
+.macos-safari-card p {
+  font-size: 0.68rem;
+  color: #6e6e73;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120px;
+}
+
+.macos-mail-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 14px 16px;
+  gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.macos-mail-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.8rem;
+}
+
+.macos-mail-field span,
+.macos-mail-field label {
+  width: 58px;
+  color: #6e6e73;
+  flex-shrink: 0;
+}
+
+.macos-mail-field input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.8rem;
+  color: #1d1d1f;
+}
+
+.macos-mail-textarea {
+  flex: 1;
+  min-height: 150px;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 8px 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #1d1d1f;
+}
+
+.macos-mail-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* ─── Browser-Safe Native macOS Preview CV Sheet ─── */
+.macos-cv-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.macos-cv-toolbar {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 42px;
+  padding: 6px 12px;
+}
+
+.macos-cv-canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: #3a3a40;
+  padding: 20px 18px 28px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.macos-cv-sheet {
+  width: min(640px, 100%);
+  background: #ffffff;
+  color: #18181b;
+  padding: 28px 30px;
+  border-radius: 4px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+  display: grid;
+  gap: 16px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-cv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #18181b;
+}
+
+.macos-cv-header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #18181b;
+}
+
+.macos-cv-headline {
+  font-size: 0.78rem;
+  color: #3f3f46;
+  margin-top: 2px;
+}
+
+.macos-cv-contact {
+  display: grid;
+  gap: 2px;
+  font-size: 0.7rem;
+  color: #52525b;
+  text-align: right;
+}
+
+.macos-cv-contact a {
+  color: #0a68e5;
+}
+
+.macos-cv-section {
+  display: grid;
+  gap: 7px;
+}
+
+.macos-cv-section h2 {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0a68e5;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.macos-cv-section p {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #27272a;
+}
+
+.macos-cv-item {
+  display: grid;
+  gap: 1px;
+}
+
+.macos-cv-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: #18181b;
+}
+
+.macos-cv-item-top span {
+  font-size: 0.72rem;
+  color: #52525b;
+  white-space: nowrap;
+}
+
+.macos-cv-sub {
+  color: #52525b !important;
+  font-size: 0.72rem !important;
+}
+
+.macos-cv-skills {
+  display: grid;
+  gap: 4px;
+}
+
+/* ─── Settings & Native macOS Switch Toggle ─── */
+.macos-wp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.macos-wp-card {
+  border: 2px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8px;
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.macos-wp-card:hover {
+  transform: translateY(-1px);
+}
+
+.macos-wp-card.is-active {
+  border-color: #0a68e5;
+}
+
+.macos-wp-swatch {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+}
+
+.macos-wp-card strong {
+  font-size: 0.78rem;
+  color: #1d1d1f;
+}
+
+.macos-wp-card > span:last-child {
+  font-size: 0.69rem;
+  color: #6e6e73;
+}
+
+.macos-settings-toggles {
+  gap: 14px;
+}
+
+.macos-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+
+.macos-toggle-row > span {
+  display: grid;
+  gap: 1px;
+}
+
+.macos-toggle-row small {
+  color: #6e6e73;
+  font-size: 0.72rem;
+}
+
+.macos-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  padding: 2px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(15, 23, 42, 0.16);
+  flex-shrink: 0;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-switch.is-on {
+  background: #0a68e5;
+}
+
+.macos-switch-knob {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+  transform: translateX(0);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-switch.is-on .macos-switch-knob {
+  transform: translateX(18px);
+}
+
+.macos-trash-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #6e6e73;
+  font-size: 0.86rem;
+}
+
+/* ─── Launchpad, Spotlight & About Portfolio ─── */
+.macos-launchpad-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  background: rgba(18, 12, 28, 0.56);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  padding: 28px 24px 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.macos-launchpad-search input {
+  width: min(280px, 80vw);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.8rem;
+  outline: none;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.macos-launchpad-search input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.macos-launchpad-grid {
+  width: min(760px, 100%);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 20px 16px;
+}
+
+.macos-launchpad-item {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-launchpad-item:hover {
+  transform: scale(1.08);
+}
+
+.macos-launchpad-icon {
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.34));
+}
+
+.macos-spotlight-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 72px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.macos-spotlight-bar {
+  width: min(540px, 92%);
+  border-radius: 16px;
+  overflow: hidden;
+  color: #1d1d1f;
+}
+
+.macos-spotlight-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  color: #3f3f46;
+}
+
+.macos-spotlight-input-row input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.96rem;
+  color: #1d1d1f;
+}
+
+.macos-spotlight-results {
+  max-height: 290px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+}
+
+.macos-spotlight-row {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: background-color 90ms ease, color 90ms ease;
+}
+
+.macos-spotlight-row.is-highlighted {
+  background: #0a68e5;
+  color: #ffffff;
+}
+
+.macos-spotlight-row.is-highlighted small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.macos-spotlight-text {
+  display: grid;
+  gap: 1px;
+}
+
+.macos-spotlight-text strong {
+  font-size: 0.82rem;
+}
+
+.macos-spotlight-text small {
+  font-size: 0.72rem;
+  color: #52525b;
+}
+
+.macos-spotlight-empty {
+  padding: 18px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #6e6e73;
+}
+
+.macos-aboutmac-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(328px, 88%);
+  z-index: 75;
+  padding: 24px 20px 20px;
+  border-radius: 18px;
+  color: #1d1d1f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.macos-aboutmac-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.macos-aboutmac-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.macos-aboutmac-specs {
+  width: 100%;
+  margin: 6px 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  display: grid;
+  gap: 5px;
+  font-size: 0.74rem;
+}
+
+.macos-aboutmac-specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.macos-aboutmac-specs span {
+  color: #52525b;
+}
+
+.macos-toast {
+  position: absolute;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 78;
+  padding: 7px 15px;
+  border-radius: 999px;
+  color: #1d1d1f;
+  font-size: 0.76rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* ─── Liquid Glass Floating macOS Dock (120fps Continuous Magnification) ─── */
+.macos-dock-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 68;
+  padding: 0 12px;
+}
+
+.macos-dock {
+  --dock-sheen-x: 50%;
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 60px;
+  padding: 0 12px 9px;
+  border-radius: 21px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(30, 18, 38, 0.36) 52%,
+    rgba(20, 12, 28, 0.44) 100%
+  );
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.16);
+  max-width: 100%;
+  overflow: visible;
+}
+
+.macos-desktop-shell.is-wp-light .macos-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(240, 245, 252, 0.54) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 18px 38px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.macos-dock-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    130px 60px at var(--dock-sheen-x) 0%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.macos-dock:hover .macos-dock-sheen {
+  opacity: 1;
+}
+
+.macos-dock-item {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.macos-dock-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: bottom center;
+  will-change: transform;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.34));
+}
+
+.macos-dock-item.is-bouncing .macos-dock-icon-box {
+  animation: macosDockBounce 440ms cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+@keyframes macosDockBounce {
+  0%,
+  100% {
+    margin-bottom: 0;
+  }
+  40% {
+    margin-bottom: 14px;
+  }
+  70% {
+    margin-bottom: 3px;
+  }
+}
+
+.macos-dock-tooltip {
+  position: absolute;
+  bottom: calc(100% + 20px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(20, 20, 26, 0.88);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
+  transition: opacity 140ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-dock-item:hover .macos-dock-tooltip,
+.macos-dock-item:focus-visible .macos-dock-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.macos-dock-dot {
+  position: absolute;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+}
+
+.macos-desktop-shell.is-wp-light .macos-dock-dot {
+  background: #1d1d1f;
+  box-shadow: none;
+}
+
+.macos-dock-divider {
+  width: 1px;
+  height: 36px;
+  align-self: center;
+  margin: 4px 4px 0;
+  background: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.macos-desktop-shell.is-wp-light .macos-dock-divider {
+  background: rgba(15, 23, 42, 0.16);
+}
+
+/* ─── Responsive Mobile / Tablet ─── */
+@media (max-width: 767px) {
+  .macos-desktop-shell {
+    height: 610px;
+    border-radius: 16px;
+  }
+
+  .macos-menubar-desktop-only {
+    display: none;
+  }
+
+  .macos-desktop-icons {
+    top: 16px;
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    direction: ltr;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    justify-items: center;
+    gap: 10px 6px;
+  }
+
+  .macos-desktop-icon {
+    width: 100%;
+    max-width: 96px;
+  }
+
+  .macos-window-frame {
+    inset: 8px 8px 82px 8px !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+  .macos-resize-handle {
+    display: none;
+  }
+
+  .macos-finder-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .macos-finder-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    padding: 6px;
+  }
+
+  .macos-sidebar-heading {
+    display: none;
+  }
+
+  .macos-sidebar-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .macos-quick-folders,
+  .macos-skills-grid,
+  .macos-wp-grid,
+  .macos-safari-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .macos-safari-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .macos-cv-contact {
+    text-align: left;
+  }
+
+  .macos-cv-sheet {
+    padding: 18px 16px;
+  }
+
+  .macos-photos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .macos-kv-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .macos-dock {
+    overflow-x: auto;
+    gap: 4px;
+    padding: 0 8px 8px;
+    height: 56px;
+  }
+
+  .macos-dock-item {
+    width: 42px !important;
+  }
+
+  .macos-selection-bar {
+    display: none;
+  }
+}
+
+

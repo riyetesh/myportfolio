@@ -2,22 +2,21 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { playCoinSfx } from "../components/arcade-sound";
-import { CapabilityTree } from "../components/capability-tree";
 import {
   KonamiOverlay,
   TerminalOverlay,
   useKonami,
 } from "../components/easter-eggs";
 import { HeroSection } from "../components/hero-section";
-import { JourneyTimeline } from "../components/journey-timeline";
 import { KeloFooter } from "../components/kelo-footer";
+import { MacosDesktop } from "../components/macos-desktop";
 import { MarioWorld } from "../components/mario-world";
 import {
   JOURNEY_ITEMS,
   PROFILE,
   PROJECTS,
 } from "../components/portfolio-data";
-import { Projects } from "../components/projects";
+import { CaseStudyModal } from "../components/projects";
 import {
   ScrollProgressLine,
   SmoothScrollManager,
@@ -27,10 +26,10 @@ import {
 export default function Home() {
   const [unlockedAbilities, setUnlockedAbilities] = useState<string[]>(["ab-origin"]);
   const [volunteeringSeen, setVolunteeringSeen] = useState<string[]>([]);
-  const [visitedPipes, setVisitedPipes] = useState<string[]>([]);
   const [flagReached, setFlagReached] = useState(false);
 
   const [selectedProjectKey, setSelectedProjectKey] = useState<string | null>(null);
+  const [attachedVideos, setAttachedVideos] = useState<Record<string, string>>({});
   const [contactOpen, setContactOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -57,9 +56,10 @@ export default function Home() {
 
   const handleOpenProject = useCallback((key: string | null) => {
     setSelectedProjectKey(key);
-    if (key) {
-      setVisitedPipes((curr) => (curr.includes(key) ? curr : [...curr, key]));
-    }
+  }, []);
+
+  const handleAttachVideo = useCallback((projectKey: string, url: string) => {
+    setAttachedVideos((prev) => ({ ...prev, [projectKey]: url }));
   }, []);
 
   const handleReachFlag = useCallback(() => {
@@ -129,11 +129,8 @@ export default function Home() {
         </a>
 
         <nav className="topbar-nav" aria-label="Primary navigation">
+          <a href="#desktop">Desktop</a>
           <a href="#world">Story</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#education">Education</a>
         </nav>
 
         <div className="topbar-cta">
@@ -153,8 +150,10 @@ export default function Home() {
       <main className="main-container">
         <HeroSection
           onOpenContact={() => setContactOpen(true)}
-          onStartJourney={() => smoothScrollTo("#world")}
+          onStartJourney={() => smoothScrollTo("#desktop")}
         />
+
+        <MacosDesktop onOpenContact={() => setContactOpen(true)} />
 
         <MarioWorld
           unlockedAbilities={unlockedAbilities}
@@ -165,16 +164,6 @@ export default function Home() {
           onReachFinale={handleReachFlag}
           onOpenContact={() => setContactOpen(true)}
         />
-
-        <Projects
-          selectedProjectKey={selectedProjectKey}
-          onSelectProject={handleOpenProject}
-          visitedPipes={visitedPipes}
-        />
-
-        <CapabilityTree />
-
-        <JourneyTimeline />
       </main>
 
       <KeloFooter onOpenContact={() => setContactOpen(true)} />
@@ -226,7 +215,7 @@ export default function Home() {
                   {matchingJourney.map((item) => (
                     <a
                       key={item.id}
-                      href={item.type === "education" ? "#education" : "#experience"}
+                      href="#desktop"
                       className="search-row"
                       onClick={() => setSearchOpen(false)}
                     >
@@ -316,6 +305,26 @@ export default function Home() {
           );
         }}
       />
+
+      {selectedProjectKey && (() => {
+        const projectIndex = PROJECTS.findIndex((p) => p.key === selectedProjectKey);
+        const activeProject = projectIndex >= 0 ? PROJECTS[projectIndex] : null;
+        if (!activeProject) return null;
+        return (
+          <CaseStudyModal
+            key={activeProject.key}
+            project={activeProject}
+            initialTab="demo"
+            attachedVideoUrl={attachedVideos[activeProject.key]}
+            onAttachVideo={handleAttachVideo}
+            onClose={() => setSelectedProjectKey(null)}
+            onGotoProject={(delta) => {
+              const nextIdx = (projectIndex + delta + PROJECTS.length) % PROJECTS.length;
+              setSelectedProjectKey(PROJECTS[nextIdx].key);
+            }}
+          />
+        );
+      })()}
 
       {notice && (
         <div className="toast-banner" role="status">

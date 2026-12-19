@@ -153,7 +153,7 @@ function FlipIcon({ reverse = false }: { reverse?: boolean }) {
   );
 }
 
-function CaseStudyModal({
+export function CaseStudyModal({
   project,
   initialTab = "video",
   attachedVideoUrl,

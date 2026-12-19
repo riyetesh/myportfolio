@@ -4,7 +4,7 @@ import { useState } from "react";
 import { playTapSfx } from "./arcade-sound";
 import { SKILL_LOGOS } from "./capability-data";
 import { CapabilityTree3D } from "./capability-tree-3d";
-import { CERTIFICATIONS, SKILL_GROUPS } from "./portfolio-data";
+import { SKILL_GROUPS } from "./portfolio-data";
 import {
   MarqueeParallaxDrift,
   ParallaxLayer,
@@ -17,7 +17,6 @@ const MARQUEE_ROW_B = SKILL_LOGOS.slice(13);
 export function CapabilityTree() {
   const [viewMode, setViewMode] = useState<"tree" | "matrix">("tree");
   const [selectedLeafId, setSelectedLeafId] = useState<string>("python");
-  const [certsOpen, setCertsOpen] = useState(false);
 
   return (
     <section id="skills" className="section-block" aria-label="My skills and interactive 3D tree">
@@ -130,52 +129,6 @@ export function CapabilityTree() {
             ))}
           </div>
         </MarqueeParallaxDrift>
-      </div>
-
-      <div id="training" className="collapsible-section">
-        <button
-          type="button"
-          className="collapsible-trigger"
-          aria-expanded={certsOpen}
-          onClick={() => {
-            playTapSfx();
-            setCertsOpen((v) => !v);
-          }}
-        >
-          <span>Other Certifications ({CERTIFICATIONS.length})</span>
-          <span className="collapsible-state">{certsOpen ? "Collapse" : "Expand"}</span>
-        </button>
-
-        {certsOpen && (
-          <div className="cert-grid">
-            {CERTIFICATIONS.map((cert) => (
-              <a
-                key={cert.title}
-                href={cert.link}
-                target="_blank"
-                rel="noreferrer"
-                className="cert-card"
-              >
-                <div className="cert-card-head">
-                  <div className="cert-logo-badge">
-                    <img
-                      src={cert.logo}
-                      alt={cert.logoAlt}
-                      className="cert-logo-img"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <p className="cert-meta">
-                    {cert.issuer} <span aria-hidden="true">·</span> {cert.period}
-                  </p>
-                </div>
-                <h4>{cert.title}</h4>
-                <p className="cert-detail">{cert.detail}</p>
-                <span className="cert-verify">Verify credential</span>
-              </a>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );
