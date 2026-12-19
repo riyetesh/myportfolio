@@ -715,7 +715,7 @@ export function Projects({
                               tabIndex={isFlipped ? 0 : -1}
                               className="flashcard-dark-link flashcard-dark-link--ext"
                             >
-                              {item.live.label} ↗
+                              {item.live.label}
                             </a>
                           )}
                         </div>

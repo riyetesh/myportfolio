@@ -567,6 +567,26 @@ function isNepalBiome(b: BiomeId) {
   return b === "NEPAL_HOME" || b === "NEPAL_INTERN" || b === "NEPAL_WORK";
 }
 
+function getBiomeMeta(b: BiomeId): { label: string; accent: string } {
+  if (isIndiaBiome(b)) return { label: "India", accent: "#f59e0b" };
+  if (b === "FLIGHT") return { label: "In Flight", accent: "#60a5fa" };
+  if (b === "FINLAND") return { label: "Finland", accent: "#38bdf8" };
+  return { label: "Nepal", accent: "#f43f5e" };
+}
+
+function findNearestStop(x: number): StoryStop {
+  let best = STORY_STOPS[0];
+  let bestDist = Math.abs(x - best.x);
+  for (let i = 1; i < STORY_STOPS.length; i++) {
+    const d = Math.abs(x - STORY_STOPS[i].x);
+    if (d < bestDist) {
+      best = STORY_STOPS[i];
+      bestDist = d;
+    }
+  }
+  return best;
+}
+
 type FlagCountry = "NP" | "IN" | "FI";
 
 const FLAG_SPOTS: { x: number; country: FlagCountry; label: string }[] = [
@@ -741,6 +761,10 @@ export function MarioWorld({
   const [stageActive, setStageActive] = useState(false);
   const [autoTour, setAutoTour] = useState(false);
   const [playerPct, setPlayerPct] = useState(2);
+  const [activeStopId, setActiveStopId] = useState<string>(STORY_STOPS[0].id);
+  const [currentBiome, setCurrentBiome] = useState<BiomeId>("NEPAL_HOME");
+  const [visitedStopIds, setVisitedStopIds] = useState<string[]>(["nepal-home"]);
+  const [collectedCount, setCollectedCount] = useState(0);
   const [activeTransitLabel, setActiveTransitLabel] = useState<string | null>(null);
   const [hoverLabel, setHoverLabel] = useState<string | null>(null);
 
@@ -884,6 +908,10 @@ export function MarioWorld({
       const sim = simRef.current;
       const firstVisit = !sim.visitedStops.has(stop.id);
       sim.visitedStops.add(stop.id);
+      setActiveStopId(stop.id);
+      if (firstVisit) {
+        setVisitedStopIds(Array.from(sim.visitedStops));
+      }
       sim.player.quipText = stop.quip;
       sim.player.quipTimer = 4.6;
 
@@ -991,6 +1019,8 @@ export function MarioWorld({
 
       sim.triggeredTransits.add(stop.id);
       sim.visitedStops.add(stop.id);
+      setVisitedStopIds(Array.from(sim.visitedStops));
+      setActiveStopId(stop.id);
       sim.player.targetX = null;
       sim.player.pendingAction = null;
       sim.player.vy = 0;
@@ -1057,6 +1087,8 @@ export function MarioWorld({
       const sim = simRef.current;
       if (sim.transit) return;
       playTapSfx();
+      setActiveStopId(stop.id);
+      setCurrentBiome(getBiomeForX(stop.x));
 
       const dist = Math.abs(stop.x - (sim.player.x + sim.player.w / 2));
       if (dist > 700) {
@@ -1139,6 +1171,10 @@ export function MarioWorld({
     setMusicBiome("NEPAL_HOME");
     setSubtitleLine(STORY_STOPS[0].subtitle);
     setPlayerPct(2);
+    setActiveStopId(STORY_STOPS[0].id);
+    setCurrentBiome("NEPAL_HOME");
+    setVisitedStopIds(["nepal-home"]);
+    setCollectedCount(0);
   }, []);
 
   const toggleSound = useCallback(() => {
@@ -1425,6 +1461,7 @@ export function MarioWorld({
         for (const sk of SKILL_TOKENS) {
           if (!sim.collectedSkills.has(sk.id) && Math.abs(p.x + p.w / 2 - sk.x) < 28) {
             sim.collectedSkills.add(sk.id);
+            setCollectedCount(sim.collectedSkills.size);
             playSkillOrbSfx();
             spawnBurst(sk.x, GROUND_Y - sk.yOffset, sk.color, 10);
             spawnUpgradePopup(sk.x, "SKILL GAINED", `+ ${sk.label}`, sk.color);
@@ -1481,8 +1518,12 @@ export function MarioWorld({
         hudTick = 0;
         const centerX = p.x + p.w / 2;
         const pct = Math.min(100, Math.max(1, Math.round((centerX / 10900) * 100)));
+        const nextBiome = getBiomeForX(centerX);
+        const nearest = findNearestStop(centerX);
         setPlayerPct(pct);
-        setMusicBiome(getBiomeForX(centerX));
+        setCurrentBiome(nextBiome);
+        setActiveStopId((prev) => (prev === nearest.id ? prev : nearest.id));
+        setMusicBiome(nextBiome);
       }
 
       sim.floatingUpgrades = sim.floatingUpgrades.filter((up) => {
@@ -2791,6 +2832,19 @@ export function MarioWorld({
     simRef.current.keys[key] = down;
   };
 
+  const activeStopIndex = Math.max(
+    0,
+    STORY_STOPS.findIndex((s) => s.id === activeStopId),
+  );
+  const activeStop = STORY_STOPS[activeStopIndex] ?? STORY_STOPS[0];
+  const biomeMeta = getBiomeMeta(currentBiome);
+  const stepChapter = (delta: -1 | 1) => {
+    const targetIdx = Math.max(0, Math.min(STORY_STOPS.length - 1, activeStopIndex + delta));
+    if (targetIdx !== activeStopIndex) {
+      goToStop(STORY_STOPS[targetIdx]);
+    }
+  };
+
   return (
     <section id="world" className="section-block" aria-label="My journey interactive stage">
       <ScrollReveal className="section-header-row">
@@ -2812,8 +2866,30 @@ export function MarioWorld({
       <ParallaxLayer yRange={[26, -14]} scaleRange={[0.975, 1]}>
         <div className="world-card gamer-frame" ref={stageWrapRef}>
         <div className="world-hud">
-          <div className="minimap" aria-label={`Journey progress ${playerPct}%`}>
-            <span className="minimap-fill" style={{ width: `${playerPct}%` }} />
+          <div className="hud-telemetry">
+            <span className="hud-biome-pill">
+              <span
+                className="hud-biome-dot"
+                style={{ backgroundColor: biomeMeta.accent }}
+                aria-hidden="true"
+              />
+              {biomeMeta.label}
+            </span>
+            <span className="hud-stat tabular">{playerPct}%</span>
+            <span className="hud-stat tabular">
+              Stops {visitedStopIds.length}/{STORY_STOPS.length}
+            </span>
+            <span className="hud-stat tabular">
+              Skills {collectedCount}/{SKILL_TOKENS.length}
+            </span>
+            <span className="hud-stat tabular">
+              Milestones {unlockedAbilities.length}/{ABILITY_MILESTONES.length}
+            </span>
+            {volunteeringSeen.length > 0 && (
+              <span className="hud-stat tabular">
+                Community {volunteeringSeen.length}/{VOLUNTEER_SPOTS.length}
+              </span>
+            )}
           </div>
 
           <div className="hud-controls">
@@ -2826,6 +2902,38 @@ export function MarioWorld({
             <button type="button" className="hud-btn" onClick={resetWorld}>
               Reset
             </button>
+          </div>
+        </div>
+
+        {/* Interactive Clickable Chapter Minimap */}
+        <div className="story-minimap-bar" aria-label={`Journey timeline progress ${playerPct}%`}>
+          <div className="story-minimap-track">
+            <span className="story-biome-zone is-np" style={{ left: "0%", width: "14.3%" }} />
+            <span className="story-biome-zone is-in" style={{ left: "14.3%", width: "15.5%" }} />
+            <span className="story-biome-zone is-np" style={{ left: "29.8%", width: "11.3%" }} />
+            <span className="story-biome-zone is-in" style={{ left: "41.1%", width: "12.3%" }} />
+            <span className="story-biome-zone is-np" style={{ left: "53.4%", width: "23.9%" }} />
+            <span className="story-biome-zone is-flight" style={{ left: "77.3%", width: "11%" }} />
+            <span className="story-biome-zone is-fi" style={{ left: "88.3%", width: "11.7%" }} />
+            <span className="minimap-fill" style={{ width: `${playerPct}%` }} />
+            {STORY_STOPS.map((stop) => {
+              const pct = Math.min(99.2, Math.max(0.8, (stop.x / 10900) * 100));
+              const isActive = stop.id === activeStop.id;
+              const isVisited = visitedStopIds.includes(stop.id);
+              return (
+                <button
+                  key={stop.id}
+                  type="button"
+                  className={`story-pin${isActive ? " is-active" : ""}${isVisited ? " is-visited" : ""}${stop.kind === "transit" ? " is-transit" : ""}`}
+                  style={{ left: `${pct}%` }}
+                  onClick={() => goToStop(stop)}
+                  onMouseEnter={() => setHoverLabel(`${stop.act}: ${stop.label}`)}
+                  onMouseLeave={() => setHoverLabel(null)}
+                  title={`${stop.act} — ${stop.role} (${stop.period})`}
+                  aria-label={`Jump to ${stop.label}`}
+                />
+              );
+            })}
           </div>
         </div>
 
@@ -2855,6 +2963,58 @@ export function MarioWorld({
           {/* Centered Movie & Gameplay Subtitle Overlay (No Narrator Label) */}
           <div className="cinema-subtitle-bar" role="status" aria-live="polite">
             <p className="cinema-line">{subtitleLine}</p>
+          </div>
+        </div>
+
+        {/* Active Chapter Strip */}
+        <div className="story-detail-strip" key={activeStop.id}>
+          <div className="story-detail-copy">
+            <div className="rpg-scene-meta">
+              <span className="rpg-act">{activeStop.act}</span>
+              <span className="rpg-period">{activeStop.period}</span>
+              <span className="rpg-period">{activeStop.location}</span>
+              <span className="rpg-period tabular">
+                {activeStopIndex + 1} / {STORY_STOPS.length}
+              </span>
+            </div>
+            <h3 className="story-detail-title">{activeStop.role}</h3>
+            {activeStop.skillsGained && activeStop.skillsGained.length > 0 && (
+              <div className="story-skill-tags" aria-label="Skills from this chapter">
+                {activeStop.skillsGained.map((sk) => (
+                  <span key={sk} className="story-skill-tag">
+                    {sk}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="story-detail-actions">
+            <button
+              type="button"
+              className="hud-btn"
+              onClick={() => stepChapter(-1)}
+              disabled={activeStopIndex === 0}
+            >
+              Prev Chapter
+            </button>
+            {activeStop.kind === "finale" ? (
+              <button
+                type="button"
+                className="hud-btn is-accent"
+                onClick={onOpenContact}
+              >
+                Contact Me
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="hud-btn is-accent"
+                onClick={() => stepChapter(1)}
+              >
+                Next Chapter
+              </button>
+            )}
           </div>
         </div>
 

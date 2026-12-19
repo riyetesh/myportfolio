@@ -220,15 +220,11 @@ function TimelineList({
                 <div>
                   <h3>{item.role}</h3>
                   <p className="apple-timeline-org">
-                    {item.organization}
+                    <span>{item.organization}</span>
                     {item.link && (
-                      <>
-                        {" "}
-                        <span aria-hidden="true">·</span>{" "}
-                        <a href={item.link} target="_blank" rel="noreferrer" className="apple-text-link">
-                          Visit site
-                        </a>
-                      </>
+                      <a href={item.link} target="_blank" rel="noreferrer" className="apple-site-btn">
+                        Visit site
+                      </a>
                     )}
                   </p>
                 </div>
@@ -327,14 +323,11 @@ export function JourneyTimeline() {
                 </p>
                 <h4>{selectedEdu.role}</h4>
                 <p className="academic-detail-org">
-                  {selectedEdu.organization}
+                  <span>{selectedEdu.organization}</span>
                   {selectedEdu.link && (
-                    <>
-                      {" · "}
-                      <a href={selectedEdu.link} target="_blank" rel="noreferrer" className="apple-text-link">
-                        Visit site
-                      </a>
-                    </>
+                    <a href={selectedEdu.link} target="_blank" rel="noreferrer" className="apple-site-btn">
+                      Visit site
+                    </a>
                   )}
                 </p>
               </div>

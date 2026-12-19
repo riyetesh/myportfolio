@@ -1,6 +1,6 @@
 "use client";
 
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   AnimatePresence,
   motion,
@@ -12,7 +12,11 @@ import {
 } from "framer-motion";
 import { playCoinSfx, playTapSfx } from "./arcade-sound";
 import { renderMacIcon, type MacAppId } from "./macos-icons";
-import { MacWindowContent, type MacWallpaperId } from "./macos-window-views";
+import {
+  BIG_SUR_WALLPAPER_URL,
+  MacWindowContent,
+  type MacWallpaperId,
+} from "./macos-window-views";
 import {
   CERTIFICATIONS,
   EDUCATION_ITEMS,
@@ -104,9 +108,19 @@ type WinState = {
   z: number;
   minimized: boolean;
   maximized: boolean;
+  fromDock?: boolean;
 };
 
+type ResizeEdge = "e" | "s" | "w" | "se" | "sw";
 type MenuKey = "apple" | "file" | "edit" | "view" | "go" | "window" | "help";
+type SnapZone = "left" | "right" | "top" | null;
+
+const IOS_DOCK_APPS: { id: MacAppId; label: string }[] = [
+  { id: "about", label: "About Me" },
+  { id: "projects", label: "Projects" },
+  { id: "cv", label: "CV.pdf" },
+  { id: "mail", label: "Mail" },
+];
 
 /* ─── Authentic Crisp SVG Traffic Light Controls ─── */
 function TrafficLights({
@@ -173,8 +187,19 @@ function TrafficLights({
   );
 }
 
-/* ─── Pure SVG Wallpapers (Wireframe Dusk, Turku Aurora, Porcelain Light) ─── */
+/* ─── Wallpapers (Big Sur image + SVG alternatives) ─── */
 const MacWallpaper = memo(function MacWallpaper({ id }: { id: MacWallpaperId }) {
+  if (id === "bigsur") {
+    return (
+      <img
+        src={BIG_SUR_WALLPAPER_URL}
+        alt=""
+        aria-hidden="true"
+        className="macos-wallpaper-svg macos-wallpaper-img"
+        draggable={false}
+      />
+    );
+  }
   if (id === "dusk") {
     const horizonLines = Array.from({ length: 18 }, (_, i) => {
       const t = i / 17;
@@ -447,35 +472,109 @@ const MacosDock = memo(function MacosDock({
 }) {
   const dockRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(Infinity);
+  const rafRef = useRef<number>(0);
+  const targetRef = useRef({ x: 50, y: 20, tilt: 0, active: 0 });
+  const currentRef = useRef({ x: 50, y: 20, tilt: 0, active: 0 });
+
+  const scheduleOpticalLoop = useCallback(() => {
+    if (rafRef.current) return;
+    const step = () => {
+      const el = dockRef.current;
+      if (!el) {
+        rafRef.current = 0;
+        return;
+      }
+      const c = currentRef.current;
+      const t = targetRef.current;
+      const ease = 0.16;
+
+      c.x += (t.x - c.x) * ease;
+      c.y += (t.y - c.y) * ease;
+      c.tilt += (t.tilt - c.tilt) * ease;
+      c.active += (t.active - c.active) * 0.14;
+
+      el.style.setProperty("--dock-mx", `${c.x.toFixed(2)}%`);
+      el.style.setProperty("--dock-my", `${c.y.toFixed(2)}%`);
+      el.style.setProperty("--dock-inv-x", `${(100 - c.x).toFixed(2)}%`);
+      el.style.setProperty("--dock-tilt", c.tilt.toFixed(3));
+      el.style.setProperty("--dock-active", c.active.toFixed(3));
+
+      const settled =
+        Math.abs(t.x - c.x) < 0.08 &&
+        Math.abs(t.y - c.y) < 0.08 &&
+        Math.abs(t.tilt - c.tilt) < 0.004 &&
+        Math.abs(t.active - c.active) < 0.008;
+
+      if (settled) {
+        rafRef.current = 0;
+      } else {
+        rafRef.current = window.requestAnimationFrame(step);
+      }
+    };
+    rafRef.current = window.requestAnimationFrame(step);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
+    };
+  }, []);
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
       if (e.pointerType !== "mouse") return;
       mouseX.set(e.clientX);
       const rect = dockRef.current?.getBoundingClientRect();
-      if (rect) {
-        const pct = ((e.clientX - rect.left) / rect.width) * 100;
-        dockRef.current?.style.setProperty("--dock-sheen-x", `${pct.toFixed(1)}%`);
+      if (rect && rect.width > 0 && rect.height > 0) {
+        const rx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const ry = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        targetRef.current.x = rx * 100;
+        targetRef.current.y = ry * 100;
+        targetRef.current.tilt = (rx - 0.5) * 2;
+        targetRef.current.active = 1;
+        scheduleOpticalLoop();
       }
     },
-    [mouseX],
+    [mouseX, scheduleOpticalLoop],
+  );
+
+  const handlePointerEnter = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType !== "mouse") return;
+      targetRef.current.active = 1;
+      scheduleOpticalLoop();
+    },
+    [scheduleOpticalLoop],
   );
 
   const handlePointerLeave = useCallback(() => {
     mouseX.set(Infinity);
-  }, [mouseX]);
+    targetRef.current.active = 0;
+    targetRef.current.tilt = 0;
+    targetRef.current.y = 18;
+    scheduleOpticalLoop();
+  }, [mouseX, scheduleOpticalLoop]);
 
   return (
     <div className="macos-dock-wrap" onClick={(e) => e.stopPropagation()}>
       <div
         ref={dockRef}
-        className="macos-dock macos-liquid-glass"
+        className="macos-dock"
         role="toolbar"
         aria-label="macOS Dock"
+        onPointerEnter={handlePointerEnter}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
-        <div className="macos-dock-sheen" aria-hidden="true" />
+        <div className="macos-dock-glass-layers" aria-hidden="true">
+          <div className="macos-dock-sheen" />
+          <div className="macos-dock-prism" />
+          <div className="macos-dock-caustic" />
+        </div>
+        <div className="macos-dock-rim" aria-hidden="true" />
         {DOCK_MAIN_ITEMS.map((item) => (
           <DockIconItem
             key={item.id}
@@ -510,6 +609,8 @@ const MacosWindow = memo(function MacosWindow({
   isFocused,
   stageSize,
   disableMotion,
+  darkMode,
+  exitKind,
   wallpaper,
   dockMagnify,
   reduceFx,
@@ -520,8 +621,11 @@ const MacosWindow = memo(function MacosWindow({
   onMinimize,
   onToggleMaximize,
   onCommitRect,
+  onSnapPreview,
+  onSnapCommit,
   onOpenApp,
   onChangeWallpaper,
+  onToggleDarkMode,
   onToggleDockMagnify,
   onToggleReduceFx,
   onToggleClock24h,
@@ -533,6 +637,8 @@ const MacosWindow = memo(function MacosWindow({
   isFocused: boolean;
   stageSize: { w: number; h: number };
   disableMotion: boolean;
+  darkMode: boolean;
+  exitKind: "minimize" | "close";
   wallpaper: MacWallpaperId;
   dockMagnify: boolean;
   reduceFx: boolean;
@@ -543,8 +649,11 @@ const MacosWindow = memo(function MacosWindow({
   onMinimize: (id: MacAppId) => void;
   onToggleMaximize: (id: MacAppId) => void;
   onCommitRect: (id: MacAppId, rect: Partial<Pick<WinState, "x" | "y" | "w" | "h">>) => void;
+  onSnapPreview: (zone: SnapZone) => void;
+  onSnapCommit: (id: MacAppId, zone: SnapZone) => void;
   onOpenApp: (id: MacAppId) => void;
   onChangeWallpaper: (wp: MacWallpaperId) => void;
+  onToggleDarkMode: () => void;
   onToggleDockMagnify: () => void;
   onToggleReduceFx: () => void;
   onToggleClock24h: () => void;
@@ -579,14 +688,32 @@ const MacosWindow = memo(function MacosWindow({
     const curW = mw.get();
 
     const target = e.currentTarget;
+    const stageEl = target.closest(".macos-stage");
     target.setPointerCapture(e.pointerId);
     sectionRef.current?.classList.add("is-interacting");
+    let activeSnap: SnapZone = null;
 
     const onMove = (ev: PointerEvent) => {
       const nx = Math.max(-curW + 140, Math.min(stageSize.w - 140, originX + (ev.clientX - startX)));
       const ny = Math.max(0, Math.min(stageSize.h - 110, originY + (ev.clientY - startY)));
       mx.set(nx);
       my.set(ny);
+
+      let nextSnap: SnapZone = null;
+      if (stageEl) {
+        const sRect = stageEl.getBoundingClientRect();
+        if (ev.clientY - sRect.top <= 16) {
+          nextSnap = "top";
+        } else if (ev.clientX - sRect.left <= 24) {
+          nextSnap = "left";
+        } else if (sRect.right - ev.clientX <= 24) {
+          nextSnap = "right";
+        }
+      }
+      if (nextSnap !== activeSnap) {
+        activeSnap = nextSnap;
+        onSnapPreview(nextSnap);
+      }
     };
 
     const onUp = () => {
@@ -595,7 +722,12 @@ const MacosWindow = memo(function MacosWindow({
       target.removeEventListener("pointerup", onUp);
       target.removeEventListener("pointercancel", onUp);
       sectionRef.current?.classList.remove("is-interacting");
-      onCommitRect(win.id, { x: Math.round(mx.get()), y: Math.round(my.get()) });
+      onSnapPreview(null);
+      if (activeSnap) {
+        onSnapCommit(win.id, activeSnap);
+      } else {
+        onCommitRect(win.id, { x: Math.round(mx.get()), y: Math.round(my.get()) });
+      }
     };
 
     target.addEventListener("pointermove", onMove);
@@ -603,12 +735,14 @@ const MacosWindow = memo(function MacosWindow({
     target.addEventListener("pointercancel", onUp);
   };
 
-  const handleResizeStart = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handleResizeStart = (edge: ResizeEdge) => (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || win.maximized) return;
     e.stopPropagation();
     onFocus(win.id);
     const startX = e.clientX;
     const startY = e.clientY;
+    const originX = mx.get();
+    const originY = my.get();
     const originW = mw.get();
     const originH = mh.get();
 
@@ -617,10 +751,27 @@ const MacosWindow = memo(function MacosWindow({
     sectionRef.current?.classList.add("is-interacting");
 
     const onMove = (ev: PointerEvent) => {
-      const nw = Math.max(meta.minW, Math.min(stageSize.w - 16, originW + (ev.clientX - startX)));
-      const nh = Math.max(meta.minH, Math.min(stageSize.h - 92, originH + (ev.clientY - startY)));
-      mw.set(nw);
-      mh.set(nh);
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      let nextX = originX;
+      let nextW = originW;
+      let nextH = originH;
+
+      if (edge === "e" || edge === "se") {
+        nextW = Math.max(meta.minW, Math.min(stageSize.w - originX - 8, originW + dx));
+      }
+      if (edge === "w" || edge === "sw") {
+        const clampedW = Math.max(meta.minW, Math.min(originX + originW - 8, originW - dx));
+        nextX = originX + (originW - clampedW);
+        nextW = clampedW;
+      }
+      if (edge === "s" || edge === "se" || edge === "sw") {
+        nextH = Math.max(meta.minH, Math.min(stageSize.h - originY - 82, originH + dy));
+      }
+
+      mx.set(nextX);
+      mw.set(nextW);
+      mh.set(nextH);
     };
 
     const onUp = () => {
@@ -629,7 +780,12 @@ const MacosWindow = memo(function MacosWindow({
       target.removeEventListener("pointerup", onUp);
       target.removeEventListener("pointercancel", onUp);
       sectionRef.current?.classList.remove("is-interacting");
-      onCommitRect(win.id, { w: Math.round(mw.get()), h: Math.round(mh.get()) });
+      onCommitRect(win.id, {
+        x: Math.round(mx.get()),
+        y: Math.round(originY),
+        w: Math.round(mw.get()),
+        h: Math.round(mh.get()),
+      });
     };
 
     target.addEventListener("pointermove", onMove);
@@ -637,23 +793,50 @@ const MacosWindow = memo(function MacosWindow({
     target.addEventListener("pointercancel", onUp);
   };
 
+  const dockTargetY = Math.max(220, stageSize.h - win.y - win.h * 0.38);
+  const dockTargetX = Math.round(stageSize.w / 2 - (win.x + win.w / 2)) * 0.45;
+  const useDarkWindow = Boolean(meta.darkChrome || darkMode);
+
   return (
     <motion.section
       ref={sectionRef}
-      className={`macos-window-frame macos-window ${isFocused ? "is-focused" : ""} ${win.maximized ? "is-maximized" : ""} ${meta.darkChrome ? "is-dark" : ""}`}
+      className={`macos-window-frame macos-window ${isFocused ? "is-focused" : ""} ${win.maximized ? "is-maximized" : ""} ${useDarkWindow ? "is-dark" : ""}`}
       style={{
         x: mx,
         y: my,
         width: win.maximized ? undefined : mw,
         height: win.maximized ? undefined : mh,
         zIndex: win.z,
+        transformOrigin: exitKind === "minimize" ? "50% 100%" : "50% 50%",
       }}
-      initial={disableMotion ? false : { opacity: 0, scale: 0.92 }}
+      initial={
+        disableMotion
+          ? false
+          : win.fromDock
+            ? { opacity: 0, scale: 0.36, y: win.y + 180 }
+            : { opacity: 0, scale: 0.92 }
+      }
       animate={{ opacity: 1, scale: 1 }}
-      exit={disableMotion ? undefined : { opacity: 0, scale: 0.86 }}
+      exit={
+        disableMotion
+          ? undefined
+          : exitKind === "minimize"
+            ? {
+                opacity: 0,
+                scale: 0.24,
+                x: win.x + dockTargetX,
+                y: win.y + dockTargetY,
+                transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] },
+              }
+            : {
+                opacity: 0,
+                scale: 0.88,
+                transition: { duration: 0.16, ease: "easeOut" },
+              }
+      }
       transition={{
-        opacity: { duration: 0.16, ease: "easeOut" },
-        scale: { type: "spring", stiffness: 420, damping: 32, mass: 0.65 },
+        opacity: { duration: 0.18, ease: "easeOut" },
+        scale: { type: "spring", stiffness: 390, damping: 31, mass: 0.68 },
       }}
       onPointerDown={() => onFocus(win.id)}
       onClick={(e) => e.stopPropagation()}
@@ -683,6 +866,8 @@ const MacosWindow = memo(function MacosWindow({
           onOpenApp={onOpenApp}
           wallpaper={wallpaper}
           onChangeWallpaper={onChangeWallpaper}
+          darkMode={darkMode}
+          onToggleDarkMode={onToggleDarkMode}
           dockMagnify={dockMagnify}
           onToggleDockMagnify={onToggleDockMagnify}
           reduceFx={reduceFx}
@@ -697,17 +882,71 @@ const MacosWindow = memo(function MacosWindow({
       </div>
 
       {!win.maximized && (
-        <div
-          className="macos-resize-handle"
-          onPointerDown={handleResizeStart}
-          aria-hidden="true"
-        />
+        <>
+          <div
+            className="macos-resize-edge is-e"
+            onPointerDown={handleResizeStart("e")}
+            aria-hidden="true"
+          />
+          <div
+            className="macos-resize-edge is-s"
+            onPointerDown={handleResizeStart("s")}
+            aria-hidden="true"
+          />
+          <div
+            className="macos-resize-edge is-w"
+            onPointerDown={handleResizeStart("w")}
+            aria-hidden="true"
+          />
+          <div
+            className="macos-resize-edge is-sw"
+            onPointerDown={handleResizeStart("sw")}
+            aria-hidden="true"
+          />
+          <div
+            className="macos-resize-handle"
+            onPointerDown={handleResizeStart("se")}
+            aria-hidden="true"
+          />
+        </>
       )}
     </motion.section>
   );
 });
 
-export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
+const darkModeListeners = new Set<() => void>();
+
+function subscribeDarkMode(cb: () => void) {
+  darkModeListeners.add(cb);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === "macos-dark-mode") cb();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    darkModeListeners.delete(cb);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getDarkModeSnapshot() {
+  try {
+    return window.localStorage.getItem("macos-dark-mode") === "true";
+  } catch {
+    return false;
+  }
+}
+
+function getDarkModeServerSnapshot() {
+  return false;
+}
+
+export function MacosDesktop({
+  onOpenContact,
+  launchRequest,
+}: {
+  onOpenContact: () => void;
+  launchRequest?: { id: MacAppId; nonce: number } | null;
+}) {
   const desktopRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
@@ -728,6 +967,12 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
   const [fullscreen, setFullscreen] = useState(false);
 
   const [wallpaper, setWallpaper] = useState<MacWallpaperId>("dusk");
+  const darkMode = useSyncExternalStore(
+    subscribeDarkMode,
+    getDarkModeSnapshot,
+    getDarkModeServerSnapshot,
+  );
+  const [exitKinds, setExitKinds] = useState<Partial<Record<MacAppId, "minimize" | "close">>>({});
   const [brightness, setBrightness] = useState(100);
   const [dockMagnify, setDockMagnify] = useState(true);
   const [reduceFx, setReduceFx] = useState(false);
@@ -736,7 +981,19 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
   const [bouncingId, setBouncingId] = useState<MacAppId | null>(null);
   const [toast, setToast] = useState("");
   const [clockText, setClockText] = useState("Sat 19 Dec  10:04 PM");
+  const [shortTime, setShortTime] = useState("10:04");
   const [stageSize, setStageSize] = useState({ w: 1080, h: 600 });
+  const [snapPreview, setSnapPreview] = useState<SnapZone>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileAppId, setMobileAppId] = useState<MacAppId | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -749,7 +1006,7 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [isMobile]);
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
@@ -767,7 +1024,13 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
         minute: "2-digit",
         hour12: !clock24h,
       });
+      const compact = now.toLocaleTimeString("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: !clock24h,
+      }).replace(/\s?(AM|PM)$/i, "");
       setClockText(`${day} ${date} ${month}  ${time}`);
+      setShortTime(compact);
     };
     updateClock();
     const timer = window.setInterval(updateClock, 30000);
@@ -807,7 +1070,9 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
         const existing = prev.find((w) => w.id === id);
         if (existing) {
           return prev.map((w) =>
-            w.id === id ? { ...w, minimized: false, z: nextZ } : w,
+            w.id === id
+              ? { ...w, minimized: false, fromDock: w.minimized, z: nextZ }
+              : w,
           );
         }
 
@@ -820,13 +1085,23 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
 
         return [
           ...prev,
-          { id, x, y, w, h, z: nextZ, minimized: false, maximized: false },
+          { id, x, y, w, h, z: nextZ, minimized: false, maximized: false, fromDock: false },
         ];
       });
       setFocusedId(id);
     },
     [closeTransient, stageSize.h, stageSize.w],
   );
+
+  const minimizeWindow = useCallback((id: MacAppId) => {
+    setExitKinds((prev) => ({ ...prev, [id]: "minimize" }));
+    setWindows((prev) => {
+      const next = prev.map((w) => (w.id === id ? { ...w, minimized: true } : w));
+      const top = next.filter((w) => !w.minimized).sort((a, b) => b.z - a.z)[0];
+      setFocusedId(top ? top.id : null);
+      return next;
+    });
+  }, []);
 
   const handleDockClick = useCallback(
     (id: MacAppId) => {
@@ -836,18 +1111,13 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
       }
       const existing = windows.find((w) => w.id === id);
       if (existing && !existing.minimized && focusedId === id) {
-        setWindows((prev) => {
-          const next = prev.map((w) => (w.id === id ? { ...w, minimized: true } : w));
-          const top = next.filter((w) => !w.minimized).sort((a, b) => b.z - a.z)[0];
-          setFocusedId(top ? top.id : null);
-          return next;
-        });
+        minimizeWindow(id);
         playTapSfx();
         return;
       }
       openApp(id);
     },
-    [focusedId, openApp, windows],
+    [focusedId, minimizeWindow, openApp, windows],
   );
 
   const focusWindow = useCallback((id: MacAppId) => {
@@ -861,17 +1131,9 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
   }, []);
 
   const closeWindow = useCallback((id: MacAppId) => {
+    setExitKinds((prev) => ({ ...prev, [id]: "close" }));
     setWindows((prev) => {
       const next = prev.filter((w) => w.id !== id);
-      const top = next.filter((w) => !w.minimized).sort((a, b) => b.z - a.z)[0];
-      setFocusedId(top ? top.id : null);
-      return next;
-    });
-  }, []);
-
-  const minimizeWindow = useCallback((id: MacAppId) => {
-    setWindows((prev) => {
-      const next = prev.map((w) => (w.id === id ? { ...w, minimized: true } : w));
       const top = next.filter((w) => !w.minimized).sort((a, b) => b.z - a.z)[0];
       setFocusedId(top ? top.id : null);
       return next;
@@ -893,6 +1155,50 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
       setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, ...rect } : w)));
     },
     [],
+  );
+
+  const handleSnapCommit = useCallback(
+    (id: MacAppId, zone: SnapZone) => {
+      if (!zone) return;
+      const gap = 8;
+      const usableH = Math.max(260, stageSize.h - 90);
+      setWindows((prev) => {
+        const nextZ = prev.reduce((max, win) => Math.max(max, win.z), 20) + 1;
+        return prev.map((w) => {
+          if (w.id !== id) return w;
+          if (zone === "top") {
+            return { ...w, maximized: true, z: nextZ };
+          }
+          const halfW = Math.max(320, Math.round((stageSize.w - gap * 3) / 2));
+          return {
+            ...w,
+            maximized: false,
+            x: zone === "left" ? gap : gap * 2 + halfW,
+            y: gap,
+            w: halfW,
+            h: usableH,
+            z: nextZ,
+          };
+        });
+      });
+      setFocusedId(id);
+    },
+    [stageSize.h, stageSize.w],
+  );
+
+  const centerWindow = useCallback(
+    (id: MacAppId) => {
+      const meta = APP_META[id];
+      const w = Math.min(meta.defaultW, Math.max(300, stageSize.w - 56));
+      const h = Math.min(meta.defaultH, Math.max(260, stageSize.h - 110));
+      const x = Math.max(12, Math.round((stageSize.w - w) / 2));
+      const y = Math.max(12, Math.round((stageSize.h - h - 78) / 2));
+      setWindows((prev) =>
+        prev.map((win) => (win.id === id ? { ...win, maximized: false, x, y, w, h } : win)),
+      );
+      closeTransient();
+    },
+    [closeTransient, stageSize.h, stageSize.w],
   );
 
   const closeAllWindows = useCallback(() => {
@@ -925,6 +1231,15 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
     notify("Archived drafts restored");
   }, [notify]);
 
+  const handleToggleDarkMode = useCallback(() => {
+    const next = !getDarkModeSnapshot();
+    try {
+      window.localStorage.setItem("macos-dark-mode", String(next));
+    } catch {
+      // ignore storage errors
+    }
+    darkModeListeners.forEach((cb) => cb());
+  }, []);
   const handleToggleDockMagnify = useCallback(() => setDockMagnify((v) => !v), []);
   const handleToggleReduceFx = useCallback(() => setReduceFx((v) => !v), []);
   const handleToggleClock24h = useCallback(() => setClock24h((v) => !v), []);
@@ -956,6 +1271,21 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [fullscreen, launchpadOpen, openApp, selectedIcon, spotlightOpen]);
+
+  const lastLaunchNonceRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (!launchRequest || launchRequest.nonce === lastLaunchNonceRef.current) return;
+    lastLaunchNonceRef.current = launchRequest.nonce;
+    const raf = window.requestAnimationFrame(() => {
+      if (isMobile) {
+        playTapSfx();
+        setMobileAppId(launchRequest.id === "launchpad" ? null : launchRequest.id);
+      } else {
+        openApp(launchRequest.id);
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [isMobile, launchRequest, openApp]);
 
   const handleDesktopContextMenu = (e: React.MouseEvent) => {
     if ((e.target as HTMLElement).closest(".macos-window")) return;
@@ -1050,15 +1380,170 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
     >
       <div className="macos-section-intro">
         <p className="section-kicker">Interactive Desktop</p>
-        <h2>Explore my portfolio like macOS</h2>
+        <h2>{isMobile ? "Explore my portfolio like iOS" : "Explore my portfolio like macOS"}</h2>
         <p>
-          Double-click any folder to inspect my education, experience, skills, and projects — or launch apps from the dock below.
+          {isMobile
+            ? "Tap any app icon to open my education, experience, skills, projects, and real CV in full screen."
+            : "Double-click any folder to inspect my education, experience, skills, and projects — or launch apps from the dock below."}
         </p>
       </div>
 
+      {isMobile ? (
+        <div
+          className={`macos-desktop-shell is-ios-mode is-wp-${wallpaper} ${darkMode ? "is-dark-mode" : ""}`}
+          aria-label="iOS-style mobile portfolio launcher"
+        >
+          <MacWallpaper id={wallpaper} />
+
+          {/* ─── iOS Status Bar with Dynamic Island ─── */}
+          <div className="ios-statusbar">
+            <span className="ios-status-time tabular">{shortTime}</span>
+            <span className="ios-dynamic-island" aria-hidden="true" />
+            <span className="ios-status-icons" aria-hidden="true">
+              <svg width="15" height="10" viewBox="0 0 16 11" fill="currentColor">
+                <rect x="0" y="7" width="3" height="4" rx="1" />
+                <rect x="4.3" y="5" width="3" height="6" rx="1" />
+                <rect x="8.6" y="2.5" width="3" height="8.5" rx="1" />
+                <rect x="12.9" y="0" width="3" height="11" rx="1" opacity="0.5" />
+              </svg>
+              <svg width="20" height="10" viewBox="0 0 22 11" fill="none">
+                <rect x="0.7" y="1" width="18" height="9" rx="2.3" stroke="currentColor" strokeWidth="1.2" opacity="0.85" />
+                <rect x="2.5" y="2.8" width="14.4" height="5.4" rx="1.2" fill="currentColor" />
+                <path d="M20.2 3.8v3.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.75" />
+              </svg>
+            </span>
+          </div>
+
+          <p className="ios-home-hint">Tap any app or folder to explore</p>
+
+          {/* ─── iOS 4-Column App Grid ─── */}
+          <div className="ios-app-grid">
+            {LAUNCHPAD_APPS.map((app) => (
+              <button
+                key={app.id}
+                type="button"
+                className="ios-app-tile"
+                onClick={() => {
+                  playTapSfx();
+                  setMobileAppId(app.id);
+                }}
+                aria-label={`Open ${app.label}`}
+              >
+                <span className="ios-app-squircle">
+                  {renderMacIcon(app.id, 46, { emptyTrash: trashEmpty })}
+                </span>
+                <span className="ios-app-label">{app.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* ─── iOS Liquid Glass Dock ─── */}
+          <div className="ios-dock macos-liquid-glass" role="toolbar" aria-label="Pinned apps">
+            {IOS_DOCK_APPS.map((app) => (
+              <button
+                key={app.id}
+                type="button"
+                className="ios-dock-btn"
+                onClick={() => {
+                  playTapSfx();
+                  setMobileAppId(app.id);
+                }}
+                aria-label={`Open ${app.label}`}
+              >
+                {renderMacIcon(app.id, 46)}
+              </button>
+            ))}
+          </div>
+
+          {/* ─── Full-Screen Native iOS Sheet ─── */}
+          <AnimatePresence>
+            {mobileAppId && (
+              <motion.div
+                className={`ios-app-sheet ${APP_META[mobileAppId].darkChrome || darkMode ? "is-dark" : ""}`}
+                initial={disableMotion ? false : { y: "100%", opacity: 0.92 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={disableMotion ? undefined : { y: "100%", opacity: 0.92 }}
+                transition={{ type: "spring", stiffness: 360, damping: 34, mass: 0.7 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={APP_META[mobileAppId].title}
+              >
+                <header className="ios-sheet-header">
+                  <button
+                    type="button"
+                    className="ios-sheet-back"
+                    onClick={() => setMobileAppId(null)}
+                  >
+                    Home
+                  </button>
+                  <span className="ios-sheet-title">
+                    {APP_META[mobileAppId].title.split(" — ")[0]}
+                  </span>
+                  <button
+                    type="button"
+                    className="ios-sheet-close"
+                    onClick={() => setMobileAppId(null)}
+                    aria-label="Close app"
+                  >
+                    Done
+                  </button>
+                </header>
+                <div className="ios-sheet-body" data-lenis-prevent>
+                  <MacWindowContent
+                    appId={mobileAppId}
+                    onOpenApp={(nextId) => {
+                      if (nextId === "launchpad") {
+                        setMobileAppId(null);
+                      } else {
+                        setMobileAppId(nextId);
+                      }
+                    }}
+                    wallpaper={wallpaper}
+                    onChangeWallpaper={setWallpaper}
+                    darkMode={darkMode}
+                    onToggleDarkMode={handleToggleDarkMode}
+                    dockMagnify={dockMagnify}
+                    onToggleDockMagnify={handleToggleDockMagnify}
+                    reduceFx={reduceFx}
+                    onToggleReduceFx={handleToggleReduceFx}
+                    clock24h={clock24h}
+                    onToggleClock24h={handleToggleClock24h}
+                    trashEmpty={trashEmpty}
+                    onEmptyTrash={handleEmptyTrash}
+                    onRestoreTrash={handleRestoreTrash}
+                    onNotify={notify}
+                  />
+                </div>
+                <button
+                  type="button"
+                  className="ios-home-indicator-btn"
+                  onClick={() => setMobileAppId(null)}
+                  aria-label="Return to Home Screen"
+                >
+                  <span className="ios-home-indicator" aria-hidden="true" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <AnimatePresence>
+            {toast && (
+              <motion.div
+                className="macos-toast macos-liquid-glass"
+                initial={disableMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={disableMotion ? undefined : { opacity: 0, y: 8 }}
+                role="status"
+              >
+                {toast}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ) : (
       <div
         ref={desktopRef}
-        className={`macos-desktop-shell is-wp-${wallpaper} ${fullscreen ? "is-fullscreen" : ""}`}
+        className={`macos-desktop-shell is-wp-${wallpaper} ${darkMode ? "is-dark-mode" : ""} ${fullscreen ? "is-fullscreen" : ""}`}
         onClick={() => closeTransient()}
       >
         <MacWallpaper id={wallpaper} />
@@ -1205,11 +1690,20 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
                           <button
                             type="button"
                             onClick={() => {
+                              setWallpaper("bigsur");
+                              closeTransient();
+                            }}
+                          >
+                            Big Sur Layers {wallpaper === "bigsur" ? "(Active)" : ""}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
                               setWallpaper("dusk");
                               closeTransient();
                             }}
                           >
-                            Wireframe Dusk {wallpaper === "dusk" ? "✓" : ""}
+                            Wireframe Dusk {wallpaper === "dusk" ? "(Active)" : ""}
                           </button>
                           <button
                             type="button"
@@ -1218,7 +1712,7 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
                               closeTransient();
                             }}
                           >
-                            Turku Aurora {wallpaper === "aurora" ? "✓" : ""}
+                            Turku Aurora {wallpaper === "aurora" ? "(Active)" : ""}
                           </button>
                           <button
                             type="button"
@@ -1227,9 +1721,18 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
                               closeTransient();
                             }}
                           >
-                            Porcelain Light {wallpaper === "light" ? "✓" : ""}
+                            Porcelain Light {wallpaper === "light" ? "(Active)" : ""}
                           </button>
                           <div className="macos-dropdown-sep" />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleToggleDarkMode();
+                              closeTransient();
+                            }}
+                          >
+                            Dark Mode {darkMode ? "(On)" : "(Off)"}
+                          </button>
                           <button
                             type="button"
                             onClick={() => {
@@ -1294,6 +1797,36 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
                             }}
                           >
                             Zoom
+                          </button>
+                          <div className="macos-dropdown-sep" />
+                          <button
+                            type="button"
+                            disabled={!focusedId}
+                            onClick={() => {
+                              if (focusedId) handleSnapCommit(focusedId, "left");
+                              closeTransient();
+                            }}
+                          >
+                            Tile Window to Left
+                          </button>
+                          <button
+                            type="button"
+                            disabled={!focusedId}
+                            onClick={() => {
+                              if (focusedId) handleSnapCommit(focusedId, "right");
+                              closeTransient();
+                            }}
+                          >
+                            Tile Window to Right
+                          </button>
+                          <button
+                            type="button"
+                            disabled={!focusedId}
+                            onClick={() => {
+                              if (focusedId) centerWindow(focusedId);
+                            }}
+                          >
+                            Center Window
                           </button>
                           <div className="macos-dropdown-sep" />
                           <button type="button" onClick={cascadeWindows}>
@@ -1414,18 +1947,32 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
                   />
                   <p className="macos-control-label">Wallpaper</p>
                   <div className="macos-control-wp-row">
-                    {(["dusk", "aurora", "light"] as MacWallpaperId[]).map((wp) => (
+                    {(["bigsur", "dusk", "aurora", "light"] as MacWallpaperId[]).map((wp) => (
                       <button
                         key={wp}
                         type="button"
                         className={wallpaper === wp ? "is-active" : ""}
                         onClick={() => setWallpaper(wp)}
                       >
-                        {wp === "dusk" ? "Dusk" : wp === "aurora" ? "Aurora" : "Light"}
+                        {wp === "bigsur"
+                          ? "Big Sur"
+                          : wp === "dusk"
+                            ? "Dusk"
+                            : wp === "aurora"
+                              ? "Aurora"
+                              : "Light"}
                       </button>
                     ))}
                   </div>
                   <div className="macos-dropdown-sep" />
+                  <button
+                    type="button"
+                    className="macos-control-toggle"
+                    onClick={handleToggleDarkMode}
+                  >
+                    <span>Dark Mode</span>
+                    <span>{darkMode ? "On" : "Off"}</span>
+                  </button>
                   <button
                     type="button"
                     className="macos-control-toggle"
@@ -1520,6 +2067,20 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
             )}
           </AnimatePresence>
 
+          {/* ─── Liquid Glass Window Snap Preview ─── */}
+          <AnimatePresence>
+            {snapPreview && (
+              <motion.div
+                className={`macos-snap-preview is-${snapPreview}`}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.14, ease: "easeOut" }}
+                aria-hidden="true"
+              />
+            )}
+          </AnimatePresence>
+
           {/* ─── Open Floating Windows ─── */}
           <AnimatePresence>
             {windows
@@ -1531,6 +2092,8 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
                   isFocused={focusedId === win.id}
                   stageSize={stageSize}
                   disableMotion={disableMotion}
+                  darkMode={darkMode}
+                  exitKind={exitKinds[win.id] ?? "close"}
                   wallpaper={wallpaper}
                   dockMagnify={dockMagnify}
                   reduceFx={reduceFx}
@@ -1541,8 +2104,11 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
                   onMinimize={minimizeWindow}
                   onToggleMaximize={toggleMaximize}
                   onCommitRect={commitRect}
+                  onSnapPreview={setSnapPreview}
+                  onSnapCommit={handleSnapCommit}
                   onOpenApp={openApp}
                   onChangeWallpaper={setWallpaper}
+                  onToggleDarkMode={handleToggleDarkMode}
                   onToggleDockMagnify={handleToggleDockMagnify}
                   onToggleReduceFx={handleToggleReduceFx}
                   onToggleClock24h={handleToggleClock24h}
@@ -1705,64 +2271,77 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
           <AnimatePresence>
             {aboutMacOpen && (
               <motion.div
-                className="macos-aboutmac-overlay macos-liquid-glass"
-                initial={disableMotion ? false : { opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={disableMotion ? undefined : { opacity: 0, scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                onClick={(e) => e.stopPropagation()}
-                role="dialog"
-                aria-label="About This Portfolio"
+                className="macos-aboutmac-backdrop"
+                initial={disableMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={disableMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.14 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setAboutMacOpen(false);
+                }}
               >
-                <div className="macos-aboutmac-close macos-traffic-lights">
+                <motion.div
+                  className="macos-aboutmac-overlay macos-liquid-glass"
+                  initial={disableMotion ? false : { opacity: 0, scale: 0.92, y: 6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={disableMotion ? undefined : { opacity: 0, scale: 0.94, y: 4 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                  onClick={(e) => e.stopPropagation()}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="About This Portfolio"
+                >
+                  <div className="macos-aboutmac-close macos-traffic-lights">
+                    <button
+                      type="button"
+                      className="macos-light is-close is-always-active"
+                      onClick={() => setAboutMacOpen(false)}
+                      aria-label="Close About dialog"
+                    >
+                      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                        <path
+                          d="M3.5 3.5L8.5 8.5M8.5 3.5L3.5 8.5"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <img
+                    src={PROFILE.avatar}
+                    alt={PROFILE.name}
+                    className="macos-aboutmac-avatar"
+                    referrerPolicy="no-referrer"
+                  />
+                  <h3>{PROFILE.name}</h3>
+                  <p className="macos-meta-line">Portfolio Desktop · Turku, Finland</p>
+                  <div className="macos-aboutmac-specs">
+                    <div>
+                      <span>Education</span>
+                      <strong>University of Turku (M.Sc. ICT)</strong>
+                    </div>
+                    <div>
+                      <span>Focus</span>
+                      <strong>Data Analytics &amp; Automation</strong>
+                    </div>
+                    <div>
+                      <span>Languages</span>
+                      <strong>English (PTE 90/90), Nepali, Hindi</strong>
+                    </div>
+                  </div>
                   <button
                     type="button"
-                    className="macos-light is-close is-always-active"
-                    onClick={() => setAboutMacOpen(false)}
-                    aria-label="Close About dialog"
+                    className="macos-btn-blue"
+                    onClick={() => {
+                      setAboutMacOpen(false);
+                      openApp("about");
+                    }}
                   >
-                    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-                      <path
-                        d="M3.5 3.5L8.5 8.5M8.5 3.5L3.5 8.5"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                    Open Full Profile
                   </button>
-                </div>
-                <img
-                  src={PROFILE.avatar}
-                  alt={PROFILE.name}
-                  className="macos-aboutmac-avatar"
-                  referrerPolicy="no-referrer"
-                />
-                <h3>{PROFILE.name}</h3>
-                <p className="macos-meta-line">Portfolio Desktop · Turku, Finland</p>
-                <div className="macos-aboutmac-specs">
-                  <div>
-                    <span>Education</span>
-                    <strong>University of Turku (M.Sc. ICT)</strong>
-                  </div>
-                  <div>
-                    <span>Focus</span>
-                    <strong>Data Analytics &amp; Automation</strong>
-                  </div>
-                  <div>
-                    <span>Languages</span>
-                    <strong>English (PTE 90/90), Nepali, Hindi</strong>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="macos-btn-blue"
-                  onClick={() => {
-                    setAboutMacOpen(false);
-                    openApp("about");
-                  }}
-                >
-                  Open Full Profile
-                </button>
+                </motion.div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -1790,6 +2369,7 @@ export function MacosDesktop({ onOpenContact }: { onOpenContact: () => void }) {
           onOpenApp={handleDockClick}
         />
       </div>
+      )}
     </section>
   );
 }
