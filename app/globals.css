@@ -3102,198 +3102,395 @@ html.lenis body {
   color: var(--muted);
 }
 
-/* ─── Dark Signature Showcase Footer ─── */
-.site-footer {
+/* ─── Atmospheric Sky & Tow-Banner Footer ─── */
+.sky-footer {
+  position: relative;
   margin-top: auto;
-  background: var(--bg);
-  color: var(--muted);
-  padding: 24px 28px 36px;
-}
-
-.footer-inner {
-  width: min(1140px, 100%);
-  margin: 0 auto;
-  display: grid;
-  gap: 24px;
-}
-
-.footer-dark-stage {
-  position: relative;
-  border-radius: 28px;
-  background: #0b0d11;
-  color: #f8fafc;
-  padding: 68px 32px 52px;
+  min-height: 440px;
+  padding: 58px 24px 28px;
   overflow: hidden;
-  box-shadow: 0 26px 64px rgba(11, 13, 17, 0.2);
-}
-
-.footer-stage-content {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 14px;
-}
-
-.footer-stage-title {
-  color: #ffffff;
-  font-size: clamp(1.95rem, 3.8vw, 3.05rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  max-width: 22ch;
-}
-
-.footer-stage-sub {
-  color: #9ca3af;
-  font-size: 1rem;
-  font-weight: 400;
-  max-width: 48ch;
-}
-
-.footer-cta-row {
-  margin-top: 14px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    var(--bg) 22%,
+    #e1eaec 40%,
+    #88adb6 62%,
+    #779ea9 100%
+  );
 }
 
-.footer-pill-white {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 0 26px;
-  border-radius: var(--radius-pill);
-  border: 1px solid #ffffff;
-  background: #ffffff;
-  color: #0b0d11;
-  font-size: 0.92rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-}
-
-.footer-pill-white:hover {
-  transform: translateY(-1px);
-  background: #f1f5f9;
-  box-shadow: 0 10px 24px rgba(255, 255, 255, 0.14);
-}
-
-.footer-pill-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 24px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.03);
-  color: #ffffff;
-  font-size: 0.92rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
-}
-
-.footer-pill-outline:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.footer-contact-links {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.footer-dark-link-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 0 15px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.03);
-  color: #e5e7eb;
-  font-size: 0.84rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
-
-.footer-dark-link-pill:hover {
-  transform: translateY(-2px);
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0b0d11;
-}
-
-.footer-signature-wrap {
+.sky-footer-backdrop {
   position: absolute;
-  top: calc(26px + 10%);
-  left: 30px;
-  z-index: 1;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  transform: rotate(-11deg);
+}
+
+.sky-footer-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 44%;
+}
+
+.sky-footer-top-fade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 110px;
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(251, 251, 253, 0) 100%);
+}
+
+.sky-footer-signature {
+  position: absolute;
+  top: 28px;
+  left: clamp(20px, 5vw, 68px);
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(-10deg);
   transform-origin: left center;
-  opacity: 0.88;
+  opacity: 0.78;
 }
 
 .footer-hand-signature {
   display: block;
-  width: 172px;
-  height: 50px;
+  width: 162px;
+  height: 48px;
 }
 
-.footer-bottom-bar {
+.sky-footer-inner {
+  position: relative;
+  z-index: 2;
+  width: min(980px, 100%);
+  margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sky-footer-heading-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-top: 28px;
+}
+
+.sky-footer-ghost-hey {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3.6rem, 7.6vw, 5.9rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: rgba(206, 211, 214, 0.78);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.sky-footer-cta-heading {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #202426;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sky-footer-cta-heading:hover {
+  transform: translateY(-2px);
+}
+
+.sky-footer-cta-accent {
+  color: #a99d34;
+}
+
+.sky-footer-sub {
+  margin-top: 96px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #16252a;
+}
+
+.sky-footer-flight-parallax {
+  width: min(720px, 100%);
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
+
+.sky-footer-flight {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  animation: skyFooterFlightBob 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.footer-plane-svg {
+  width: clamp(114px, 21vw, 182px);
+  height: auto;
+  flex-shrink: 0;
+  margin-right: -3px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-plane-prop {
+  transform-origin: 11.5px 72px;
+  animation: skyFooterPropSpin 165ms linear infinite;
+}
+
+.sky-footer-banner-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 472px;
+  min-width: 220px;
+  aspect-ratio: 460 / 66;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  filter: drop-shadow(0 9px 20px rgba(34, 62, 71, 0.18));
+  animation: skyFooterBannerWave 3.6s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+.sky-footer-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sky-footer-banner-sheen {
+  position: absolute;
+  inset: 6px 4px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.42) 38%,
+    rgba(130, 158, 168, 0.12) 56%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-110%);
+  animation: skyFooterBannerSheen 5.2s ease-in-out infinite;
+}
+
+.sky-footer-socials {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 9% 0 7%;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 24px;
-  padding: 4px 6px 0;
+  gap: 8px;
 }
 
-.footer-credits-copy {
-  font-size: 0.82rem;
-  color: var(--subtle);
+.sky-footer-social-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1c2225;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease;
 }
 
-.footer-clock {
-  color: var(--ink);
-  font-weight: 600;
+.sky-footer-social-link svg {
+  width: 21px;
+  height: 21px;
+  display: block;
 }
 
-@media (max-width: 820px) {
-  .footer-dark-stage {
-    padding: 86px 20px 44px;
+.sky-footer-social-link:hover {
+  transform: translateY(-2px) scale(1.09);
+  color: #0b0e10;
+}
+
+.sky-footer-copy {
+  margin-top: 52px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #182a30;
+}
+
+@keyframes skyFooterFlightBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-6px) rotate(-0.6deg);
+  }
+  66% {
+    transform: translateY(2px) rotate(0.4deg);
+  }
+}
+
+@keyframes skyFooterBannerWave {
+  0%,
+  100% {
+    transform: skewY(-0.6deg) rotate(-0.35deg) scaleY(1);
+  }
+  50% {
+    transform: skewY(0.75deg) rotate(0.5deg) scaleY(1.03);
+  }
+}
+
+@keyframes skyFooterBannerSheen {
+  0% {
+    transform: translateX(-115%);
+  }
+  55%,
+  100% {
+    transform: translateX(125%);
+  }
+}
+
+@keyframes skyFooterPropSpin {
+  0% {
+    opacity: 0.88;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scaleY(0.84);
+  }
+  100% {
+    opacity: 0.88;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-footer-flight,
+  .sky-footer-banner-wrap,
+  .sky-footer-banner-sheen,
+  .footer-plane-prop {
+    animation: none;
   }
 
-  .footer-signature-wrap {
-    top: calc(16px + 10%);
-    left: 18px;
-    transform: rotate(-10deg);
-    opacity: 0.8;
+  .sky-footer-banner-sheen {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .sky-footer {
+    min-height: 410px;
+    padding: 82px 18px 26px;
+  }
+
+  .sky-footer-signature {
+    top: 18px;
+    left: 16px;
+    opacity: 0.72;
   }
 
   .footer-hand-signature {
-    width: 128px;
+    width: 122px;
+    height: 36px;
+  }
+
+  .sky-footer-sub {
+    margin-top: 68px;
+    font-size: 0.92rem;
+  }
+
+  .sky-footer-flight {
+    margin-top: 16px;
+  }
+
+  .footer-plane-svg {
+    width: 102px;
+  }
+
+  .sky-footer-banner-wrap {
+    min-width: 0;
+    aspect-ratio: 460 / 82;
+  }
+
+  .sky-footer-socials {
+    padding: 0 5% 0 4%;
+    gap: 4px;
+  }
+
+  .sky-footer-social-link {
+    width: 38px;
     height: 38px;
   }
 
-  .footer-bottom-bar {
+  .sky-footer-social-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sky-footer-copy {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sky-footer-flight {
     flex-direction: column;
-    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .footer-plane-svg {
+    width: 112px;
+    margin-right: 0;
+    transform: rotate(-4deg);
+  }
+
+  .footer-tow-bridle {
+    display: none;
+  }
+
+  .sky-footer-banner-wrap {
+    width: min(360px, 100%);
+    aspect-ratio: 460 / 92;
+  }
+
+  .sky-footer-socials {
+    padding: 0 6%;
+  }
+
+  .sky-footer-social-link {
+    width: 42px;
+    height: 42px;
+  }
+
+  .sky-footer-social-link svg {
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -4153,7 +4350,8 @@ html.lenis body {
   font-weight: 600;
 }
 
-.macos-selection-bar button {
+.macos-selection-bar button,
+.macos-selection-bar a {
   border: none;
   background: #0a68e5;
   color: #ffffff;
@@ -4161,10 +4359,13 @@ html.lenis body {
   padding: 4px 11px;
   font-size: 0.72rem;
   font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
   transition: background-color 120ms ease;
 }
 
-.macos-selection-bar button:hover {
+.macos-selection-bar button:hover,
+.macos-selection-bar a:hover {
   background: #0055cc;
 }
 
@@ -8503,3 +8704,1090 @@ html.lenis body {
   }
 }
 
+/* ─── Authentic macOS Contacts-Style About Me Card ─── */
+.macos-window.is-seamless .macos-window-titlebar {
+  height: 34px;
+  background: #f6f6f8;
+  border-bottom: 0;
+}
+
+.macos-window.is-seamless.is-dark .macos-window-titlebar {
+  background: #272527;
+  border-bottom: 0;
+}
+
+.macos-window.is-seamless .macos-window-content {
+  background: #f6f6f8;
+}
+
+.macos-window.is-seamless.is-dark .macos-window-content {
+  background: #272527;
+}
+
+.macos-about-pane {
+  padding: 6px 26px 22px;
+  background: #f6f6f8;
+  color: #1d1d1f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.macos-contact-card {
+  width: min(352px, 100%);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.macos-contact-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  background: #8e8e93;
+  flex-shrink: 0;
+}
+
+.macos-contact-heading {
+  margin-top: 14px;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+}
+
+.macos-contact-heading h3 {
+  font-size: 1.48rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: #1d1d1f;
+}
+
+.macos-contact-heading p {
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #6e6e73;
+}
+
+.macos-contact-actions {
+  margin-top: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
+
+.macos-contact-action {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #007aff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.macos-contact-action-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.065);
+  color: #007aff;
+  transition: background 140ms ease, transform 100ms ease;
+}
+
+.macos-contact-action-circle svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.macos-contact-action:hover .macos-contact-action-circle {
+  background: rgba(0, 122, 255, 0.14);
+}
+
+.macos-contact-action:active .macos-contact-action-circle {
+  transform: scale(0.94);
+}
+
+.macos-contact-action-label {
+  font-size: 0.69rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  color: #007aff;
+}
+
+.macos-contact-divider {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.11);
+  margin: 18px 0 16px;
+}
+
+.macos-contact-details {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.macos-contact-details div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+  font-size: 0.81rem;
+  line-height: 1.35;
+}
+
+.macos-contact-details dt {
+  margin: 0;
+  text-align: right;
+  font-weight: 400;
+  color: #6e6e73;
+}
+
+.macos-contact-details dd {
+  margin: 0;
+  text-align: left;
+  font-weight: 400;
+  color: #1d1d1f;
+  overflow-wrap: anywhere;
+}
+
+.macos-contact-details dd a {
+  color: #007aff;
+  text-decoration: none;
+}
+
+.macos-contact-details dd a:hover {
+  text-decoration: underline;
+}
+
+.macos-window.is-dark .macos-about-pane,
+.ios-app-sheet.is-dark .macos-about-pane {
+  background: #272527;
+  color: #f5f5f7;
+}
+
+.macos-window.is-dark .macos-contact-heading h3,
+.macos-window.is-dark .macos-contact-details dd,
+.ios-app-sheet.is-dark .macos-contact-heading h3,
+.ios-app-sheet.is-dark .macos-contact-details dd {
+  color: #f5f5f7;
+}
+
+.macos-window.is-dark .macos-contact-heading p,
+.macos-window.is-dark .macos-contact-details dt,
+.ios-app-sheet.is-dark .macos-contact-heading p,
+.ios-app-sheet.is-dark .macos-contact-details dt {
+  color: #8f8c90;
+}
+
+.macos-window.is-dark .macos-contact-action,
+.macos-window.is-dark .macos-contact-action-label,
+.macos-window.is-dark .macos-contact-action-circle,
+.macos-window.is-dark .macos-contact-details dd a,
+.ios-app-sheet.is-dark .macos-contact-action,
+.ios-app-sheet.is-dark .macos-contact-action-label,
+.ios-app-sheet.is-dark .macos-contact-action-circle,
+.ios-app-sheet.is-dark .macos-contact-details dd a {
+  color: #0a84ff;
+}
+
+.macos-window.is-dark .macos-contact-action-circle,
+.ios-app-sheet.is-dark .macos-contact-action-circle {
+  background: #3d3a3e;
+}
+
+.macos-window.is-dark .macos-contact-action:hover .macos-contact-action-circle,
+.ios-app-sheet.is-dark .macos-contact-action:hover .macos-contact-action-circle {
+  background: #4b484d;
+}
+
+.macos-window.is-dark .macos-contact-divider,
+.ios-app-sheet.is-dark .macos-contact-divider {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.macos-embedded-view .macos-about-pane {
+  padding-top: 24px;
+  min-height: 100%;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .macos-about-pane {
+    padding: 20px 20px 24px;
+  }
+
+  .macos-contact-actions {
+    gap: 20px;
+  }
+
+  .macos-contact-details div {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* ─── Authentic macOS Photos.app ─── */
+.macos-embedded-view:has(.macos-photos-app) {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.macos-photos-app {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.macos-embedded-view .macos-photos-app {
+  min-height: 360px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.macos-photos-sidebar {
+  width: 164px;
+  flex-shrink: 0;
+  padding: 10px 8px;
+  background: rgba(244, 244, 247, 0.92);
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.macos-photos-side-group {
+  display: grid;
+  gap: 2px;
+}
+
+.macos-photos-side-heading {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8e8e93;
+  padding: 0 8px 3px;
+}
+
+.macos-photos-side-item {
+  border: none;
+  background: transparent;
+  padding: 5px 8px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #2c2c2e;
+  text-align: left;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.macos-photos-side-item svg {
+  color: #0a68e5;
+  flex-shrink: 0;
+}
+
+.macos-photos-side-item span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.macos-photos-side-item small {
+  font-size: 0.68rem;
+  color: #8e8e93;
+}
+
+.macos-photos-side-item:hover {
+  background: rgba(15, 23, 42, 0.055);
+}
+
+.macos-photos-side-item.is-active {
+  background: rgba(10, 104, 229, 0.14);
+  color: #0a68e5;
+  font-weight: 600;
+}
+
+.macos-photos-side-item.is-active small {
+  color: #0a68e5;
+}
+
+.macos-photos-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.macos-photos-toolbar {
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  background: rgba(248, 248, 250, 0.92);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.macos-photos-tb-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.macos-photos-tb-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.macos-photos-tb-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.macos-photos-tb-title {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.macos-photos-tb-counter,
+.macos-photos-tb-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #6e6e73;
+  white-space: nowrap;
+}
+
+.macos-photos-icon-btn {
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #48484a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.macos-photos-icon-btn:hover {
+  background: rgba(15, 23, 42, 0.07);
+  color: #1d1d1f;
+}
+
+.macos-photos-icon-btn.is-toggled {
+  background: rgba(10, 104, 229, 0.12);
+  color: #0a68e5;
+}
+
+.macos-photos-icon-btn.is-fav {
+  color: #e11d48;
+}
+
+.macos-photos-zoom-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #0a68e5;
+}
+
+.macos-photos-back-btn {
+  border: none;
+  background: transparent;
+  padding: 3px 6px 3px 2px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #0a68e5;
+  white-space: nowrap;
+}
+
+.macos-photos-back-btn:hover {
+  background: rgba(10, 104, 229, 0.09);
+}
+
+.macos-photos-zoom-slider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8e8e93;
+}
+
+.macos-photos-zoom-slider input[type="range"] {
+  width: 82px;
+  height: 3px;
+  accent-color: #0a68e5;
+  cursor: pointer;
+}
+
+/* Grid View */
+.macos-photos-grid-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+}
+
+.macos-photos-contact-grid {
+  display: grid;
+  gap: 3px;
+}
+
+.macos-photos-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #f2f2f7;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.macos-photos-cell-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.macos-photos-cell-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.macos-photos-cell:hover .macos-photos-cell-btn img {
+  transform: scale(1.03);
+}
+
+.macos-photos-cell-fav {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 18, 22, 0.5);
+  color: #ffffff;
+  opacity: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 140ms ease, transform 120ms ease, color 120ms ease;
+}
+
+.macos-photos-cell:hover .macos-photos-cell-fav,
+.macos-photos-cell-fav.is-fav,
+.macos-photos-cell-fav:focus-visible {
+  opacity: 1;
+}
+
+.macos-photos-cell-fav.is-fav {
+  color: #fb7185;
+}
+
+.macos-photos-cell-fav:active {
+  transform: scale(0.9);
+}
+
+.macos-photos-footer-count {
+  padding: 18px 0 14px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6e6e73;
+}
+
+.macos-photos-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 32px;
+  text-align: center;
+  color: #8e8e93;
+}
+
+.macos-photos-empty p {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.macos-photos-empty span {
+  font-size: 0.76rem;
+  max-width: 260px;
+}
+
+/* Detail Viewer */
+.macos-photos-viewer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.macos-photos-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #fbfbfd;
+}
+
+.macos-photos-canvas {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+  cursor: zoom-in;
+}
+
+.macos-photos-canvas.is-zoomed {
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.macos-photos-canvas img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+  transform-origin: center center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+.macos-photos-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.82);
+  color: #1d1d1f;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  transition: opacity 150ms ease, transform 120ms ease, background-color 120ms ease;
+}
+
+.macos-photos-nav-arrow.is-prev {
+  left: 12px;
+}
+
+.macos-photos-nav-arrow.is-next {
+  right: 12px;
+}
+
+.macos-photos-canvas-wrap:hover .macos-photos-nav-arrow,
+.macos-photos-nav-arrow:focus-visible {
+  opacity: 1;
+}
+
+.macos-photos-nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.macos-photos-nav-arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+/* Info Inspector Panel */
+.macos-photos-info-panel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 224px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(250, 250, 252, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  display: grid;
+  gap: 10px;
+  z-index: 6;
+}
+
+.macos-photos-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.macos-photos-info-head strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.macos-photos-info-head button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: #48484a;
+  font-size: 0.9rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.macos-photos-info-caption {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #2c2c2e;
+}
+
+.macos-photos-info-meta {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(15, 23, 42, 0.09);
+  display: grid;
+  gap: 5px;
+  font-size: 0.7rem;
+}
+
+.macos-photos-info-meta div {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.macos-photos-info-meta dt {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: #8e8e93;
+}
+
+.macos-photos-info-meta dd {
+  margin: 0;
+  color: #1d1d1f;
+  overflow-wrap: anywhere;
+}
+
+/* Bottom Filmstrip Scrubber */
+.macos-photos-scrubber {
+  height: 54px;
+  flex-shrink: 0;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  overflow-x: auto;
+  background: rgba(248, 248, 250, 0.94);
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.macos-photos-scrubber-thumb {
+  width: 30px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+  opacity: 0.58;
+  background: #e5e5ea;
+  cursor: pointer;
+  transition: width 160ms cubic-bezier(0.22, 1, 0.36, 1), margin 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+}
+
+.macos-photos-scrubber-thumb:hover {
+  opacity: 0.9;
+}
+
+.macos-photos-scrubber-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.macos-photos-scrubber-thumb.is-active {
+  width: 44px;
+  height: 38px;
+  margin: 0 7px;
+  opacity: 1;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px #0a68e5, 0 2px 8px rgba(10, 104, 229, 0.28);
+}
+
+/* Photos Dark Mode */
+.macos-window.is-dark .macos-photos-app,
+.ios-app-sheet.is-dark .macos-photos-app,
+.macos-window.is-dark .macos-photos-main,
+.ios-app-sheet.is-dark .macos-photos-main,
+.macos-window.is-dark .macos-photos-viewer,
+.ios-app-sheet.is-dark .macos-photos-viewer {
+  background: #161618;
+  color: #f4f4f5;
+}
+
+.macos-window.is-dark .macos-photos-sidebar,
+.ios-app-sheet.is-dark .macos-photos-sidebar {
+  background: rgba(34, 34, 38, 0.94);
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+.macos-window.is-dark .macos-photos-side-item,
+.ios-app-sheet.is-dark .macos-photos-side-item {
+  color: #e4e4e7;
+}
+
+.macos-window.is-dark .macos-photos-side-item:hover,
+.ios-app-sheet.is-dark .macos-photos-side-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.macos-window.is-dark .macos-photos-side-item.is-active,
+.ios-app-sheet.is-dark .macos-photos-side-item.is-active {
+  background: rgba(59, 130, 246, 0.24);
+  color: #93c5fd;
+}
+
+.macos-window.is-dark .macos-photos-side-item.is-active svg,
+.macos-window.is-dark .macos-photos-side-item.is-active small {
+  color: #93c5fd;
+}
+
+.macos-window.is-dark .macos-photos-toolbar,
+.macos-window.is-dark .macos-photos-scrubber,
+.ios-app-sheet.is-dark .macos-photos-toolbar,
+.ios-app-sheet.is-dark .macos-photos-scrubber {
+  background: rgba(28, 28, 32, 0.94);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.macos-window.is-dark .macos-photos-tb-title,
+.ios-app-sheet.is-dark .macos-photos-tb-title {
+  color: #f4f4f5;
+}
+
+.macos-window.is-dark .macos-photos-icon-btn,
+.ios-app-sheet.is-dark .macos-photos-icon-btn {
+  color: #d4d4d8;
+}
+
+.macos-window.is-dark .macos-photos-icon-btn:hover,
+.ios-app-sheet.is-dark .macos-photos-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.macos-window.is-dark .macos-photos-icon-btn.is-toggled,
+.ios-app-sheet.is-dark .macos-photos-icon-btn.is-toggled {
+  background: rgba(59, 130, 246, 0.24);
+  color: #93c5fd;
+}
+
+.macos-window.is-dark .macos-photos-cell,
+.ios-app-sheet.is-dark .macos-photos-cell {
+  background: #232327;
+}
+
+.macos-window.is-dark .macos-photos-canvas-wrap,
+.ios-app-sheet.is-dark .macos-photos-canvas-wrap {
+  background: #101012;
+}
+
+.macos-window.is-dark .macos-photos-nav-arrow,
+.ios-app-sheet.is-dark .macos-photos-nav-arrow {
+  background: rgba(34, 34, 38, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
+}
+
+.macos-window.is-dark .macos-photos-info-panel,
+.ios-app-sheet.is-dark .macos-photos-info-panel {
+  background: rgba(34, 34, 40, 0.92);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.macos-window.is-dark .macos-photos-info-head strong,
+.macos-window.is-dark .macos-photos-info-meta dd,
+.macos-window.is-dark .macos-photos-empty p,
+.ios-app-sheet.is-dark .macos-photos-info-head strong,
+.ios-app-sheet.is-dark .macos-photos-info-meta dd {
+  color: #f4f4f5;
+}
+
+.macos-window.is-dark .macos-photos-info-caption,
+.ios-app-sheet.is-dark .macos-photos-info-caption {
+  color: #d4d4d8;
+}
+
+.macos-window.is-dark .macos-photos-info-meta,
+.ios-app-sheet.is-dark .macos-photos-info-meta {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 767px) {
+  .macos-photos-app {
+    flex-direction: column;
+  }
+
+  .macos-photos-sidebar {
+    width: 100%;
+    flex-direction: row;
+    gap: 6px;
+    padding: 6px 8px;
+    border-right: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    overflow-x: auto;
+  }
+
+  .macos-photos-side-group {
+    display: flex;
+    gap: 4px;
+  }
+
+  .macos-photos-side-heading {
+    display: none;
+  }
+
+  .macos-photos-side-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .macos-photos-zoom-slider {
+    display: none;
+  }
+
+  .macos-photos-nav-arrow {
+    opacity: 0.92;
+  }
+
+  .macos-photos-scrubber {
+    justify-content: flex-start;
+  }
+}
+
+/* ─── Notes Pinning, Checklist & Trash Inspector ─── */
+.macos-note-item-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.macos-note-item-title-row strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.macos-note-pin-mark {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #0a68e5;
+  flex-shrink: 0;
+}
+
+.macos-notes-format-group button.is-toggled {
+  background: rgba(10, 104, 229, 0.14);
+  border-color: rgba(10, 104, 229, 0.32);
+  color: #0a68e5;
+}
+
+.macos-notes-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(248, 248, 250, 0.72);
+}
+
+.macos-notes-task-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  background: #ffffff;
+  color: #1d1d1f;
+  font-size: 0.72rem;
+  font-weight: 500;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.macos-notes-task-chip:hover {
+  background: #f2f6ff;
+}
+
+.macos-notes-task-chip.is-done {
+  opacity: 0.62;
+  text-decoration: line-through;
+}
+
+.macos-terminal-body {
+  cursor: text;
+}
+
+.macos-finder-list-row.is-selected {
+  background: rgba(10, 104, 229, 0.12);
+}
+
+.macos-trash-preview {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(245, 245, 248, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.macos-trash-preview-copy {
+  display: grid;
+  gap: 2px;
+  font-size: 0.78rem;
+}
+
+.macos-trash-preview-copy strong {
+  color: #1d1d1f;
+}
+
+.macos-trash-preview-copy p {
+  color: #6e6e73;
+  font-size: 0.75rem;
+}
+
+.macos-window.is-dark .macos-note-pin-mark,
+.ios-app-sheet.is-dark .macos-note-pin-mark {
+  color: #60a5fa;
+}
+
+.macos-window.is-dark .macos-notes-format-group button.is-toggled,
+.ios-app-sheet.is-dark .macos-notes-format-group button.is-toggled {
+  background: rgba(96, 165, 250, 0.2);
+  border-color: rgba(96, 165, 250, 0.36);
+  color: #93c5fd;
+}
+
+.macos-window.is-dark .macos-notes-tasks,
+.ios-app-sheet.is-dark .macos-notes-tasks {
+  background: rgba(30, 30, 35, 0.86);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.macos-window.is-dark .macos-notes-task-chip,
+.ios-app-sheet.is-dark .macos-notes-task-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4f4f5;
+}
+
+.macos-window.is-dark .macos-finder-list-row.is-selected,
+.ios-app-sheet.is-dark .macos-finder-list-row.is-selected {
+  background: rgba(59, 130, 246, 0.22);
+}
+
+.macos-window.is-dark .macos-trash-preview,
+.ios-app-sheet.is-dark .macos-trash-preview {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.macos-window.is-dark .macos-trash-preview-copy strong,
+.ios-app-sheet.is-dark .macos-trash-preview-copy strong {
+  color: #f4f4f5;
+}
+
+.macos-window.is-dark .macos-trash-preview-copy p,
+.ios-app-sheet.is-dark .macos-trash-preview-copy p {
+  color: #a1a1aa;
+}

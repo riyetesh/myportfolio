@@ -55,90 +55,112 @@ const LOGO_ASSETS: Record<ExperienceItem["logoId"], string> = {
   landmark: "/assets/aistudio/5_3ef56afa.png",
 };
 
+type GalleryAlbum = "Moments" | "Finland" | "Events" | "Community";
+
 const GALLERY_PHOTOS: {
   id: number;
   src: string;
   alt: string;
+  album: GalleryAlbum;
+  file: string;
 }[] = [
   {
     id: 1,
     src: "/assets/aistudio/SKD01391.JPG_4eafc836.jpg",
     alt: "Group photo outdoors at night in festive attire",
+    album: "Moments",
+    file: "SKD01391.JPG",
   },
   {
     id: 2,
     src: "/assets/aistudio/WhatsApp_Image_2026-12-19_at_11.46.38_PM__7__a7286ffd.jpeg",
     alt: "Three friends smiling beside a Christmas tree indoors",
+    album: "Finland",
+    file: "IMG_1146_07.JPEG",
   },
   {
     id: 3,
     src: "/assets/aistudio/WhatsApp_Image_2026-12-19_at_11.46.38_PM__5__c4103d8f.jpeg",
     alt: "Ritesh and a friend beside a SINCE AI banner under purple lighting",
+    album: "Events",
+    file: "SINCE_AI.JPEG",
   },
   {
     id: 4,
     src: "/assets/aistudio/WhatsApp_Image_2026-12-19_at_11.46.38_PM__4__744b9ef2.jpeg",
     alt: "Mirror selfie in a charcoal wool coat, blue shirt, and tie",
+    album: "Moments",
+    file: "IMG_1146_04.JPEG",
   },
   {
     id: 5,
     src: "/assets/aistudio/WhatsApp_Image_2026-12-19_at_11.46.38_PM__2__52ab751f.jpeg",
     alt: "Ritesh and a friend in front of a Junction backdrop",
+    album: "Events",
+    file: "JUNCTION_02.JPEG",
   },
   {
     id: 6,
     src: "/assets/aistudio/WhatsApp_Image_2026-12-19_at_11.46.38_PM_23694c61.jpeg",
     alt: "Portrait outdoors in sunglasses and a brown jacket in front of Feeniks",
+    album: "Finland",
+    file: "FEENIKS_TURKU.JPEG",
   },
   {
     id: 7,
     src: "/assets/aistudio/DSC03254_cd713e59.jpg",
     alt: "Stage performance under a red spotlight with an umbrella and microphone",
+    album: "Events",
+    file: "DSC03254.JPG",
   },
   {
     id: 8,
     src: "/assets/aistudio/WhatsApp_Image_2026-12-19_at_11.46.38_PM__6__e774e9ea.jpeg",
     alt: "Standing beside EDISS and Nokia banners at Auditorium Sven",
+    album: "Events",
+    file: "NOKIA_HACK.JPEG",
   },
   {
     id: 9,
     src: "/assets/aistudio/WhatsApp_Image_2026-12-19_at_11.46.38_PM__3__78f7cf30.jpeg",
     alt: "Holding a holographic sticker while wearing a JunctionX Turku Volunteer lanyard",
+    album: "Events",
+    file: "JUNCTIONX_TURKU.JPEG",
   },
   {
     id: 10,
     src: "/assets/aistudio/WhatsApp_Image_2026-12-19_at_11.46.38_PM__1__cf581eae.jpeg",
     alt: "Three friends posing around The European Tech Renaissance Junction banner",
+    album: "Events",
+    file: "JUNCTION_01.JPEG",
   },
   {
     id: 11,
     src: "/assets/aistudio/DSC01332.JPG_6228f108.jpg",
     alt: "Seated auditorium crowd during a campus event",
+    album: "Events",
+    file: "DSC01332.JPG",
   },
   {
     id: 12,
     src: "/assets/aistudio/WhatsApp_Image_2024-10-14_at_12.27.29_bcbdc444_8cccf67a.jpg",
     alt: "Holding an NSS award certificate outdoors at night in a suit",
+    album: "Community",
+    file: "NSS_AWARD.JPG",
   },
   {
     id: 13,
     src: "/assets/aistudio/IMG_5802.JPG_c349cc8b.jpg",
     alt: "Receiving an NSS Day certificate on stage",
-  },
-  {
-    id: 14,
-    src: "/assets/aistudio/DSC04821.JPG_51aeea8b.jpg",
-    alt: "Volunteering in a classroom wearing an NSS polo",
+    album: "Community",
+    file: "IMG_5802.JPG",
   },
   {
     id: 15,
     src: "/assets/aistudio/IMG_0868.JPG_f4f0a83c.jpg",
     alt: "Group photo on stage at Happiness Concert 2K23",
-  },
-  {
-    id: 16,
-    src: "/assets/aistudio/DSC05052.JPG_a861a410.jpg",
-    alt: "NSS School of Computer Engineering volunteers holding a banner in front of a school",
+    album: "Community",
+    file: "IMG_0868.JPG",
   },
 ];
 
@@ -360,191 +382,135 @@ function FinderView({ onOpenApp }: { onOpenApp: (id: MacAppId) => void }) {
   );
 }
 
-function SocialBrandIcon({ label }: { label: string }) {
-  const key = label.toLowerCase();
-  if (key === "linkedin") {
-    return (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68zm1.39 9.94v-8.37H5.5v8.37h2.77z" />
-      </svg>
-    );
-  }
-  if (key === "github") {
-    return (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
-      </svg>
-    );
-  }
-  if (key === "medium") {
-    return (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
-      </svg>
-    );
-  }
-  if (key === "whatsapp") {
-    return (
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.09-1.54A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.18 15.05l-.3-.18-3.02.91.93-2.94-.2-.31A8.1 8.1 0 0 1 12.04 3.8zm-2.92 4.3c-.2-.44-.4-.45-.58-.46h-.5c-.18 0-.45.06-.69.32-.24.26-.9.88-.9 2.15s.92 2.5 1.05 2.67c.13.17 1.78 2.84 4.39 3.87 2.17.85 2.61.68 3.08.64.47-.04 1.52-.62 1.73-1.22.22-.6.22-1.11.15-1.22-.06-.1-.24-.17-.5-.3-.26-.13-1.52-.75-1.76-.84-.24-.08-.41-.13-.58.13-.17.26-.66.84-.81 1.01-.15.17-.3.19-.56.06-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.52-1.43-1.78-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.08-.17.04-.32-.02-.45-.06-.13-.56-1.39-.79-1.88z" />
-      </svg>
-    );
-  }
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2.5" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
-  );
-}
-
-const ABOUT_SOCIALS = [
-  {
-    label: "LinkedIn",
-    handle: "in/theriteshyadav",
-    href: "https://www.linkedin.com/in/theriteshyadav/",
-    accent: "#0a66c2",
-    bg: "rgba(10, 102, 194, 0.09)",
-    external: true,
-  },
-  {
-    label: "GitHub",
-    handle: "@riyetesh",
-    href: "https://github.com/riyetesh",
-    accent: "#18181b",
-    bg: "rgba(24, 24, 27, 0.08)",
-    external: true,
-  },
-  {
-    label: "Medium",
-    handle: "@riyetesh",
-    href: PROFILE.mediumHref,
-    accent: "#1d1d1f",
-    bg: "rgba(29, 29, 31, 0.07)",
-    external: true,
-  },
-  {
-    label: "WhatsApp",
-    handle: PROFILE.phone,
-    href: PROFILE.whatsappHref,
-    accent: "#15803d",
-    bg: "rgba(22, 163, 74, 0.1)",
-    external: true,
-  },
-  {
-    label: "Email",
-    handle: PROFILE.email,
-    href: `mailto:${PROFILE.email}`,
-    accent: "#0a68e5",
-    bg: "rgba(10, 104, 229, 0.09)",
-    external: false,
-  },
-];
-
 function AboutView({ onOpenApp }: { onOpenApp: (id: MacAppId) => void }) {
   return (
-    <div className="macos-pane" data-lenis-prevent>
-      <div className="macos-about-hero">
-        <div className="macos-about-avatar-wrap">
-          <img
-            src={PROFILE.avatar}
-            alt={PROFILE.name}
-            className="macos-about-avatar"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-        <div>
+    <div className="macos-pane macos-about-pane" data-lenis-prevent>
+      <div className="macos-contact-card">
+        <img
+          src={PROFILE.avatar}
+          alt={PROFILE.name}
+          className="macos-contact-avatar"
+          referrerPolicy="no-referrer"
+        />
+
+        <div className="macos-contact-heading">
           <h3>{PROFILE.name}</h3>
-          <p className="macos-about-role">{PROFILE.headline}</p>
-          <p className="macos-meta-line">
-            <span>Turku, Finland</span>
-            <span aria-hidden="true">·</span>
-            <span>University of Turku (M.Sc. Tech ICT)</span>
-          </p>
-          <div className="macos-action-row">
-            <button type="button" className="macos-btn-blue" onClick={() => onOpenApp("mail")}>
-              Send Email
-            </button>
-            <button type="button" className="macos-btn-neutral" onClick={() => onOpenApp("cv")}>
-              Preview CV.pdf
-            </button>
-            <a href={PROFILE.cvHref} download="Ritesh_Yadav_CV.pdf" className="macos-btn-neutral">
-              Download CV
-            </a>
-          </div>
+          <p>Software, Data &amp; Automation Engineer</p>
         </div>
-      </div>
 
-      <p className="macos-body-copy">{PROFILE.tagline}</p>
+        <div className="macos-contact-actions" role="group" aria-label="Quick actions">
+          <button
+            type="button"
+            className="macos-contact-action"
+            onClick={() => onOpenApp("mail")}
+          >
+            <span className="macos-contact-action-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="M3.8 6.5 12 12.6l8.2-6.1" />
+              </svg>
+            </span>
+            <span className="macos-contact-action-label">mail</span>
+          </button>
 
-      <div className="macos-social-section">
-        <p className="macos-sidebar-heading">Social &amp; Connect</p>
-        <div className="macos-social-grid">
-          {ABOUT_SOCIALS.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target={social.external ? "_blank" : undefined}
-              rel={social.external ? "noreferrer" : undefined}
-              className="macos-social-card"
-            >
-              <span
-                className="macos-social-badge"
-                style={{ color: social.accent, background: social.bg }}
-              >
-                <SocialBrandIcon label={social.label} />
-              </span>
-              <span className="macos-social-text">
-                <strong>{social.label}</strong>
-                <small>{social.handle}</small>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
+          <button
+            type="button"
+            className="macos-contact-action"
+            onClick={() => onOpenApp("cv")}
+          >
+            <span className="macos-contact-action-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3v5h5" />
+              </svg>
+            </span>
+            <span className="macos-contact-action-label">CV</span>
+          </button>
 
-      <div className="macos-kv-list">
-        <div className="macos-kv-row">
-          <span>Email</span>
-          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-        </div>
-        <div className="macos-kv-row">
-          <span>Phone</span>
-          <a href={PROFILE.phoneHref} className="tabular">
-            {PROFILE.phone}
+          <a className="macos-contact-action" href={PROFILE.phoneHref}>
+            <span className="macos-contact-action-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 16.92v2.5a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 1.5h2.5a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.8 9.2a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <span className="macos-contact-action-label">call</span>
           </a>
-        </div>
-        <div className="macos-kv-row">
-          <span>Current Program</span>
-          <span>M.Sc. Tech ICT · Data Analytics &amp; Automation Engineering</span>
-        </div>
-        <div className="macos-kv-row">
-          <span>B.Tech Foundation</span>
-          <span>KIIT University, India · 8.62/10 CGPA (COMPEX Scholar)</span>
-        </div>
-        <div className="macos-kv-row">
-          <span>Languages</span>
-          <span>English (PTE 90/90) · Nepali · Hindi</span>
-        </div>
-      </div>
 
-      <div className="macos-quick-folders">
-        <button type="button" className="macos-quick-card" onClick={() => onOpenApp("education")}>
-          <MacFolderIcon size={28} accent="sky" glyph="education" />
-          <span>Education</span>
-        </button>
-        <button type="button" className="macos-quick-card" onClick={() => onOpenApp("experience")}>
-          <MacFolderIcon size={28} accent="indigo" glyph="experience" />
-          <span>Experience</span>
-        </button>
-        <button type="button" className="macos-quick-card" onClick={() => onOpenApp("skills")}>
-          <MacFolderIcon size={28} accent="teal" glyph="skills" />
-          <span>Skills</span>
-        </button>
-        <button type="button" className="macos-quick-card" onClick={() => onOpenApp("projects")}>
-          <MacFolderIcon size={28} accent="blue" glyph="projects" />
-          <span>Projects</span>
-        </button>
+          <button
+            type="button"
+            className="macos-contact-action"
+            onClick={() => onOpenApp("notes")}
+          >
+            <span className="macos-contact-action-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="3" />
+                <path d="M8 9h8M8 13h8M8 17h5" />
+              </svg>
+            </span>
+            <span className="macos-contact-action-label">notes</span>
+          </button>
+        </div>
+
+        <hr className="macos-contact-divider" />
+
+        <dl className="macos-contact-details">
+          <div>
+            <dt>study</dt>
+            <dd>University of Turku</dd>
+          </div>
+          <div>
+            <dt>focus</dt>
+            <dd>Data Analytics &amp; Automation</dd>
+          </div>
+          <div>
+            <dt>location</dt>
+            <dd>Turku, Finland</dd>
+          </div>
+          <div>
+            <dt>languages</dt>
+            <dd>English, Finnish, Nepali, Hindi</dd>
+          </div>
+          <div>
+            <dt>email</dt>
+            <dd>
+              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>phone</dt>
+            <dd>
+              <a href={PROFILE.phoneHref}>{PROFILE.phone}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd>
+              <a href="https://github.com/riyetesh" target="_blank" rel="noopener noreferrer">
+                github.com/riyetesh
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd>
+              <a
+                href="https://www.linkedin.com/in/theriteshyadav/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                linkedin.com/in/theriteshyadav
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Medium</dt>
+            <dd>
+              <a href={PROFILE.mediumHref} target="_blank" rel="noopener noreferrer">
+                medium.com/@riyetesh
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
   );
@@ -1422,125 +1388,485 @@ function VolunteeringView() {
   );
 }
 
-function PhotosView() {
-  const [activeId, setActiveId] = useState<number | null>(null);
+type PhotoCollection = "Library" | "Favorites" | GalleryAlbum;
 
-  const activeIndex = GALLERY_PHOTOS.findIndex((p) => p.id === activeId);
-  const activePhoto = activeIndex >= 0 ? GALLERY_PHOTOS[activeIndex] : null;
+const PHOTO_ALBUMS: GalleryAlbum[] = ["Finland", "Events", "Community", "Moments"];
+
+function PhotosView() {
+  const [collection, setCollection] = useState<PhotoCollection>("Library");
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [tileSize, setTileSize] = useState(148);
+  const [activeId, setActiveId] = useState<number | null>(null);
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [zoom, setZoom] = useState<number>(1);
+  const [rotations, setRotations] = useState<Record<number, number>>({});
+  const [infoOpen, setInfoOpen] = useState(false);
+  const activeThumbRef = useRef<HTMLButtonElement>(null);
+
+  const visiblePhotos = useMemo(() => {
+    if (collection === "Library") return GALLERY_PHOTOS;
+    if (collection === "Favorites") return GALLERY_PHOTOS.filter((p) => favorites.includes(p.id));
+    return GALLERY_PHOTOS.filter((p) => p.album === collection);
+  }, [collection, favorites]);
+
+  const activeIndex = visiblePhotos.findIndex((p) => p.id === activeId);
+  const activePhoto = activeIndex >= 0 ? visiblePhotos[activeIndex] : null;
+  const activeRotation = activePhoto ? rotations[activePhoto.id] ?? 0 : 0;
+  const isActiveFav = activePhoto ? favorites.includes(activePhoto.id) : false;
+
+  const toggleFavorite = (id: number) => {
+    setFavorites((curr) => (curr.includes(id) ? curr.filter((x) => x !== id) : [...curr, id]));
+  };
+
+  const rotateActive = () => {
+    if (!activePhoto) return;
+    setRotations((curr) => ({
+      ...curr,
+      [activePhoto.id]: ((curr[activePhoto.id] ?? 0) + 90) % 360,
+    }));
+  };
 
   const stepPhoto = (delta: number) => {
-    if (GALLERY_PHOTOS.length === 0 || activeIndex < 0) return;
-    const nextIdx = (activeIndex + delta + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
-    setActiveId(GALLERY_PHOTOS[nextIdx].id);
+    if (visiblePhotos.length === 0 || activeIndex < 0) return;
+    const nextIdx = (activeIndex + delta + visiblePhotos.length) % visiblePhotos.length;
+    setActiveId(visiblePhotos[nextIdx].id);
+    setZoom(1);
   };
+
+  const selectCollection = (next: PhotoCollection) => {
+    setCollection(next);
+    setActiveId(null);
+    setZoom(1);
+    setInfoOpen(false);
+  };
+
+  useEffect(() => {
+    if (activeId !== null && activeThumbRef.current) {
+      activeThumbRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
+  }, [activeId]);
 
   useEffect(() => {
     if (!activePhoto) return;
     const onKey = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      ) {
+        return;
+      }
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        stepPhoto(1);
+        setZoom(1);
+        setActiveId((curr) => {
+          const idx = visiblePhotos.findIndex((p) => p.id === curr);
+          if (idx < 0 || visiblePhotos.length === 0) return curr;
+          return visiblePhotos[(idx + 1) % visiblePhotos.length].id;
+        });
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        stepPhoto(-1);
+        setZoom(1);
+        setActiveId((curr) => {
+          const idx = visiblePhotos.findIndex((p) => p.id === curr);
+          if (idx < 0 || visiblePhotos.length === 0) return curr;
+          return visiblePhotos[(idx - 1 + visiblePhotos.length) % visiblePhotos.length].id;
+        });
       } else if (e.key === "Escape") {
-        setActiveId(null);
+        if (infoOpen) {
+          setInfoOpen(false);
+        } else {
+          setActiveId(null);
+          setZoom(1);
+        }
+      } else if (e.key.toLowerCase() === "f") {
+        toggleFavorite(activePhoto.id);
+      } else if (e.key.toLowerCase() === "i") {
+        setInfoOpen((v) => !v);
+      } else if (e.key.toLowerCase() === "r") {
+        setRotations((curr) => ({
+          ...curr,
+          [activePhoto.id]: ((curr[activePhoto.id] ?? 0) + 90) % 360,
+        }));
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
+  }, [activePhoto, infoOpen, visiblePhotos]);
+
+  const countFor = (c: PhotoCollection) => {
+    if (c === "Library") return GALLERY_PHOTOS.length;
+    if (c === "Favorites") return favorites.length;
+    return GALLERY_PHOTOS.filter((p) => p.album === c).length;
+  };
 
   return (
-    <div className="macos-pane macos-photos-pane" data-lenis-prevent>
-      <div className="macos-pane-head-row macos-photos-head">
-        <div>
-          <h3>Photos</h3>
-          <p className="macos-meta-line tabular">{GALLERY_PHOTOS.length} photos</p>
-        </div>
-        {activePhoto ? (
-          <div className="macos-photos-head-actions">
-            <span className="macos-photo-counter tabular">
-              {activeIndex + 1} / {GALLERY_PHOTOS.length}
-            </span>
-            <button type="button" className="macos-btn-neutral" onClick={() => setActiveId(null)}>
-              Library
+    <div className={`macos-photos-app ${sidebarOpen ? "" : "is-sidebar-collapsed"}`}>
+      {sidebarOpen && (
+        <aside className="macos-photos-sidebar" aria-label="Photos library navigation">
+          <div className="macos-photos-side-group">
+            <p className="macos-photos-side-heading">Photos</p>
+            <button
+              type="button"
+              className={`macos-photos-side-item ${collection === "Library" ? "is-active" : ""}`}
+              onClick={() => selectCollection("Library")}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span>Library</span>
+              <small className="tabular">{countFor("Library")}</small>
+            </button>
+            <button
+              type="button"
+              className={`macos-photos-side-item ${collection === "Favorites" ? "is-active" : ""}`}
+              onClick={() => selectCollection("Favorites")}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill={collection === "Favorites" ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <span>Favorites</span>
+              <small className="tabular">{countFor("Favorites")}</small>
             </button>
           </div>
-        ) : null}
-      </div>
 
-      {activePhoto ? (
-        <div className="macos-photo-lightbox">
-          <div className="macos-photo-stage">
-            <img src={activePhoto.src} alt={activePhoto.alt} referrerPolicy="no-referrer" />
-          </div>
-          <div className="macos-photo-controls">
-            <button
-              type="button"
-              className="macos-btn-neutral"
-              onClick={() => stepPhoto(-1)}
-              aria-label="Previous photo"
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              className="macos-btn-neutral"
-              onClick={() => stepPhoto(1)}
-              aria-label="Next photo"
-            >
-              Next
-            </button>
-          </div>
-          <div className="macos-photo-strip" role="listbox" aria-label="Photo thumbnails">
-            {GALLERY_PHOTOS.map((item) => (
+          <div className="macos-photos-side-group">
+            <p className="macos-photos-side-heading">Albums</p>
+            {PHOTO_ALBUMS.map((album) => (
               <button
-                key={item.id}
+                key={album}
                 type="button"
-                role="option"
-                aria-selected={item.id === activePhoto.id}
-                className={`macos-photo-thumb ${item.id === activePhoto.id ? "is-active" : ""}`}
-                onClick={() => setActiveId(item.id)}
+                className={`macos-photos-side-item ${collection === album ? "is-active" : ""}`}
+                onClick={() => selectCollection(album)}
               >
-                <img src={item.src} alt={item.alt} referrerPolicy="no-referrer" />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="4" y="5" width="16" height="14" rx="2" />
+                  <path d="M8 2h8" />
+                </svg>
+                <span>{album}</span>
+                <small className="tabular">{countFor(album)}</small>
               </button>
             ))}
           </div>
-        </div>
-      ) : (
-        <div className="macos-photos-grid">
-          {GALLERY_PHOTOS.map((photo) => (
-            <button
-              key={photo.id}
-              type="button"
-              className="macos-photo-tile"
-              onClick={() => setActiveId(photo.id)}
-              aria-label={photo.alt}
-            >
-              <img src={photo.src} alt={photo.alt} referrerPolicy="no-referrer" loading="lazy" />
-            </button>
-          ))}
-        </div>
+        </aside>
       )}
+
+      <div className="macos-photos-main">
+        <div className="macos-photos-toolbar">
+          <div className="macos-photos-tb-left">
+            <button
+              type="button"
+              className={`macos-photos-icon-btn ${sidebarOpen ? "is-toggled" : ""}`}
+              onClick={() => setSidebarOpen((v) => !v)}
+              aria-label="Toggle sidebar"
+              title="Toggle sidebar"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                <path d="M9 4v16" />
+              </svg>
+            </button>
+
+            {activePhoto ? (
+              <button
+                type="button"
+                className="macos-photos-back-btn"
+                onClick={() => {
+                  setActiveId(null);
+                  setZoom(1);
+                  setInfoOpen(false);
+                }}
+                aria-label={`Back to ${collection}`}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>{collection}</span>
+              </button>
+            ) : (
+              <span className="macos-photos-tb-title">{collection}</span>
+            )}
+          </div>
+
+          <div className="macos-photos-tb-center">
+            {activePhoto ? (
+              <span className="macos-photos-tb-counter tabular">
+                {activeIndex + 1} of {visiblePhotos.length}
+              </span>
+            ) : (
+              <div className="macos-photos-zoom-slider" aria-label="Thumbnail size">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                </svg>
+                <input
+                  type="range"
+                  min={96}
+                  max={230}
+                  step={4}
+                  value={tileSize}
+                  onChange={(e) => setTileSize(Number(e.target.value))}
+                  aria-label="Adjust photo grid thumbnail size"
+                />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                </svg>
+              </div>
+            )}
+          </div>
+
+          <div className="macos-photos-tb-right">
+            {activePhoto ? (
+              <>
+                <button
+                  type="button"
+                  className="macos-photos-icon-btn"
+                  onClick={() => setZoom((z) => (z >= 2 ? 1 : Number((z + 0.5).toFixed(1))))}
+                  aria-label={zoom >= 2 ? "Reset zoom" : "Zoom in"}
+                  title={zoom >= 2 ? "Fit to window" : "Zoom in"}
+                >
+                  {zoom > 1 ? (
+                    <span className="macos-photos-zoom-label tabular">{zoom.toFixed(1)}×</span>
+                  ) : (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+                    </svg>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  className={`macos-photos-icon-btn ${isActiveFav ? "is-fav" : ""}`}
+                  onClick={() => toggleFavorite(activePhoto.id)}
+                  aria-label={isActiveFav ? "Remove from Favorites" : "Add to Favorites"}
+                  title={isActiveFav ? "Unfavorite (F)" : "Favorite (F)"}
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill={isActiveFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="macos-photos-icon-btn"
+                  onClick={rotateActive}
+                  aria-label="Rotate photo 90 degrees"
+                  title="Rotate (R)"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                    <path d="M21 3v5h-5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className={`macos-photos-icon-btn ${infoOpen ? "is-toggled" : ""}`}
+                  onClick={() => setInfoOpen((v) => !v)}
+                  aria-label="Toggle photo info"
+                  title="Info (I)"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 16v-4M12 8h.01" />
+                  </svg>
+                </button>
+              </>
+            ) : (
+              <span className="macos-photos-tb-count tabular">
+                {visiblePhotos.length} {visiblePhotos.length === 1 ? "photo" : "photos"}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {activePhoto ? (
+          <div className="macos-photos-viewer">
+            <div className="macos-photos-canvas-wrap">
+              <div
+                className={`macos-photos-canvas ${zoom > 1 ? "is-zoomed" : ""}`}
+                onDoubleClick={() => setZoom((z) => (z > 1 ? 1 : 1.75))}
+                data-lenis-prevent
+              >
+                <img
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  referrerPolicy="no-referrer"
+                  style={{
+                    transform: `scale(${zoom}) rotate(${activeRotation}deg)`,
+                  }}
+                />
+              </div>
+
+              {visiblePhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="macos-photos-nav-arrow is-prev"
+                    onClick={() => stepPhoto(-1)}
+                    aria-label="Previous photo"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className="macos-photos-nav-arrow is-next"
+                    onClick={() => stepPhoto(1)}
+                    aria-label="Next photo"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                </>
+              )}
+
+              {infoOpen && (
+                <aside className="macos-photos-info-panel" aria-label="Photo details">
+                  <div className="macos-photos-info-head">
+                    <strong>Info</strong>
+                    <button
+                      type="button"
+                      onClick={() => setInfoOpen(false)}
+                      aria-label="Close info panel"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <p className="macos-photos-info-caption">{activePhoto.alt}</p>
+                  <dl className="macos-photos-info-meta">
+                    <div>
+                      <dt>File</dt>
+                      <dd>{activePhoto.file}</dd>
+                    </div>
+                    <div>
+                      <dt>Album</dt>
+                      <dd>{activePhoto.album}</dd>
+                    </div>
+                    <div>
+                      <dt>Rotation</dt>
+                      <dd className="tabular">{activeRotation}°</dd>
+                    </div>
+                    <div>
+                      <dt>Favorite</dt>
+                      <dd>{isActiveFav ? "Yes" : "No"}</dd>
+                    </div>
+                  </dl>
+                </aside>
+              )}
+            </div>
+
+            <div className="macos-photos-scrubber" role="listbox" aria-label="Photo thumbnails">
+              {visiblePhotos.map((item) => {
+                const isSelected = item.id === activePhoto.id;
+                return (
+                  <button
+                    key={item.id}
+                    ref={isSelected ? activeThumbRef : undefined}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    className={`macos-photos-scrubber-thumb ${isSelected ? "is-active" : ""}`}
+                    onClick={() => {
+                      setActiveId(item.id);
+                      setZoom(1);
+                    }}
+                    aria-label={item.alt}
+                  >
+                    <img src={item.src} alt="" referrerPolicy="no-referrer" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="macos-photos-grid-scroll" data-lenis-prevent>
+            {visiblePhotos.length === 0 ? (
+              <div className="macos-photos-empty">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <p>No Favorites Yet</p>
+                <span>Open any photo and click the heart icon to save it here.</span>
+              </div>
+            ) : (
+              <>
+                <div
+                  className="macos-photos-contact-grid"
+                  style={{
+                    gridTemplateColumns: `repeat(auto-fill, minmax(${tileSize}px, 1fr))`,
+                  }}
+                >
+                  {visiblePhotos.map((photo) => {
+                    const isFav = favorites.includes(photo.id);
+                    const rot = rotations[photo.id] ?? 0;
+                    return (
+                      <div key={photo.id} className="macos-photos-cell">
+                        <button
+                          type="button"
+                          className="macos-photos-cell-btn"
+                          onClick={() => {
+                            setActiveId(photo.id);
+                            setZoom(1);
+                          }}
+                          aria-label={photo.alt}
+                        >
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                            style={rot ? { transform: `rotate(${rot}deg)` } : undefined}
+                          />
+                        </button>
+                        <button
+                          type="button"
+                          className={`macos-photos-cell-fav ${isFav ? "is-fav" : ""}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleFavorite(photo.id);
+                          }}
+                          aria-label={isFav ? "Remove from Favorites" : "Add to Favorites"}
+                        >
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                          </svg>
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+                <p className="macos-photos-footer-count tabular">
+                  {visiblePhotos.length} {visiblePhotos.length === 1 ? "Photo" : "Photos"}
+                </p>
+              </>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
-type NoteEntry = { id: string; title: string; date: string; body: string };
+type NoteEntry = { id: string; title: string; date: string; body: string; pinned?: boolean };
 
 const DEFAULT_NOTES: NoteEntry[] = [
   {
     id: "bio",
     title: "Quick Summary",
     date: "Pinned",
-    body: "Ritesh Yadav — Software, Data Analytics & Automation Engineer.\nCurrently pursuing M.Sc. Tech in ICT at the University of Turku, Finland (Data Analytics major, Automation Engineering minor).\n\nHighlights:\n• B.Tech CSE at KIIT University, India (8.62/10 CGPA, COMPEX full scholarship)\n• Full-Stack Developer at Kritech Solution & Co-Founder/CTO at Therapeace\n• PTE Academic: 90/90\n• Built Marisafe, helloDoc, and Attendsure",
+    pinned: true,
+    body: "Ritesh Yadav — Software, Data Analytics & Automation Engineer.\nCurrently pursuing M.Sc. Tech in ICT at the University of Turku, Finland (Data Analytics major, Automation Engineering minor).\n\nHighlights:\n• B.Tech CSE at KIIT University, India (8.62/10 CGPA, COMPEX full scholarship)\n• Full-Stack Developer at Kritech Solution & Co-Founder/CTO at Therapeace\n• Languages: English (PTE 90/90), Finnish, Nepali, Hindi\n• Built Marisafe, helloDoc, and Attendsure",
   },
   {
     id: "hiring",
     title: "Hiring Snapshot",
     date: "Recruiter brief",
-    body: "Roles I'm excited about:\n• Full-Stack Software Engineer (TypeScript, React, Next.js, Node.js, Python)\n• Data Analytics & ML Engineer (Python, scikit-learn, SQL, visualization)\n• Industrial Automation & OT/Security Software\n\nAvailability: Open to internships, thesis collaborations & part-time/graduate roles in Finland or remote.\nDirect contact: riyetesh@gmail.com | +358 41 589 5146",
+    body: "Roles I'm excited about:\n• Full-Stack Software Engineer (TypeScript, React, Next.js, Node.js, Python)\n• Data Analytics & ML Engineer (Python, scikit-learn, SQL, visualization)\n• Industrial Automation & OT/Security Software\n\nChecklist:\n☐ Review CV.pdf\n☐ Check Marisafe & helloDoc\n☐ Say hello via Mail\n\nDirect contact: riyetesh@gmail.com | +358 41 589 5146",
   },
   {
     id: "journey",
@@ -1589,25 +1915,69 @@ function NotesView({ onNotify }: { onNotify: (msg: string) => void }) {
 
   const visibleNotes = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return notes;
-    return notes.filter(
-      (n) => n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q),
-    );
+    const filtered = !q
+      ? notes
+      : notes.filter(
+          (n) => n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q),
+        );
+    return [...filtered].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
   }, [notes, query]);
 
-  const current = notes.find((n) => n.id === activeId) ?? notes[0];
+  const current = notes.find((n) => n.id === activeId) ?? visibleNotes[0] ?? notes[0];
   const wordCount = current.body.trim() ? current.body.trim().split(/\s+/).length : 0;
+
+  const taskItems = useMemo(() => {
+    const lines = current.body.split("\n");
+    const found: { lineIndex: number; done: boolean; label: string }[] = [];
+    lines.forEach((line, lineIndex) => {
+      const trimmed = line.trim();
+      if (trimmed.startsWith("☐ ") || trimmed.startsWith("☑ ")) {
+        found.push({
+          lineIndex,
+          done: trimmed.startsWith("☑ "),
+          label: trimmed.slice(2).trim() || "Untitled task",
+        });
+      }
+    });
+    return found;
+  }, [current.body]);
 
   const updateBody = (val: string) => {
     persist(
       notes.map((n) =>
-        n.id === current.id ? { ...n, body: val, date: "Edited" } : n,
+        n.id === current.id ? { ...n, body: val, date: n.pinned ? "Pinned" : "Edited" } : n,
       ),
     );
   };
 
   const updateTitle = (val: string) => {
     persist(notes.map((n) => (n.id === current.id ? { ...n, title: val } : n)));
+  };
+
+  const togglePin = (id: string) => {
+    const target = notes.find((n) => n.id === id);
+    if (!target) return;
+    const nextPinned = !target.pinned;
+    persist(
+      notes.map((n) =>
+        n.id === id
+          ? { ...n, pinned: nextPinned, date: nextPinned ? "Pinned" : "Edited" }
+          : n,
+      ),
+    );
+    onNotify(nextPinned ? "Pinned note" : "Unpinned note");
+  };
+
+  const toggleTask = (lineIndex: number) => {
+    const lines = current.body.split("\n");
+    const target = lines[lineIndex];
+    if (typeof target !== "string") return;
+    if (target.trimStart().startsWith("☐ ")) {
+      lines[lineIndex] = target.replace("☐ ", "☑ ");
+    } else if (target.trimStart().startsWith("☑ ")) {
+      lines[lineIndex] = target.replace("☑ ", "☐ ");
+    }
+    updateBody(lines.join("\n"));
   };
 
   const insertSnippet = (snippet: string) => {
@@ -1655,6 +2025,23 @@ function NotesView({ onNotify }: { onNotify: (msg: string) => void }) {
     onNotify("Copied note to clipboard");
   };
 
+  const exportCurrentNote = () => {
+    const content = `${current.title}\n\n${current.body}`;
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const slug =
+      current.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "note";
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${slug}.txt`;
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 400);
+    onNotify(`Exported ${slug}.txt`);
+  };
+
   return (
     <div className="macos-finder-shell">
       <aside className="macos-finder-sidebar macos-notes-sidebar" aria-label="Notes list">
@@ -1689,7 +2076,14 @@ function NotesView({ onNotify }: { onNotify: (msg: string) => void }) {
                 className={`macos-note-list-item ${current.id === note.id ? "is-active" : ""}`}
                 onClick={() => setActiveId(note.id)}
               >
-                <strong>{note.title || "Untitled"}</strong>
+                <span className="macos-note-item-title-row">
+                  <strong>{note.title || "Untitled"}</strong>
+                  {note.pinned && (
+                    <span className="macos-note-pin-mark" aria-label="Pinned note">
+                      Pin
+                    </span>
+                  )}
+                </span>
                 <p className="macos-note-snippet">
                   {note.body.replace(/\s+/g, " ").trim().slice(0, 56) || "No content yet"}
                 </p>
@@ -1715,8 +2109,19 @@ function NotesView({ onNotify }: { onNotify: (msg: string) => void }) {
             >
               Rule
             </button>
+            <button
+              type="button"
+              className={current.pinned ? "is-toggled" : ""}
+              onClick={() => togglePin(current.id)}
+              title={current.pinned ? "Unpin note" : "Pin note"}
+            >
+              {current.pinned ? "Unpin" : "Pin"}
+            </button>
           </div>
           <div className="macos-notes-format-group">
+            <button type="button" onClick={exportCurrentNote} title="Download note as .txt">
+              Export
+            </button>
             <button type="button" onClick={copyCurrentNote} title="Copy note text">
               Copy
             </button>
@@ -1731,9 +2136,27 @@ function NotesView({ onNotify }: { onNotify: (msg: string) => void }) {
             )}
           </div>
         </div>
+        {taskItems.length > 0 && (
+          <div className="macos-notes-tasks" role="group" aria-label="Interactive checklist">
+            {taskItems.map((task) => (
+              <button
+                key={task.lineIndex}
+                type="button"
+                className={`macos-notes-task-chip ${task.done ? "is-done" : ""}`}
+                onClick={() => toggleTask(task.lineIndex)}
+                aria-pressed={task.done}
+              >
+                <span aria-hidden="true">{task.done ? "☑" : "☐"}</span>
+                <span>{task.label}</span>
+              </button>
+            ))}
+          </div>
+        )}
         <div className="macos-notes-body-wrap">
           <div className="macos-notes-editor-top">
-            <p className="macos-meta-line">{current.date} · Auto-saved locally</p>
+            <p className="macos-meta-line">
+              {current.pinned ? "Pinned · " : `${current.date} · `}Auto-saved locally
+            </p>
           </div>
           <input
             className="macos-notes-title-input"
@@ -1750,7 +2173,12 @@ function NotesView({ onNotify }: { onNotify: (msg: string) => void }) {
           />
         </div>
         <div className="macos-notes-footer tabular">
-          <span>{wordCount} {wordCount === 1 ? "word" : "words"}</span>
+          <span>
+            {wordCount} {wordCount === 1 ? "word" : "words"}
+            {taskItems.length > 0
+              ? ` · ${taskItems.filter((t) => t.done).length}/${taskItems.length} tasks`
+              : ""}
+          </span>
           <span>{current.body.length} chars</span>
         </div>
       </div>
@@ -1758,28 +2186,116 @@ function NotesView({ onNotify }: { onNotify: (msg: string) => void }) {
   );
 }
 
+const TERMINAL_COMMANDS = [
+  "help",
+  "ls",
+  "whoami",
+  "pwd",
+  "date",
+  "uname -a",
+  "neofetch",
+  "languages",
+  "cat about.txt",
+  "cat contact.txt",
+  "cat resume.txt",
+  "education",
+  "experience",
+  "projects",
+  "skills",
+  "certificates",
+  "volunteering",
+  "history",
+  "echo ",
+  "theme ",
+  "open ",
+  "clear",
+];
+
+const TERMINAL_OPEN_TARGETS = [
+  "about",
+  "education",
+  "experience",
+  "skills",
+  "projects",
+  "certificates",
+  "volunteering",
+  "photos",
+  "cv",
+  "notes",
+  "mail",
+  "settings",
+  "finder",
+  "trash",
+  "github",
+  "linkedin",
+  "medium",
+  "whatsapp",
+];
+
+const TERMINAL_THEME_TARGETS = ["bigsur", "dusk", "aurora", "light", "dark"];
+
 function TerminalView({
   onOpenApp,
   onChangeWallpaper,
+  darkMode,
+  onToggleDarkMode,
 }: {
   onOpenApp: (id: MacAppId) => void;
   onChangeWallpaper: (wp: MacWallpaperId) => void;
+  darkMode: boolean;
+  onToggleDarkMode: () => void;
 }) {
   const [history, setHistory] = useState<string[]>([
     "Last login: Sat Dec 19 on ttys001",
-    "Type 'help' to see available commands.",
+    "Type 'help' for commands, Tab to autocomplete, Ctrl+L to clear.",
   ]);
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [histCursor, setHistCursor] = useState<number>(-1);
   const [input, setInput] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const openUrl = (url: string) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.click();
+  };
+
+  const handleAutocomplete = () => {
+    const raw = input;
+    const lower = raw.toLowerCase();
+    if (!lower.trim()) return;
+
+    if (lower.startsWith("open ")) {
+      const partial = lower.slice(5).trim();
+      const match = TERMINAL_OPEN_TARGETS.find((t) => t.startsWith(partial));
+      if (match) setInput(`open ${match}`);
+      return;
+    }
+    if (lower.startsWith("theme ")) {
+      const partial = lower.slice(6).trim();
+      const match = TERMINAL_THEME_TARGETS.find((t) => t.startsWith(partial));
+      if (match) setInput(`theme ${match}`);
+      return;
+    }
+    if (lower.startsWith("cat ")) {
+      const partial = lower.slice(4).trim();
+      const match = ["about.txt", "contact.txt", "resume.txt"].find((f) => f.startsWith(partial));
+      if (match) setInput(`cat ${match}`);
+      return;
+    }
+    const match = TERMINAL_COMMANDS.find((c) => c.startsWith(lower));
+    if (match) setInput(match);
+  };
 
   const runCommand = (raw: string) => {
     const trimmed = raw.trim();
     const cmd = trimmed.toLowerCase();
     if (!cmd) return;
 
-    setCmdHistory((prev) => [trimmed, ...prev].slice(0, 20));
+    setCmdHistory((prev) => [trimmed, ...prev].slice(0, 25));
     setHistCursor(-1);
 
     let out: string[] = [];
@@ -1789,11 +2305,14 @@ function TerminalView({
     }
     if (cmd === "help") {
       out = [
-        "Commands: ls, whoami, pwd, date, uname -a, cat about.txt, education, experience, projects, skills, certificates, volunteering, theme <bigsur|dusk|aurora|light>, open <app>, clear",
+        "Commands: ls, whoami, pwd, date, uname -a, neofetch, languages, history, echo <text>",
+        "Files:    cat about.txt | cat contact.txt | cat resume.txt",
+        "Profile:  education, experience, projects, skills, certificates, volunteering",
+        "Control:  theme <bigsur|dusk|aurora|light|dark>, open <app|github|linkedin|medium|whatsapp>, clear",
       ];
     } else if (cmd === "ls") {
       out = [
-        "About Me   Education   Experience   Skills   Projects   Certificates   Volunteering   Photos   CV.pdf",
+        "about.txt   contact.txt   resume.txt   Education/   Experience/   Skills/   Projects/   Photos/   CV.pdf",
       ];
     } else if (cmd === "pwd") {
       out = ["/Users/riteshyadav/Desktop"];
@@ -1801,14 +2320,51 @@ function TerminalView({
       out = [new Date().toString()];
     } else if (cmd === "uname -a" || cmd === "uname") {
       out = ["Darwin ritesh-mac.local 25.0 arm64 — Portfolio Desktop"];
+    } else if (cmd === "neofetch" || cmd === "fastfetch") {
+      out = [
+        "  ritesh@macbook-pro",
+        "  ------------------",
+        "  Role:       Software, Data Analytics & Automation Engineer",
+        "  Location:   Turku, Finland (University of Turku)",
+        "  Degree:     M.Sc. Tech ICT · B.Tech CSE (8.62/10)",
+        "  Languages:  English (PTE 90/90), Finnish, Nepali, Hindi",
+        `  Appearance: ${darkMode ? "Dark Mode" : "Light Mode"}`,
+        `  Projects:   ${PROJECTS.length} featured · ${SKILL_GROUPS.length} skill domains`,
+      ];
+    } else if (cmd === "languages") {
+      out = ["English (PTE 90/90)", "Finnish", "Nepali", "Hindi"];
+    } else if (cmd === "history") {
+      out =
+        cmdHistory.length === 0
+          ? ["(no prior commands)"]
+          : [...cmdHistory].reverse().map((entry, idx) => `  ${idx + 1}  ${entry}`);
+    } else if (cmd.startsWith("echo ")) {
+      out = [trimmed.slice(5)];
     } else if (cmd === "whoami") {
       out = ["ritesh — Software, Data Analytics & Automation Engineer (Turku, Finland)"];
     } else if (cmd === "cat about.txt") {
-      out = [PROFILE.tagline, `Contact: ${PROFILE.email} | ${PROFILE.phone}`];
+      out = [PROFILE.tagline, `Languages: English (PTE 90/90), Finnish, Nepali, Hindi`];
+    } else if (cmd === "cat contact.txt") {
+      out = [
+        `Email:    ${PROFILE.email}`,
+        `Phone:    ${PROFILE.phone}`,
+        `GitHub:   https://github.com/riyetesh`,
+        `LinkedIn: https://www.linkedin.com/in/theriteshyadav/`,
+        `Medium:   ${PROFILE.mediumHref}`,
+      ];
+    } else if (cmd === "cat resume.txt") {
+      out = [
+        "EDUCATION",
+        ...EDUCATION_ITEMS.map((e) => `  • ${e.organization} (${e.period}) — ${e.role}`),
+        "EXPERIENCE",
+        ...WORK_EXPERIENCE.map((e) => `  • ${e.role} @ ${e.organization} (${e.period})`),
+      ];
     } else if (cmd === "education") {
       out = EDUCATION_ITEMS.map((e) => `${e.organization} (${e.period}) — ${e.role}`);
     } else if (cmd === "experience") {
-      out = WORK_EXPERIENCE.map((e) => `${e.role} @ ${e.organization} (${e.period})`);
+      out = WORK_EXPERIENCE.map(
+        (e) => `${e.role} @ ${e.organization} (${e.period})${e.highlight ? ` — ${e.highlight}` : ""}`,
+      );
     } else if (cmd === "projects") {
       out = PROJECTS.map((p) => `${p.title} (${p.year}) — ${p.category}`);
     } else if (cmd === "skills") {
@@ -1819,11 +2375,18 @@ function TerminalView({
       out = VOLUNTEERING_ITEMS.map((v) => `${v.role} @ ${v.org} (${v.location})`);
     } else if (cmd.startsWith("theme ")) {
       const target = cmd.slice(6).trim();
-      if (target === "bigsur" || target === "dusk" || target === "aurora" || target === "light") {
+      if (target === "dark") {
+        if (!darkMode) onToggleDarkMode();
+        out = ["Appearance switched to Dark Mode."];
+      } else if (target === "light") {
+        if (darkMode) onToggleDarkMode();
+        onChangeWallpaper("light");
+        out = ["Appearance switched to Light Mode & wallpaper."];
+      } else if (target === "bigsur" || target === "dusk" || target === "aurora") {
         onChangeWallpaper(target);
         out = [`Wallpaper switched to ${target}.`];
       } else {
-        out = ["Usage: theme <bigsur | dusk | aurora | light>"];
+        out = ["Usage: theme <bigsur | dusk | aurora | light | dark>"];
       }
     } else if (cmd.startsWith("open ")) {
       const target = cmd.slice(5).trim().replace(".pdf", "").replace(/\s+/g, "");
@@ -1843,17 +2406,27 @@ function TerminalView({
         aboutme: "about",
         notes: "notes",
         mail: "mail",
-        safari: "safari",
         settings: "settings",
         finder: "finder",
         trash: "trash",
       };
-      const match = map[target];
-      if (match) {
-        onOpenApp(match);
-        out = [`Opening ${target}...`];
+      const externalMap: Record<string, string> = {
+        github: "https://github.com/riyetesh",
+        linkedin: "https://www.linkedin.com/in/theriteshyadav/",
+        medium: PROFILE.mediumHref,
+        whatsapp: PROFILE.whatsappHref,
+      };
+      if (externalMap[target]) {
+        openUrl(externalMap[target]);
+        out = [`Opening ${target} (${externalMap[target]})...`];
       } else {
-        out = [`open: ${target}: No such app or folder`];
+        const match = map[target];
+        if (match) {
+          onOpenApp(match);
+          out = [`Opening ${target}...`];
+        } else {
+          out = [`open: ${target}: No such app or folder`];
+        }
       }
     } else {
       out = [`zsh: command not found: ${trimmed}. Try 'help'.`];
@@ -1864,7 +2437,11 @@ function TerminalView({
   };
 
   return (
-    <div className="macos-terminal-body" data-lenis-prevent>
+    <div
+      className="macos-terminal-body"
+      data-lenis-prevent
+      onClick={() => inputRef.current?.focus()}
+    >
       {history.map((line, i) => (
         <pre key={`${i}-${line.slice(0, 12)}`} className="macos-terminal-line">
           {line}
@@ -1880,10 +2457,17 @@ function TerminalView({
       >
         <span className="macos-terminal-prompt">ritesh@macbook ~ %</span>
         <input
+          ref={inputRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "ArrowUp" && cmdHistory.length > 0) {
+            if (e.key === "Tab") {
+              e.preventDefault();
+              handleAutocomplete();
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
+              e.preventDefault();
+              setHistory([]);
+            } else if (e.key === "ArrowUp" && cmdHistory.length > 0) {
               e.preventDefault();
               const next = Math.min(cmdHistory.length - 1, histCursor + 1);
               setHistCursor(next);
@@ -1900,230 +2484,13 @@ function TerminalView({
               }
             }
           }}
-          placeholder="type 'ls' or 'open projects'"
+          placeholder="try 'neofetch', 'languages', or Tab"
           aria-label="Terminal command input"
           autoComplete="off"
           spellCheck={false}
         />
       </form>
       <div ref={endRef} />
-    </div>
-  );
-}
-
-function SafariView({ onNotify }: { onNotify: (msg: string) => void }) {
-  const bookmarks = [
-    {
-      label: "GitHub",
-      host: "github.com/riyetesh",
-      url: "https://github.com/riyetesh",
-      group: "Profiles",
-      tag: "Code",
-      note: "Source code, repositories, and open-source builds including Attendsure.",
-      accent: "#18181b",
-    },
-    {
-      label: "LinkedIn",
-      host: "linkedin.com/in/theriteshyadav",
-      url: "https://www.linkedin.com/in/theriteshyadav/",
-      group: "Profiles",
-      tag: "Career",
-      note: "Career timeline, university updates from Turku, and community leadership.",
-      accent: "#0a66c2",
-    },
-    {
-      label: "Medium",
-      host: "medium.com/@riyetesh",
-      url: "https://medium.com/@riyetesh",
-      group: "Writing",
-      tag: "Essays",
-      note: "Technical essays, notes on software engineering, and lessons learned.",
-      accent: "#27272a",
-    },
-    {
-      label: "helloDoc",
-      host: "hellodoc-lfx5.onrender.com",
-      url: "https://hellodoc-lfx5.onrender.com/",
-      group: "Live Projects",
-      tag: "Live App",
-      note: "Live SVM-powered telemedicine app connecting patients, clinicians, and admins.",
-      accent: "#2563eb",
-    },
-    {
-      label: "Attendsure",
-      host: "github.com/riyetesh/Attendsure",
-      url: "https://github.com/riyetesh/Attendsure",
-      group: "Live Projects",
-      tag: "Repo",
-      note: "Offline OpenCV LBPH + Haar Cascade classroom attendance app.",
-      accent: "#d97706",
-    },
-    {
-      label: "Therapeace",
-      host: "therapeace.framer.ai",
-      url: "https://therapeace.framer.ai/",
-      group: "Live Projects",
-      tag: "Product",
-      note: "Co-founded digital mental wellness platform built as CTO.",
-      accent: "#059669",
-    },
-  ];
-  const [history, setHistory] = useState<string[]>(["GitHub"]);
-  const [histIdx, setHistIdx] = useState(0);
-  const [reloading, setReloading] = useState(false);
-
-  const selectedLabel = history[histIdx] ?? bookmarks[0].label;
-  const selected = bookmarks.find((b) => b.label === selectedLabel) ?? bookmarks[0];
-
-  const openBookmark = (label: string) => {
-    if (label === selected.label) return;
-    const next = history.slice(0, histIdx + 1);
-    next.push(label);
-    setHistory(next);
-    setHistIdx(next.length - 1);
-  };
-
-  const goBack = () => {
-    if (histIdx > 0) setHistIdx(histIdx - 1);
-  };
-
-  const goForward = () => {
-    if (histIdx < history.length - 1) setHistIdx(histIdx + 1);
-  };
-
-  const handleReload = () => {
-    setReloading(true);
-    window.setTimeout(() => setReloading(false), 380);
-  };
-
-  const handleCopyUrl = () => {
-    navigator.clipboard?.writeText(selected.url).catch(() => {});
-    onNotify(`Copied ${selected.host}`);
-  };
-
-  const grouped = ["Profiles", "Live Projects", "Writing"].map((group) => ({
-    group,
-    items: bookmarks.filter((b) => b.group === group),
-  }));
-
-  return (
-    <div className="macos-safari-shell">
-      <div className="macos-safari-bar">
-        <div className="macos-nav-arrows" role="group" aria-label="Browser navigation">
-          <button
-            type="button"
-            disabled={histIdx === 0}
-            onClick={goBack}
-            aria-label="Back"
-          >
-            Back
-          </button>
-          <button
-            type="button"
-            disabled={histIdx >= history.length - 1}
-            onClick={goForward}
-            aria-label="Forward"
-          >
-            Forward
-          </button>
-        </div>
-        <div className="macos-safari-address">
-          <svg
-            width="11"
-            height="11"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="macos-safari-lock"
-          >
-            <rect x="4" y="11" width="16" height="10" rx="2" />
-            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-          </svg>
-          <span className="macos-safari-host">{selected.host}</span>
-          <button
-            type="button"
-            className="macos-safari-addr-btn"
-            onClick={handleCopyUrl}
-            title="Copy URL"
-            aria-label="Copy URL"
-          >
-            Copy
-          </button>
-          <button
-            type="button"
-            className={`macos-safari-addr-btn ${reloading ? "is-spin" : ""}`}
-            onClick={handleReload}
-            title="Reload preview"
-            aria-label="Reload preview"
-          >
-            Reload
-          </button>
-        </div>
-        <a href={selected.url} target="_blank" rel="noreferrer" className="macos-btn-blue">
-          Open Site
-        </a>
-      </div>
-      <div className="macos-safari-bookmarks">
-        {bookmarks.map((b) => (
-          <button
-            key={b.label}
-            type="button"
-            className={selected.label === b.label ? "is-active" : ""}
-            onClick={() => openBookmark(b.label)}
-          >
-            {b.label}
-          </button>
-        ))}
-      </div>
-      <div className="macos-pane macos-safari-start" data-lenis-prevent>
-        <div className={`macos-safari-feature ${reloading ? "is-reloading" : ""}`}>
-          <span
-            className="macos-safari-glyph is-lg"
-            style={{ background: selected.accent }}
-          >
-            {selected.label.slice(0, 1)}
-          </span>
-          <div className="macos-safari-feature-copy">
-            <div className="macos-safari-feature-head">
-              <h4>{selected.label}</h4>
-              <span className="macos-safari-tag">{selected.tag}</span>
-            </div>
-            <p className="macos-meta-line">{selected.url}</p>
-            <p className="macos-record-copy">{selected.note}</p>
-          </div>
-          <a href={selected.url} target="_blank" rel="noreferrer" className="macos-btn-blue">
-            Visit
-          </a>
-        </div>
-
-        {grouped.map((section) => (
-          <div key={section.group} className="macos-safari-group">
-            <p className="macos-sidebar-heading">{section.group}</p>
-            <div className="macos-safari-grid">
-              {section.items.map((b) => (
-                <button
-                  key={b.label}
-                  type="button"
-                  className={`macos-safari-card ${selected.label === b.label ? "is-active" : ""}`}
-                  onClick={() => openBookmark(b.label)}
-                >
-                  <span className="macos-safari-glyph" style={{ background: b.accent }}>
-                    {b.label.slice(0, 1)}
-                  </span>
-                  <div className="macos-safari-card-copy">
-                    <strong>{b.label}</strong>
-                    <p>{b.host}</p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -2630,54 +2997,134 @@ function SettingsView({
   );
 }
 
+const TRASH_ITEMS = [
+  {
+    id: "draft-fig",
+    name: "portfolio-draft-v1.fig",
+    summary: "Archived layout",
+    kind: "Design",
+    detail: "Early wireframe experiment replaced by the interactive macOS desktop layout.",
+  },
+  {
+    id: "old-cv",
+    name: "old-resume-2023.pdf",
+    summary: "Superseded by CV.pdf",
+    kind: "Document",
+    detail: "Previous resume snapshot before the University of Turku M.Sc. update.",
+  },
+  {
+    id: "unused-css",
+    name: "unused-gradient-test.css",
+    summary: "Deleted experiment",
+    kind: "Style",
+    detail: "Experimental backdrop gradient test discarded in favor of the sky horizon footer.",
+  },
+];
+
 function TrashView({
   trashEmpty,
   onEmptyTrash,
   onRestoreTrash,
+  onNotify,
 }: {
   trashEmpty: boolean;
   onEmptyTrash: () => void;
   onRestoreTrash: () => void;
+  onNotify: (msg: string) => void;
 }) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [removedIds, setRemovedIds] = useState<string[]>([]);
+
+  const visibleItems = useMemo(
+    () => (trashEmpty ? [] : TRASH_ITEMS.filter((item) => !removedIds.includes(item.id))),
+    [removedIds, trashEmpty],
+  );
+  const selectedItem = visibleItems.find((item) => item.id === selectedId) ?? null;
+
+  const handleEmptyAll = () => {
+    setSelectedId(null);
+    setRemovedIds([]);
+    onEmptyTrash();
+  };
+
+  const handleRestoreAll = () => {
+    setSelectedId(null);
+    setRemovedIds([]);
+    onRestoreTrash();
+  };
+
+  const handleDeleteOne = (id: string, name: string) => {
+    const next = [...removedIds, id];
+    setRemovedIds(next);
+    setSelectedId(null);
+    if (next.length >= TRASH_ITEMS.length) {
+      onEmptyTrash();
+      setRemovedIds([]);
+    }
+    onNotify(`Removed ${name}`);
+  };
+
   return (
     <div className="macos-pane" data-lenis-prevent>
       <div className="macos-pane-head-row">
         <div>
           <h3>Trash</h3>
-          <p className="macos-meta-line">{trashEmpty ? "Empty" : "3 archived drafts"}</p>
+          <p className="macos-meta-line">
+            {visibleItems.length === 0
+              ? "Empty"
+              : `${visibleItems.length} archived ${visibleItems.length === 1 ? "draft" : "drafts"} · Click to inspect`}
+          </p>
         </div>
-        {trashEmpty ? (
-          <button type="button" className="macos-btn-neutral" onClick={onRestoreTrash}>
+        {visibleItems.length === 0 ? (
+          <button type="button" className="macos-btn-neutral" onClick={handleRestoreAll}>
             Put Back Drafts
           </button>
         ) : (
-          <button type="button" className="macos-btn-danger" onClick={onEmptyTrash}>
+          <button type="button" className="macos-btn-danger" onClick={handleEmptyAll}>
             Empty Trash
           </button>
         )}
       </div>
-      {trashEmpty ? (
+      {visibleItems.length === 0 ? (
         <div className="macos-trash-empty">
           <p>Trash is completely clean.</p>
         </div>
       ) : (
-        <div className="macos-finder-list">
-          <div className="macos-finder-list-row is-static">
-            <span>portfolio-draft-v1.fig</span>
-            <span className="macos-row-muted">Archived layout</span>
-            <span className="macos-row-muted">Design</span>
+        <>
+          <div className="macos-finder-list">
+            {visibleItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`macos-finder-list-row ${selectedId === item.id ? "is-selected" : ""}`}
+                onClick={() => setSelectedId((curr) => (curr === item.id ? null : item.id))}
+              >
+                <span>{item.name}</span>
+                <span className="macos-row-muted">{item.summary}</span>
+                <span className="macos-row-muted">{item.kind}</span>
+              </button>
+            ))}
           </div>
-          <div className="macos-finder-list-row is-static">
-            <span>old-resume-2023.pdf</span>
-            <span className="macos-row-muted">Superseded by CV.pdf</span>
-            <span className="macos-row-muted">Document</span>
-          </div>
-          <div className="macos-finder-list-row is-static">
-            <span>unused-gradient-test.css</span>
-            <span className="macos-row-muted">Deleted experiment</span>
-            <span className="macos-row-muted">Style</span>
-          </div>
-        </div>
+          {selectedItem && (
+            <div className="macos-trash-preview">
+              <div className="macos-trash-preview-copy">
+                <strong>{selectedItem.name}</strong>
+                <p>{selectedItem.detail}</p>
+              </div>
+              <div className="macos-trash-preview-actions">
+                <button
+                  type="button"
+                  className="macos-btn-neutral"
+                  onClick={() => {
+                    handleDeleteOne(selectedItem.id, selectedItem.name);
+                  }}
+                >
+                  Delete Permanently
+                </button>
+              </div>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
@@ -2731,9 +3178,14 @@ export function MacWindowContent(props: MacWindowViewProps) {
     case "notes":
       return <NotesView onNotify={props.onNotify} />;
     case "terminal":
-      return <TerminalView onOpenApp={props.onOpenApp} onChangeWallpaper={props.onChangeWallpaper} />;
-    case "safari":
-      return <SafariView onNotify={props.onNotify} />;
+      return (
+        <TerminalView
+          onOpenApp={props.onOpenApp}
+          onChangeWallpaper={props.onChangeWallpaper}
+          darkMode={props.darkMode}
+          onToggleDarkMode={props.onToggleDarkMode}
+        />
+      );
     case "mail":
       return <MailView onNotify={props.onNotify} />;
     case "cv":
@@ -2759,6 +3211,7 @@ export function MacWindowContent(props: MacWindowViewProps) {
           trashEmpty={props.trashEmpty}
           onEmptyTrash={props.onEmptyTrash}
           onRestoreTrash={props.onRestoreTrash}
+          onNotify={props.onNotify}
         />
       );
     default:

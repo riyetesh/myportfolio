@@ -34,13 +34,13 @@ type AppMeta = {
   minW: number;
   minH: number;
   darkChrome?: boolean;
+  seamlessChrome?: boolean;
 };
 
 const APP_META: Record<MacAppId, AppMeta> = {
   finder: { id: "finder", title: "Finder", defaultW: 790, defaultH: 485, minW: 480, minH: 340 },
   launchpad: { id: "launchpad", title: "Launchpad", defaultW: 680, defaultH: 460, minW: 420, minH: 320 },
-  safari: { id: "safari", title: "Safari", defaultW: 750, defaultH: 475, minW: 440, minH: 340 },
-  about: { id: "about", title: "About Me", defaultW: 660, defaultH: 475, minW: 420, minH: 340 },
+  about: { id: "about", title: "About Me", defaultW: 390, defaultH: 568, minW: 320, minH: 460, seamlessChrome: true },
   notes: { id: "notes", title: "Notes", defaultW: 690, defaultH: 440, minW: 420, minH: 320 },
   terminal: { id: "terminal", title: "Terminal — zsh", defaultW: 640, defaultH: 405, minW: 380, minH: 260, darkChrome: true },
   mail: { id: "mail", title: "New Message", defaultW: 560, defaultH: 425, minW: 380, minH: 320 },
@@ -50,11 +50,26 @@ const APP_META: Record<MacAppId, AppMeta> = {
   skills: { id: "skills", title: "Skills", defaultW: 730, defaultH: 485, minW: 440, minH: 340 },
   certificates: { id: "certificates", title: "Certificates", defaultW: 650, defaultH: 445, minW: 420, minH: 320 },
   volunteering: { id: "volunteering", title: "Volunteering", defaultW: 650, defaultH: 450, minW: 420, minH: 320 },
-  photos: { id: "photos", title: "Photos", defaultW: 710, defaultH: 475, minW: 420, minH: 320 },
+  photos: { id: "photos", title: "Photos", defaultW: 820, defaultH: 520, minW: 480, minH: 360 },
   cv: { id: "cv", title: "CV.pdf — Preview", defaultW: 760, defaultH: 515, minW: 460, minH: 360 },
   settings: { id: "settings", title: "System Settings", defaultW: 650, defaultH: 465, minW: 420, minH: 340 },
   trash: { id: "trash", title: "Trash", defaultW: 540, defaultH: 370, minW: 360, minH: 260 },
+  linkedin: { id: "linkedin", title: "LinkedIn", defaultW: 540, defaultH: 370, minW: 360, minH: 260 },
+  github: { id: "github", title: "GitHub", defaultW: 540, defaultH: 370, minW: 360, minH: 260 },
 };
+
+const EXTERNAL_APP_LINKS: Partial<Record<MacAppId, { url: string; label: string }>> = {
+  linkedin: { url: "https://www.linkedin.com/in/theriteshyadav/", label: "LinkedIn" },
+  github: { url: "https://github.com/riyetesh", label: "GitHub" },
+};
+
+function openExternalLink(url: string) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.click();
+}
 
 const DESKTOP_ICONS: { id: MacAppId; label: string }[] = [
   { id: "projects", label: "Projects" },
@@ -66,18 +81,23 @@ const DESKTOP_ICONS: { id: MacAppId; label: string }[] = [
   { id: "skills", label: "Skills" },
   { id: "certificates", label: "Certificates" },
   { id: "volunteering", label: "Volunteering" },
+  { id: "notes", label: "Notes" },
+  { id: "trash", label: "Trash" },
 ];
 
 const DOCK_MAIN_ITEMS: { id: MacAppId; label: string }[] = [
   { id: "finder", label: "Finder" },
   { id: "launchpad", label: "Launchpad" },
-  { id: "safari", label: "Safari" },
   { id: "about", label: "About Me" },
-  { id: "notes", label: "Notes" },
   { id: "terminal", label: "Terminal" },
   { id: "mail", label: "Mail" },
   { id: "projects", label: "Projects" },
   { id: "settings", label: "Settings" },
+];
+
+const DOCK_LINK_ITEMS: { id: MacAppId; label: string }[] = [
+  { id: "github", label: "GitHub" },
+  { id: "linkedin", label: "LinkedIn" },
 ];
 
 const LAUNCHPAD_APPS: { id: MacAppId; label: string }[] = [
@@ -92,9 +112,10 @@ const LAUNCHPAD_APPS: { id: MacAppId; label: string }[] = [
   { id: "photos", label: "Photos" },
   { id: "cv", label: "CV.pdf" },
   { id: "notes", label: "Notes" },
-  { id: "safari", label: "Safari" },
   { id: "terminal", label: "Terminal" },
   { id: "mail", label: "Mail" },
+  { id: "linkedin", label: "LinkedIn" },
+  { id: "github", label: "GitHub" },
   { id: "settings", label: "Settings" },
   { id: "trash", label: "Trash" },
 ];
@@ -410,8 +431,9 @@ const DockIconItem = memo(function DockIconItem({
   magnify,
   running,
   bouncing,
-  emptyTrash,
+  externalUrl,
   onClick,
+  onExternalClick,
 }: {
   id: MacAppId;
   label: string;
@@ -419,10 +441,11 @@ const DockIconItem = memo(function DockIconItem({
   magnify: boolean;
   running: boolean;
   bouncing: boolean;
-  emptyTrash?: boolean;
+  externalUrl?: string;
   onClick: (id: MacAppId) => void;
+  onExternalClick?: (label: string) => void;
 }) {
-  const ref = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   const distance = useTransform(mouseX, (val) => {
     if (!magnify || val === Infinity) return 220;
@@ -439,9 +462,29 @@ const DockIconItem = memo(function DockIconItem({
   const y = useSpring(liftRaw, { mass: 0.12, stiffness: 320, damping: 22 });
   const width = useSpring(widthRaw, { mass: 0.12, stiffness: 320, damping: 22 });
 
+  if (externalUrl) {
+    return (
+      <motion.a
+        ref={ref as React.RefObject<HTMLAnchorElement>}
+        href={externalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`macos-dock-item ${bouncing ? "is-bouncing" : ""}`}
+        style={{ width }}
+        onClick={() => onExternalClick?.(label)}
+        aria-label={`Open ${label} in new tab`}
+      >
+        <span className="macos-dock-tooltip">{label}</span>
+        <motion.span className="macos-dock-icon-box" style={{ scale, y }}>
+          {renderMacIcon(id, 42)}
+        </motion.span>
+      </motion.a>
+    );
+  }
+
   return (
     <motion.button
-      ref={ref}
+      ref={ref as React.RefObject<HTMLButtonElement>}
       type="button"
       className={`macos-dock-item ${bouncing ? "is-bouncing" : ""}`}
       style={{ width }}
@@ -450,7 +493,7 @@ const DockIconItem = memo(function DockIconItem({
     >
       <span className="macos-dock-tooltip">{label}</span>
       <motion.span className="macos-dock-icon-box" style={{ scale, y }}>
-        {renderMacIcon(id, 42, { emptyTrash })}
+        {renderMacIcon(id, 42)}
       </motion.span>
       {running && <span className="macos-dock-dot" aria-hidden="true" />}
     </motion.button>
@@ -460,15 +503,15 @@ const DockIconItem = memo(function DockIconItem({
 const MacosDock = memo(function MacosDock({
   magnify,
   bouncingId,
-  trashEmpty,
   openIds,
   onOpenApp,
+  onNotify,
 }: {
   magnify: boolean;
   bouncingId: MacAppId | null;
-  trashEmpty: boolean;
   openIds: Set<MacAppId>;
   onOpenApp: (id: MacAppId) => void;
+  onNotify: (msg: string) => void;
 }) {
   const dockRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(Infinity);
@@ -588,16 +631,23 @@ const MacosDock = memo(function MacosDock({
           />
         ))}
         <span className="macos-dock-divider" aria-hidden="true" />
-        <DockIconItem
-          id="trash"
-          label="Trash"
-          mouseX={mouseX}
-          magnify={magnify}
-          running={openIds.has("trash")}
-          bouncing={bouncingId === "trash"}
-          emptyTrash={trashEmpty}
-          onClick={onOpenApp}
-        />
+        {DOCK_LINK_ITEMS.map((item) => (
+          <DockIconItem
+            key={item.id}
+            id={item.id}
+            label={item.label}
+            mouseX={mouseX}
+            magnify={magnify}
+            running={false}
+            bouncing={bouncingId === item.id}
+            externalUrl={EXTERNAL_APP_LINKS[item.id]?.url}
+            onClick={onOpenApp}
+            onExternalClick={(label) => {
+              playTapSfx();
+              onNotify(`Opening ${label}…`);
+            }}
+          />
+        ))}
       </div>
     </div>
   );
@@ -800,7 +850,7 @@ const MacosWindow = memo(function MacosWindow({
   return (
     <motion.section
       ref={sectionRef}
-      className={`macos-window-frame macos-window ${isFocused ? "is-focused" : ""} ${win.maximized ? "is-maximized" : ""} ${useDarkWindow ? "is-dark" : ""}`}
+      className={`macos-window-frame macos-window ${isFocused ? "is-focused" : ""} ${win.maximized ? "is-maximized" : ""} ${useDarkWindow ? "is-dark" : ""} ${meta.seamlessChrome ? "is-seamless" : ""}`}
       style={{
         x: mx,
         y: my,
@@ -856,7 +906,7 @@ const MacosWindow = memo(function MacosWindow({
             onZoom={() => onToggleMaximize(win.id)}
           />
         </div>
-        <span className="macos-window-title">{meta.title}</span>
+        <span className="macos-window-title">{meta.seamlessChrome ? "" : meta.title}</span>
         <span className="macos-titlebar-side is-right" aria-hidden="true" />
       </header>
 
@@ -1057,6 +1107,15 @@ export function MacosDesktop({
         return;
       }
 
+      const ext = EXTERNAL_APP_LINKS[id];
+      if (ext) {
+        playTapSfx();
+        setLaunchpadOpen(false);
+        notify(`Opening ${ext.label}…`);
+        openExternalLink(ext.url);
+        return;
+      }
+
       setLaunchpadOpen(false);
       setBouncingId(id);
       window.setTimeout(() => setBouncingId((curr) => (curr === id ? null : curr)), 480);
@@ -1090,7 +1149,7 @@ export function MacosDesktop({
       });
       setFocusedId(id);
     },
-    [closeTransient, stageSize.h, stageSize.w],
+    [closeTransient, notify, stageSize.h, stageSize.w],
   );
 
   const minimizeWindow = useCallback((id: MacAppId) => {
@@ -1257,6 +1316,15 @@ export function MacosDesktop({
         if (fullscreen) setFullscreen(false);
       }
       if (
+        e.altKey &&
+        e.code === "Space" &&
+        document.activeElement?.closest(".macos-desktop-shell")
+      ) {
+        e.preventDefault();
+        setSpotlightOpen((v) => !v);
+        setSpotlightIdx(0);
+      }
+      if (
         e.key === "Enter" &&
         selectedIcon &&
         !spotlightOpen &&
@@ -1308,7 +1376,9 @@ export function MacosDesktop({
       ...LAUNCHPAD_APPS.map((a) => ({
         key: `app-${a.id}`,
         title: a.label,
-        subtitle: "Application / Folder",
+        subtitle: EXTERNAL_APP_LINKS[a.id]
+          ? `External Link · ${EXTERNAL_APP_LINKS[a.id]!.url.replace(/^https?:\/\//, "")}`
+          : "Application / Folder",
         appId: a.id,
       })),
       ...PROJECTS.map((p) => ({
@@ -1418,23 +1488,47 @@ export function MacosDesktop({
 
           {/* ─── iOS 4-Column App Grid ─── */}
           <div className="ios-app-grid">
-            {LAUNCHPAD_APPS.map((app) => (
-              <button
-                key={app.id}
-                type="button"
-                className="ios-app-tile"
-                onClick={() => {
-                  playTapSfx();
-                  setMobileAppId(app.id);
-                }}
-                aria-label={`Open ${app.label}`}
-              >
-                <span className="ios-app-squircle">
-                  {renderMacIcon(app.id, 46, { emptyTrash: trashEmpty })}
-                </span>
-                <span className="ios-app-label">{app.label}</span>
-              </button>
-            ))}
+            {LAUNCHPAD_APPS.map((app) => {
+              const ext = EXTERNAL_APP_LINKS[app.id];
+              if (ext) {
+                return (
+                  <a
+                    key={app.id}
+                    href={ext.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ios-app-tile"
+                    onClick={() => {
+                      playTapSfx();
+                      notify(`Opening ${ext.label}…`);
+                    }}
+                    aria-label={`Open ${app.label} in new tab`}
+                  >
+                    <span className="ios-app-squircle">
+                      {renderMacIcon(app.id, 46)}
+                    </span>
+                    <span className="ios-app-label">{app.label}</span>
+                  </a>
+                );
+              }
+              return (
+                <button
+                  key={app.id}
+                  type="button"
+                  className="ios-app-tile"
+                  onClick={() => {
+                    playTapSfx();
+                    setMobileAppId(app.id);
+                  }}
+                  aria-label={`Open ${app.label}`}
+                >
+                  <span className="ios-app-squircle">
+                    {renderMacIcon(app.id, 46, { emptyTrash: trashEmpty })}
+                  </span>
+                  <span className="ios-app-label">{app.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* ─── iOS Liquid Glass Dock ─── */}
@@ -2043,7 +2137,9 @@ export function MacosDesktop({
                 }}
                 aria-label={`${icon.label}. Double-click to open.`}
               >
-                <span className="macos-desktop-icon-art">{renderMacIcon(icon.id, 52)}</span>
+                <span className="macos-desktop-icon-art">
+                  {renderMacIcon(icon.id, 52, { emptyTrash: trashEmpty })}
+                </span>
                 <span className="macos-desktop-icon-label">{icon.label}</span>
               </button>
             ))}
@@ -2060,9 +2156,20 @@ export function MacosDesktop({
                 onClick={(e) => e.stopPropagation()}
               >
                 <span>{APP_META[selectedIcon].title.split(" — ")[0]} selected</span>
-                <button type="button" onClick={() => openApp(selectedIcon)}>
-                  Open
-                </button>
+                {EXTERNAL_APP_LINKS[selectedIcon] ? (
+                  <a
+                    href={EXTERNAL_APP_LINKS[selectedIcon]!.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => notify(`Opening ${EXTERNAL_APP_LINKS[selectedIcon]!.label}…`)}
+                  >
+                    Open
+                  </a>
+                ) : (
+                  <button type="button" onClick={() => openApp(selectedIcon)}>
+                    Open
+                  </button>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
@@ -2170,19 +2277,44 @@ export function MacosDesktop({
                   />
                 </div>
                 <div className="macos-launchpad-grid" onClick={(e) => e.stopPropagation()}>
-                  {filteredLaunchpad.map((app) => (
-                    <button
-                      key={app.id}
-                      type="button"
-                      className="macos-launchpad-item"
-                      onClick={() => openApp(app.id)}
-                    >
-                      <span className="macos-launchpad-icon">
-                        {renderMacIcon(app.id, 58, { emptyTrash: trashEmpty })}
-                      </span>
-                      <span>{app.label}</span>
-                    </button>
-                  ))}
+                  {filteredLaunchpad.map((app) => {
+                    const ext = EXTERNAL_APP_LINKS[app.id];
+                    if (ext) {
+                      return (
+                        <a
+                          key={app.id}
+                          href={ext.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="macos-launchpad-item"
+                          onClick={() => {
+                            playTapSfx();
+                            setLaunchpadOpen(false);
+                            notify(`Opening ${ext.label}…`);
+                          }}
+                          aria-label={`Open ${app.label} in new tab`}
+                        >
+                          <span className="macos-launchpad-icon">
+                            {renderMacIcon(app.id, 58)}
+                          </span>
+                          <span>{app.label}</span>
+                        </a>
+                      );
+                    }
+                    return (
+                      <button
+                        key={app.id}
+                        type="button"
+                        className="macos-launchpad-item"
+                        onClick={() => openApp(app.id)}
+                      >
+                        <span className="macos-launchpad-icon">
+                          {renderMacIcon(app.id, 58, { emptyTrash: trashEmpty })}
+                        </span>
+                        <span>{app.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </motion.div>
             )}
@@ -2243,23 +2375,53 @@ export function MacosDesktop({
                     {spotlightResults.length === 0 ? (
                       <p className="macos-spotlight-empty">No matching items found.</p>
                     ) : (
-                      spotlightResults.map((res, idx) => (
-                        <button
-                          key={res.key}
-                          type="button"
-                          className={`macos-spotlight-row ${idx === spotlightIdx ? "is-highlighted" : ""}`}
-                          onMouseEnter={() => setSpotlightIdx(idx)}
-                          onClick={() => openApp(res.appId)}
-                        >
-                          <span className="macos-spotlight-icon">
-                            {renderMacIcon(res.appId, 24)}
-                          </span>
-                          <span className="macos-spotlight-text">
-                            <strong>{res.title}</strong>
-                            <small>{res.subtitle}</small>
-                          </span>
-                        </button>
-                      ))
+                      spotlightResults.map((res, idx) => {
+                        const ext = EXTERNAL_APP_LINKS[res.appId];
+                        if (ext) {
+                          return (
+                            <a
+                              key={res.key}
+                              href={ext.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`macos-spotlight-row ${idx === spotlightIdx ? "is-highlighted" : ""}`}
+                              onMouseEnter={() => setSpotlightIdx(idx)}
+                              onClick={() => {
+                                playTapSfx();
+                                setSpotlightOpen(false);
+                                setSpotlightQuery("");
+                                setSpotlightIdx(0);
+                                notify(`Opening ${ext.label}…`);
+                              }}
+                            >
+                              <span className="macos-spotlight-icon">
+                                {renderMacIcon(res.appId, 24)}
+                              </span>
+                              <span className="macos-spotlight-text">
+                                <strong>{res.title}</strong>
+                                <small>{res.subtitle}</small>
+                              </span>
+                            </a>
+                          );
+                        }
+                        return (
+                          <button
+                            key={res.key}
+                            type="button"
+                            className={`macos-spotlight-row ${idx === spotlightIdx ? "is-highlighted" : ""}`}
+                            onMouseEnter={() => setSpotlightIdx(idx)}
+                            onClick={() => openApp(res.appId)}
+                          >
+                            <span className="macos-spotlight-icon">
+                              {renderMacIcon(res.appId, 24)}
+                            </span>
+                            <span className="macos-spotlight-text">
+                              <strong>{res.title}</strong>
+                              <small>{res.subtitle}</small>
+                            </span>
+                          </button>
+                        );
+                      })
                     )}
                   </div>
                 </motion.div>
@@ -2364,9 +2526,9 @@ export function MacosDesktop({
         <MacosDock
           magnify={dockMagnify && !disableMotion}
           bouncingId={bouncingId}
-          trashEmpty={trashEmpty}
           openIds={openIds}
           onOpenApp={handleDockClick}
+          onNotify={notify}
         />
       </div>
       )}

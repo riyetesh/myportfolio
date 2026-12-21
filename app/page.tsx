@@ -160,7 +160,11 @@ export default function Home() {
       title: "Download CV (PDF)",
       subtitle: "Ritesh_Yadav_CV.pdf",
       onSelect: () => {
-        window.open(PROFILE.cvHref, "_blank", "noopener,noreferrer");
+        const a = document.createElement("a");
+        a.href = PROFILE.cvHref;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.click();
       },
     },
     {

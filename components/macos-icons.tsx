@@ -5,7 +5,6 @@ import React from "react";
 export type MacAppId =
   | "finder"
   | "launchpad"
-  | "safari"
   | "about"
   | "notes"
   | "terminal"
@@ -19,7 +18,9 @@ export type MacAppId =
   | "photos"
   | "cv"
   | "settings"
-  | "trash";
+  | "trash"
+  | "linkedin"
+  | "github";
 
 type IconProps = {
   size?: number;
@@ -186,29 +187,6 @@ export function MacLaunchpadIcon({ size = 50, className }: IconProps) {
       {tiles.map((t) => (
         <rect key={`${t.x}-${t.y}`} x={t.x} y={t.y} width="9" height="8" rx="2.5" fill={t.fill} />
       ))}
-    </svg>
-  );
-}
-
-export function MacSafariIcon({ size = 50, className }: IconProps) {
-  const uid = React.useId().replace(/:/g, "");
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={`sf-${uid}`} x1="32" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#35c3ff" />
-          <stop offset="55%" stopColor="#1b82f2" />
-          <stop offset="100%" stopColor="#115bd4" />
-        </linearGradient>
-      </defs>
-      <rect x="6" y="6" width="52" height="52" rx="13" fill="#f8fafc" stroke="rgba(255,255,255,0.6)" />
-      <circle cx="32" cy="32" r="21" fill={`url(#sf-${uid})`} />
-      <circle cx="32" cy="32" r="19" stroke="rgba(255,255,255,0.45)" strokeWidth="1" strokeDasharray="1.5 3.5" />
-      <g transform="rotate(40 32 32)">
-        <polygon points="32,14 36.2,32 27.8,32" fill="#ef4444" />
-        <polygon points="32,50 36.2,32 27.8,32" fill="#f8fafc" />
-      </g>
-      <circle cx="32" cy="32" r="2.2" fill="#ffffff" opacity="0.85" />
     </svg>
   );
 }
@@ -390,14 +368,52 @@ export function MacPhotosIcon({ size = 50, className }: IconProps) {
   );
 }
 
+export function MacLinkedInIcon({ size = 50, className }: IconProps) {
+  const uid = React.useId().replace(/:/g, "");
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id={`li-${uid}`} x1="12" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1b84e8" />
+          <stop offset="100%" stopColor="#0a58a8" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="6" width="52" height="52" rx="13" fill={`url(#li-${uid})`} stroke="rgba(255,255,255,0.28)" />
+      <circle cx="21.5" cy="21" r="3.4" fill="#ffffff" />
+      <rect x="18.6" y="27.2" width="5.8" height="19.6" rx="1.2" fill="#ffffff" />
+      <path
+        d="M29.4 27.2H35v2.7h.08c.78-1.45 2.7-3 5.58-3 5.95 0 7.05 3.92 7.05 9.02v10.88H41.9v-9.65c0-2.3-.04-5.26-3.2-5.26-3.2 0-3.7 2.5-3.7 5.09v9.82h-5.6V27.2z"
+        fill="#ffffff"
+      />
+    </svg>
+  );
+}
+
+export function MacGitHubIcon({ size = 50, className }: IconProps) {
+  const uid = React.useId().replace(/:/g, "");
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id={`gh-${uid}`} x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#323842" />
+          <stop offset="100%" stopColor="#11151b" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="6" width="52" height="52" rx="13" fill={`url(#gh-${uid})`} stroke="rgba(255,255,255,0.2)" />
+      <path
+        d="M32 14.5c-9.94 0-18 8.06-18 18 0 7.95 5.16 14.7 12.31 17.08.9.16 1.23-.39 1.23-.87 0-.43-.02-1.84-.02-3.34-4.52.83-5.69-1.1-6.05-2.11-.2-.52-1.08-2.11-1.84-2.54-.63-.34-1.53-1.17-.02-1.19 1.42-.02 2.43 1.3 2.77 1.84 1.62 2.72 4.21 1.96 5.24 1.48.16-1.17.63-1.96 1.15-2.41-4-.45-8.19-2-8.19-8.89 0-1.96.7-3.58 1.84-4.84-.18-.45-.81-2.29.18-4.77 0 0 1.51-.47 4.95 1.84a17.1 17.1 0 0 1 4.5-.61c1.53 0 3.06.2 4.5.61 3.44-2.34 4.95-1.84 4.95-1.84.99 2.48.36 4.32.18 4.77 1.15 1.26 1.84 2.86 1.84 4.84 0 6.91-4.21 8.44-8.21 8.89.65.56 1.22 1.64 1.22 3.33 0 2.41-.02 4.34-.02 4.95 0 .47.34 1.04 1.24.86C44.84 47.2 50 40.45 50 32.5c0-9.94-8.06-18-18-18z"
+        fill="#f8fafc"
+      />
+    </svg>
+  );
+}
+
 export function renderMacIcon(id: MacAppId, size = 48, opts?: { emptyTrash?: boolean }) {
   switch (id) {
     case "finder":
       return <MacFinderIcon size={size} />;
     case "launchpad":
       return <MacLaunchpadIcon size={size} />;
-    case "safari":
-      return <MacSafariIcon size={size} />;
     case "about":
       return <MacAboutIcon size={size} />;
     case "notes":
@@ -426,5 +442,9 @@ export function renderMacIcon(id: MacAppId, size = 48, opts?: { emptyTrash?: boo
       return <MacSettingsIcon size={size} />;
     case "trash":
       return <MacTrashIcon size={size} empty={opts?.emptyTrash} />;
+    case "linkedin":
+      return <MacLinkedInIcon size={size} />;
+    case "github":
+      return <MacGitHubIcon size={size} />;
   }
 }
